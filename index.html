@@ -457,7 +457,7 @@ function game(g){LAB=g.labels||null;
 }
 function saveNew(){getText("nt",function(v){newFromText(v)})}
 function newFromText(v,url){
-  var o=parse(v);
+  v=fixMobile(v);var o=parse(v);
   if(!o.parsed){msg=url?"No he encontrado jugadas en la página capturada. Abre la pestaña «Jugada a jugada» en la web y vuelve a pulsar «Capturar».":((/\|/.test(v)&&/PUNTOS|PARCIALES/i.test(v))?"Parece un resumen de IA: impórtalo en la sección «Importar resumen de IA».":"No he encontrado jugadas en el texto. Copia la página completa, con la pestaña «Jugada a jugada» abierta.");render();return}
   var g={id:Date.now(),teams:[],abbr:[],roster:{},markers:{},ev:{},updated:null};merge(g,o,false);if(url)g.url=url;games.push(g);save();cur=g.id;if(url&&o.claimed)msg="Partido guardado. Leídas "+o.parsed+" de "+o.claimed+" jugadas"+(o.parsed<o.claimed&&capInfo?" ("+capInfo+")":"")+".";render();
 }
@@ -661,7 +661,7 @@ function paste(rep){
 }
 function pasteText(v,rep,url){
   var g=games.find(function(x){return x.id===cur});if(!g)return;
-  var o=parse(v);
+  v=fixMobile(v);var o=parse(v);
   if(!o.parsed){msg=url?"No he encontrado jugadas en la página capturada. Abre la pestaña «Jugada a jugada» en la web y vuelve a pulsar «Actualizar».":"No he encontrado jugadas en el texto. Copia la página completa del partido, con la pestaña «Jugada a jugada».";render();return}
   if(g.teams&&g.teams.length===2&&o.teams.length===2&&(nz(o.teams[0])!==nz(g.teams[0])||nz(o.teams[1])!==nz(g.teams[1]))){
     msg="El texto copiado es de otro partido ("+o.teams[0]+" - "+o.teams[1]+"). No se ha añadido nada a este.";render();return}
@@ -1041,6 +1041,79 @@ function favsView(){
     h+="<div class='card it'><div style='min-width:0'><b>"+esc(f.n)+"</b><div class='mu' style='overflow-wrap:anywhere'>"+esc(f.u)+"</div></div><div class='row' style='margin:0;flex-wrap:nowrap'><button class='p' onclick='favGo("+i+")'>Abrir</button><button onclick='favUp("+i+")'>↑</button><button onclick='favDel("+i+")'>✕</button></div></div>"});
   h+="<div class='row'><button onclick='verWeb()'>Abrir la web de Bàsquet Català</button></div>";
   return h;
+}
+
+/* Versión móvil de la web: convierte el texto al formato de escritorio que entiende el lector */
+function fixMobile(v){
+  var L=String(v||"").replace(/\r/g,"").split("\n").map(function(x){return x.trim()}).filter(function(x){return x});
+  var n=L.length;
+  if(n>=3&&L[n-3]==="← App"&&L[n-2]==="★ Favorito"&&L[n-1]==="Capturar")L=L.slice(0,n-3);
+  var reT=/^P\d+( · \d+:\d+)?$/,reS=/^\d+-\d+$/,reP=/^\+\d$/,reN=/^\d{1,2}$/,reNoise=/^[A-ZÀ-Ý]\.$/;
+  var nTime=L.filter(function(x){return /^P\d+ · \d+:\d+$/.test(x)}).length;
+  var nRost=L.filter(function(x){return /^\d{1,2} [A-ZÀ-Ý][A-ZÀ-Ý.' -]{2,}$/.test(x)}).length;
+  if(nTime<8||nRost>=4)return v;
+  var iM=L.findIndex(function(x){return /^(mostrant|mostrando|showing)\b/i.test(x)});
+  if(iM<0)return v;
+  var head=L.slice(0,iM).filter(function(x){return !/^(toggle navigation|filtres|filtros|filters)$/i.test(x)});
+  var iP=head.findIndex(function(x){return x==="P1"});
+  if(iP<0)return v;
+  var k=iP;while(k<head.length&&/^P\d$/.test(head[k]))k++;
+  var ab1=head[k],k2=k+1;while(k2<head.length&&/^\d+$/.test(head[k2]))k2++;
+  var ab2=head[k2];
+  if(!ab1||!ab2)return v;
+  var end=L.length;
+  for(var q=iM+1;q<L.length;q++){if(/^(Rambla\b|Departaments\b|Quart$)/.test(L[q])){end=q;break}}
+  var S=L.slice(iM+1,end),m=S.length;
+  function isName(x){return !/[a-zà-ÿ]/.test(x)&&(x.match(/[A-ZÀ-ÝÑÇ]/g)||[]).length>=2&&!reT.test(x)&&!reS.test(x)&&!reP.test(x)&&!reN.test(x)&&!reNoise.test(x)}
+  function isMarker(x){return /^(temps mort|tècnica|final |inici )/i.test(x)&&/[a-zà-ÿ]/.test(x)}
+  function isAct(x){return /[a-zà-ÿ]/.test(x)&&!reT.test(x)&&!isMarker(x)}
+  function back(i){var j=i-1;while(j>=0&&reNoise.test(S[j]))j--;return j}
+  function fwd(i){var j=i;while(j<m&&reNoise.test(S[j]))j++;return j}
+  function clock(t){var p=String(t).split(" · ");return [p[0],p[1]||"0:00"]}
+  var out=[],roster=[{},{}],bad=0;
+  for(var i=0;i<m;i++){
+    var x=S[i];
+    if(isMarker(x)){
+      out.push(x);
+      if(/^final/i.test(x)&&i+1<m&&/ · /.test(S[i+1])&&!reT.test(S[i+1])){out.push(S[i+1]);i++}
+      else if(/^(temps mort|tècnica)/i.test(x)&&i+1<m&&/^P\d+ · \d+:\d+$/.test(S[i+1])){out.push(S[i+1]);i++}
+      continue}
+    if(!(isName(x)&&i+1<m&&isAct(S[i+1])))continue;
+    var name=x,act=S[i+1],j=back(i),side=-1,num="",plus="",time="",score="";
+    if(j>=0&&reP.test(S[j])){var j2=back(j);if(j2>=0&&reN.test(S[j2])){side=0;num=S[j2];plus=S[j]}}
+    else if(j>=0&&reN.test(S[j])){side=0;num=S[j]}
+    else if(j>=0&&(reS.test(S[j])||reT.test(S[j]))){side=1}
+    if(side===0){
+      var a=i+2;
+      if(a<m&&reT.test(S[a])){time=S[a];if(a+1<m&&reS.test(S[a+1]))score=S[a+1]}
+    }else if(side===1){
+      if(reS.test(S[j])){score=S[j];if(j-1>=0&&reT.test(S[j-1]))time=S[j-1]}else time=S[j];
+      var b=i+2;
+      if(b<m&&reP.test(S[b])){plus=S[b];b++}
+      b=fwd(b);
+      if(b<m&&reN.test(S[b]))num=S[b];
+    }
+    if(side<0||!time){bad++;continue}
+    var c=clock(time),sc=score?score.split("-"):[];
+    if(num)roster[side][num]=name;
+    if(side===0){
+      out.push(name,act);if(plus)out.push(plus);else out.push("");
+      if(num)out.push(num);
+      if(sc.length===2)out.push(sc[0],sc[1]);
+      out.push(c[0],c[1]);
+    }else{
+      if(sc.length===2)out.push(sc[0],sc[1]);
+      out.push(c[0],c[1],"");
+      if(num)out.push(num);
+      if(plus)out.push(plus);
+      out.push(name,act);
+    }
+  }
+  var R=[];
+  [ab1,ab2].forEach(function(ab,s){
+    R.push(ab,"Tots","·","Cap");
+    Object.keys(roster[s]).sort(function(p,q){return p-q}).forEach(function(nm){R.push(nm+" "+roster[s][nm])})});
+  return head.concat(R,[L[iM]],out).join("\n")+"\n";
 }
 
 document.getElementById("cf").addEventListener("change",function(){var f=this.files&&this.files[0];if(f&&this.dataset.t)setCrest(f,this.dataset.t)});
