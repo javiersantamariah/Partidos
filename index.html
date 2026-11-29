@@ -115,7 +115,7 @@ var D={
 "Aviso":["Warning","Avís"],
 "Desde la web":["From the website","Des del web"],"Abrir la web":["Open the website","Obre el web"],"★ Favoritos":["★ Favourites","★ Preferits"],"Favoritos":["Favourites","Preferits"],
 "Actualizar desde la web":["Update from the website","Actualitza des del web"],"Actualizar":["Update","Actualitza"],"Ver web":["View website","Veure el web"],
-"Guardar en favoritos":["Save to favourites","Desa als preferits"],"Guardar":["Save","Desa"],"Cancelar":["Cancel","Cancel·la"],"Sin favoritos":["No favourites","Cap preferit"],
+"Copiar texto capturado":["Copy captured text","Copia el text capturat"],"Guardar en favoritos":["Save to favourites","Desa als preferits"],"Guardar":["Save","Desa"],"Cancelar":["Cancel","Cancel·la"],"Sin favoritos":["No favourites","Cap preferit"],
 "Abrir la web de Bàsquet Català":["Open the Bàsquet Català website","Obre el web de Bàsquet Català"],
 "No hay texto que importar.":["There is no text to import.","No hi ha text per importar."],"No hay texto que guardar.":["There is no text to save.","No hi ha text per desar."],"No se pudo guardar en este navegador.":["Could not save in this browser.","No s'ha pogut desar en aquest navegador."],
 "El texto no es una copia válida.":["The text is not a valid backup.","El text no és una còpia vàlida."],"Selecciona el texto y cópialo a mano.":["Select the text and copy it by hand.","Selecciona el text i copia'l a mà."],
@@ -459,7 +459,7 @@ function saveNew(){getText("nt",function(v){newFromText(v)})}
 function newFromText(v,url){
   var o=parse(v);
   if(!o.parsed){msg=url?"No he encontrado jugadas en la página capturada. Abre la pestaña «Jugada a jugada» en la web y vuelve a pulsar «Capturar».":((/\|/.test(v)&&/PUNTOS|PARCIALES/i.test(v))?"Parece un resumen de IA: impórtalo en la sección «Importar resumen de IA».":"No he encontrado jugadas en el texto. Copia la página completa, con la pestaña «Jugada a jugada» abierta.");render();return}
-  var g={id:Date.now(),teams:[],abbr:[],roster:{},markers:{},ev:{},updated:null};merge(g,o,false);if(url)g.url=url;games.push(g);save();cur=g.id;render();
+  var g={id:Date.now(),teams:[],abbr:[],roster:{},markers:{},ev:{},updated:null};merge(g,o,false);if(url)g.url=url;games.push(g);save();cur=g.id;if(url&&o.claimed)msg="Partido guardado. Leídas "+o.parsed+" de "+o.claimed+" jugadas"+(o.parsed<o.claimed&&capInfo?" ("+capInfo+")":"")+".";render();
 }
 function render(){var g=games.find(function(x){return x.id===cur});
   var htm=setv?settings():(favv?favsView():(g?(g.kind==="resumen"?gameImp(g):game(g)):home()));htm+=(msg?"<div class='wa'>"+esc(msg)+"</div>":"");document.getElementById("app").innerHTML=tr(htm);msg=""}
@@ -666,7 +666,8 @@ function pasteText(v,rep,url){
   if(g.teams&&g.teams.length===2&&o.teams.length===2&&(nz(o.teams[0])!==nz(g.teams[0])||nz(o.teams[1])!==nz(g.teams[1]))){
     msg="El texto copiado es de otro partido ("+o.teams[0]+" - "+o.teams[1]+"). No se ha añadido nada a este.";render();return}
   var antes=nEv(g);merge(g,o,rep);if(url)g.url=url;save();var d=nEv(g)-antes;
-  msg=rep?"Jugadas sustituidas.":(d>0?"Actualizado: "+d+(d===1?" jugada nueva":" jugadas nuevas")+" (canastas y faltas).":"Sin cambios: no hay jugadas nuevas respecto a lo guardado.");render();
+  var info=(url&&o.claimed)?" Leídas "+o.parsed+" de "+o.claimed+" jugadas"+(o.parsed<o.claimed&&capInfo?" ("+capInfo+")":"")+".":"";
+  msg=(rep?"Jugadas sustituidas.":(d>0?"Actualizado: "+d+(d===1?" jugada nueva":" jugadas nuevas")+" (canastas y faltas).":"Sin cambios: no hay jugadas nuevas respecto a lo guardado."))+info;render();
 }
 /* ===== Navegador integrado: abrir web, capturar y actualizar ===== */
 var FKEY=KEY+"_fav",UKEY=KEY+"_lasturl",HOME_URL="https://www.basquetcatala.cat/",favs=[],fsave=null,favv=false;
@@ -674,16 +675,31 @@ var W=null,Wshown=false,Wready=false,Wq=[],Wpoll=null,Wbusy=false,Wurl="";
 try{favs=JSON.parse(localStorage.getItem(FKEY)||"[]");if(!Array.isArray(favs))favs=[]}catch(e){favs=[]}
 function saveFavs(){try{localStorage.setItem(FKEY,JSON.stringify(favs));return true}catch(e){return false}}
 function iab(){return window.cordova&&window.cordova.InAppBrowser?window.cordova.InAppBrowser:null}
+var TKEY=KEY+"_tab";
+function savedTab(){try{return JSON.parse(localStorage.getItem(TKEY)||"null")}catch(e){return null}}
 function lastUrl(){try{return localStorage.getItem(UKEY)||""}catch(e){return""}}
 function noIab(){msg="El navegador integrado solo funciona en la app instalada. Aquí puedes seguir pegando el texto en el cuadro.";render()}
 
 /* Código que se inyecta en la página de la web: barra flotante y lectura del texto */
 function injPage(){
-  if(window.__fcbq&&window.__fcbq.v===1){window.__fcbq.ensure();return}
-  var F=window.__fcbq={v:1,act:"",st:"idle",txt:"",url:"",title:"",msg:""},bar=null;
+  if(window.__fcbq&&window.__fcbq.v===2){window.__fcbq.ensure();return}
+  var F=window.__fcbq={v:2,act:"",st:"idle",txt:"",url:"",title:"",msg:"",iw:0,how:"",tab:null,go:0,cancel:0},bar=null;
   function nz(s){return(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").trim()}
   function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
   function visible(e){var r=e.getBoundingClientRect();return r.width>0&&r.height>0}
+  function k(){var sw=(window.screen&&window.screen.width)||0;return sw>200?Math.max(1,window.innerWidth/sw):1}
+  function fit(el){var z=k();el.style.transformOrigin="0 0";el.style.transform="scale("+z+")";el.style.width=(100/z)+"%"}
+  function desktop(on){
+    var m=document.querySelector("meta[name=viewport]");
+    if(on){
+      if(F.vp===undefined){F.vp=m?m.getAttribute("content"):null;F.vpEl=!!m}
+      if(!m){m=document.createElement("meta");m.setAttribute("name","viewport");document.head.appendChild(m)}
+      m.setAttribute("content","width=1280");
+    }else if(F.vp!==undefined){
+      if(m){if(F.vpEl)m.setAttribute("content",F.vp||"");else m.remove()}
+      F.vp=undefined}
+    try{window.dispatchEvent(new Event("resize"))}catch(e){}
+  }
   F.ensure=function(){
     if(bar&&document.documentElement.contains(bar))return;
     bar=document.createElement("div");bar.id="__fcbq_bar";
@@ -698,15 +714,66 @@ function injPage(){
     var m=document.getElementById("__fcbq_msg");
     if(!t){if(m)m.remove();return}
     if(!m){m=document.createElement("div");m.id="__fcbq_msg";
-      m.style.cssText="position:fixed;left:8px;right:8px;top:12px;z-index:2147483647;background:#17202b;color:#fff;padding:10px 12px;border-radius:12px;font:600 14px system-ui,sans-serif;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.3)";
+      m.style.cssText="position:fixed;left:0;top:0;z-index:2147483647;box-sizing:border-box;background:#17202b;color:#fff;padding:10px 12px;font:600 14px system-ui,sans-serif;text-align:center";
       document.documentElement.appendChild(m)}
-    m.textContent=t}
+    fit(m);m.textContent=t}
+  function ask(on){
+    var m=document.getElementById("__fcbq_ask");
+    if(!on){if(m)m.remove();return}
+    if(m)return;
+    m=document.createElement("div");m.id="__fcbq_ask";
+    m.style.cssText="position:fixed;left:0;top:0;z-index:2147483647;box-sizing:border-box;background:#17202b;color:#fff;padding:12px;font:600 15px system-ui,sans-serif;text-align:center";
+    var p=document.createElement("div");p.textContent="Ahora mismo se ve la versión de escritorio. Pulsa la pestaña «Jugada a jugada» y luego «Continuar». Solo hace falta esta vez.";p.style.marginBottom="10px";m.appendChild(p);
+    [["Continuar","go","#e25a12","#fff"],["Cancelar","cancel","#fff","#17202b"]].forEach(function(b){
+      var e=document.createElement("button");e.textContent=b[0];
+      e.style.cssText="margin:0 6px;padding:12px 18px;border-radius:12px;border:0;background:"+b[2]+";color:"+b[3]+";font:inherit";
+      e.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();F[b[1]]=1});
+      m.appendChild(e)});
+    fit(m);document.documentElement.appendChild(m)}
   function clickByText(rx){
     var els=document.querySelectorAll("a,button,[role=tab],[role=button],li,span,div,p,h2,h3");
     for(var i=0;i<els.length;i++){var e=els[i];
       if(e.id==="__fcbq_bar"||e.id==="__fcbq_msg"||e.children.length>2||!visible(e))continue;
       if(rx.test(nz(e.textContent))){e.click();return true}}
     return false}
+  function selText(){
+    try{
+      var sel=window.getSelection(),r=document.createRange();
+      r.selectNodeContents(document.body);sel.removeAllRanges();sel.addRange(r);
+      var t=sel.toString();sel.removeAllRanges();return t||""
+    }catch(e){return ""}}
+  function hasList(){
+    var t=document.body.innerText||"";
+    return /(mostrant|mostrando|showing)\s+\d+\s+(jugad|play|action)/i.test(t)||(t.match(/\b(Entra|Surt|Sale)\b/g)||[]).length>3}
+  function pathOf(el){
+    var parts=[],e=el,d=0;
+    while(e&&e.nodeType===1&&e!==document.body&&d<6){
+      var p=e.tagName.toLowerCase();
+      if(e.id&&!/\d{3,}/.test(e.id)){parts.unshift(p+"#"+CSS.escape(e.id));break}
+      var cls=(e.getAttribute("class")||"").split(/\s+/).filter(function(c){return c&&c.length<30&&!/\d{3,}|^css-|^ng-|^_/.test(c)}).slice(0,2);
+      if(cls.length)p+="."+cls.map(function(c){return CSS.escape(c)}).join(".");
+      var sib=e.parentElement?Array.prototype.filter.call(e.parentElement.children,function(x){return x.tagName===e.tagName}):[];
+      if(sib.length>1)p+=":nth-of-type("+(sib.indexOf(e)+1)+")";
+      parts.unshift(p);e=e.parentElement;d++}
+    return parts.join(" > ")}
+  function clickSaved(){
+    var t=window.__fcbqTab;if(!t||!t.sel)return false;
+    var els;try{els=document.querySelectorAll(t.sel)}catch(e){return false}
+    for(var i=0;i<els.length;i++){if(visible(els[i])){els[i].click();return true}}
+    return false}
+  async function askTab(){
+    F.st="needtab";F.go=0;F.cancel=0;F.tab=null;
+    setMsg("");ask(true);
+    var last=null;
+    function onClick(ev){var t=ev.target;if(t.closest&&t.closest("#__fcbq_ask,#__fcbq_bar"))return;last=(t.closest&&t.closest("a,button,[role=tab],li,[onclick]"))||t}
+    document.addEventListener("click",onClick,true);
+    var t0=Date.now();
+    while(!F.go&&!F.cancel&&Date.now()-t0<120000)await wait(300);
+    document.removeEventListener("click",onClick,true);
+    ask(false);
+    if(F.cancel)throw new Error("cancel");
+    if(last)F.tab={sel:pathOf(last),txt:nz(last.textContent).slice(0,40)};
+    F.st="run";setMsg("Capturando… no toques la pantalla")}
   function scrollers(){
     var out=[document.scrollingElement||document.documentElement],all=document.querySelectorAll("*"),c=[];
     for(var i=0;i<all.length;i++){var e=all[i];
@@ -715,10 +782,9 @@ function injPage(){
     return out.concat(c.slice(0,3))}
   function sig(){return document.body.scrollHeight+"|"+document.getElementsByTagName("*").length}
   async function walk(){
-    /* recorre los últimos tramos de la página poco a poco, para que se active la carga de más jugadas */
     var els=scrollers();
-    for(var k=0;k<els.length;k++){
-      var e=els[k],isDoc=(k===0),vh=isDoc?window.innerHeight:e.clientHeight;
+    for(var q=0;q<els.length;q++){
+      var e=els[q],isDoc=(q===0),vh=isDoc?window.innerHeight:e.clientHeight;
       var max=e.scrollHeight-vh,y=Math.max(0,max-3*vh);
       for(var i=0;i<=5;i++){
         var yy=Math.min(max,y+i*((max-y)/5));
@@ -730,24 +796,34 @@ function injPage(){
     var same=0,last="",n=0,t0=Date.now();
     while(same<3&&n<40&&Date.now()-t0<90000){
       n++;
+      setMsg("Capturando… (paso "+n+")");
       await walk();
       clickByText(/^(ver|veure|cargar|carregar|mostrar|load) (mas|mes|more)/);
       await wait(700);
       var s=sig();if(s===last)same++;else{same=0;last=s}}
     return n}
   F.cap=async function(){
-    if(F.st==="run")return;
-    F.st="run";F.msg="";F.txt="";
+    if(F.st==="run"||F.st==="needtab")return;
+    F.st="run";F.msg="";F.txt="";F.iw=0;F.tab=null;
     try{
+      if(bar)bar.style.display="none";
       setMsg("Capturando… no toques la pantalla");
-      clickByText(/^jugada a jugada$/);
-      await wait(1200);
+      desktop(true);await wait(1800);
+      if(!hasList()){
+        if(clickSaved())await wait(1500);
+        if(!hasList()&&clickByText(/^(jugada a jugada|jugades|jugada|play by play)$/))await wait(1500);
+        if(!hasList()){await askTab();await wait(1200)}
+      }
       await scrollAll();
-      setMsg("");if(bar)bar.style.display="none";
-      var t=document.body.innerText;
+      setMsg("");
+      var t=selText();F.how="selección";
+      if(!t||t.length<200){t=document.body.innerText;F.how="innerText"}
+      F.iw=window.innerWidth;
+      desktop(false);
       if(bar)bar.style.display="flex";
       F.txt=t;F.url=location.href;F.title=document.title;F.st="done";
-    }catch(e){F.st="err";F.msg=String(e&&e.message||e);setMsg("");if(bar)bar.style.display="flex"}
+    }catch(e){
+      F.st="err";F.msg=String(e&&e.message||e);setMsg("");ask(false);desktop(false);if(bar)bar.style.display="flex"}
   };
   F.ensure();setInterval(F.ensure,1000);
 }
@@ -762,7 +838,7 @@ function wInit(url,hidden){
   ref.addEventListener("loadstop",function(e){
     if(W!==ref)return;
     Wready=true;if(e&&e.url)Wurl=e.url;
-    ref.executeScript({code:"("+injPage.toString()+")()"});
+    ref.executeScript({code:"window.__fcbqTab="+JSON.stringify(savedTab())+";("+injPage.toString()+")()"});
     var q=Wq;Wq=[];q.forEach(function(f){f()})});
   ref.addEventListener("loaderror",function(e){
     if(W!==ref)return;
@@ -818,32 +894,86 @@ function wFav(){
 }
 
 /* Captura: desplaza, lee el texto y lo guarda; la web se muestra unos segundos mientras tanto */
+var Wcap=0,capInfo="";
+function wExec(code,cb,ms){
+  var ref=W,done=false;
+  if(!ref){cb(null);return}
+  var tm=setTimeout(function(){if(!done){done=true;cb(null)}},ms||10000);
+  try{ref.executeScript({code:code},function(r){if(done)return;done=true;clearTimeout(tm);cb(r)})}
+  catch(e){if(!done){done=true;clearTimeout(tm);cb(null)}}
+}
+function wFail(m){Wbusy=false;Wcap=0;wHide();msg=m;render()}
 function wCapture(){
   if(!W||Wbusy)return;
-  Wbusy=true;
+  Wbusy=true;capInfo="";
   if(!Wshown)wShow();
-  var ref=W;
-  ref.executeScript({code:"if(window.__fcbq){window.__fcbq.cap();'ok'}else{'none'}"},function(r){
-    if(!r||r[0]!=="ok"){Wbusy=false;wHide();msg="No he podido leer la página. Espera a que termine de cargar y vuelve a pulsar el botón.";render();return}
-    wWait(Date.now());
-  });
+  var id=++Wcap;
+  wExec("window.__fcbqTab="+JSON.stringify(savedTab())+";if(window.__fcbq){window.__fcbq.cap();'ok'}else{'none'}",function(r){
+    if(id!==Wcap)return;
+    if(!r||r[0]!=="ok"){wFail("No he podido leer la página. Espera a que termine de cargar y vuelve a pulsar el botón.");return}
+    wWait(id,Date.now(),0);
+  },10000);
 }
-function wWait(t0){
-  if(!W){Wbusy=false;return}
-  if(Date.now()-t0>120000){Wbusy=false;wHide();msg="La captura ha tardado demasiado. Inténtalo de nuevo.";render();return}
-  var ref=W;
-  ref.executeScript({code:"window.__fcbq?window.__fcbq.st:'none'"},function(r){
-    var st=r&&r[0];
-    if(st==="run"||st==="idle"){setTimeout(function(){wWait(t0)},500);return}
-    if(st==="done"){
-      ref.executeScript({code:"JSON.stringify({t:window.__fcbq.txt,u:window.__fcbq.url})"},function(r2){
-        var o={};try{o=JSON.parse(r2[0])}catch(e){}
-        Wbusy=false;wHide();wGot(o.t||"",o.u||Wurl)});
+function wWait(id,t0,fails){
+  if(id!==Wcap)return;
+  if(!W){Wbusy=false;Wcap=0;return}
+  if(Date.now()-t0>150000){wFail("La captura ha tardado demasiado (más de 2 minutos). Inténtalo de nuevo.");return}
+  wExec("window.__fcbq?window.__fcbq.st:'none'",function(r){
+    if(id!==Wcap)return;
+    if(!r){
+      if(fails>=4){wFail("La web no responde durante la captura. Inténtalo de nuevo.");return}
+      setTimeout(function(){wWait(id,t0,fails+1)},800);return}
+    var st=r[0];
+    if(st==="needtab"){setTimeout(function(){wWait(id,Date.now(),0)},700);return}
+    if(st==="run"||st==="idle"){setTimeout(function(){wWait(id,t0,0)},700);return}
+    if(st==="done"){wRead(id);return}
+    if(st==="err"){
+      wExec("window.__fcbq.msg",function(r3){
+        if(id!==Wcap)return;
+        var m=r3&&r3[0];
+        wFail(m==="cancel"?"Captura cancelada.":"La captura ha fallado"+(m?" ("+m+")":"")+". Vuelve a intentarlo.")},6000);
       return}
-    Wbusy=false;wHide();msg="No he podido leer la página. Vuelve a intentarlo.";render();
-  });
+    wFail("La captura ha fallado ("+st+"). Vuelve a intentarlo.");
+  },8000);
+}
+function wRead(id){
+  wExec("window.__fcbq.tab?JSON.stringify(window.__fcbq.tab):''",function(rt){
+    try{if(rt&&rt[0]){JSON.parse(rt[0]);localStorage.setItem(TKEY,rt[0])}}catch(e){}
+    wRead2(id)},6000);
+}
+function wRead2(id){
+  wExec("window.__fcbq.txt.length+'|'+window.__fcbq.iw+'|'+window.__fcbq.how+'|'+window.__fcbq.url",function(r){
+    if(id!==Wcap)return;
+    if(!r){wFail("No he podido leer el tamaño del texto capturado.");return}
+    var p=String(r[0]).split("|"),n=parseInt(p[0],10)||0,url=p.slice(3).join("|"),got=[],i=0,CH=8000;
+    capInfo="ancho de página "+(p[1]||"?")+", texto por "+(p[2]||"?")+", "+Math.round(n/1000)+" mil caracteres";
+    function next(tries){
+      if(id!==Wcap)return;
+      if(i>=n){var v=got.join("");Wbusy=false;Wcap=0;wHide();wGot(v,url);return}
+      wExec("window.__fcbq.txt.substr("+i+","+CH+")",function(r2){
+        if(id!==Wcap)return;
+        if(!r2||typeof r2[0]!=="string"){
+          if(tries<2){next(tries+1);return}
+          wFail("Se cortó la lectura del texto ("+Math.round(i/1000)+" de "+Math.round(n/1000)+" mil caracteres). Inténtalo de nuevo.");return}
+        got.push(r2[0]);i+=CH;next(0)
+      },10000)}
+    next(0)
+  },8000);
+}
+var CKEY=KEY+"_lastcap";
+function copiarCap(){
+  var v="";try{v=localStorage.getItem(CKEY)||""}catch(e){}
+  if(!v){msg="Todavía no hay ningún texto capturado desde la web.";render();return}
+  var ok=function(){msg="Texto capturado copiado ("+Math.round(v.length/1000)+" mil caracteres). Pégalo donde quieras revisarlo.";render()};
+  var ko=function(){var t=document.getElementById("tx");if(t){t.value=v;msg="No se pudo copiar solo: el texto está en el cuadro de abajo; selecciónalo y cópialo.";render()}else{msg="No se pudo copiar. Abre un partido y vuelve a probar: el texto aparecerá en el cuadro.";render()}};
+  var CB=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Clipboard;
+  try{
+    if(CB&&CB.write)CB.write({string:v}).then(ok,ko);
+    else navigator.clipboard.writeText(v).then(ok,ko)
+  }catch(e){ko()}
 }
 function wGot(v,url){
+  try{localStorage.setItem(CKEY,v||"")}catch(e){}
   if(url){Wurl=url;try{localStorage.setItem(UKEY,url)}catch(e){}}
   if(!v||!v.trim()){msg="La página no tenía texto. Comprueba que esté abierta la pestaña «Jugada a jugada».";render();return}
   var g=games.find(function(x){return x.id===cur});
@@ -883,10 +1013,10 @@ function actualizar(){
 
 /* Tarjetas de la interfaz */
 function webHome(){
-  return"<div class='card'><b>Desde la web</b><div class='mu'>Abre Bàsquet Català dentro de la app, ve a la pestaña «Jugada a jugada» del partido y pulsa «Capturar» (botón naranja): la app lee la página y guarda el partido.</div><div class='row'><button class='p' onclick='verWeb()'>Abrir la web</button><button onclick='openFav()'>★ Favoritos</button></div></div>";
+  return"<div class='card'><b>Desde la web</b><div class='mu'>Abre Bàsquet Català dentro de la app, ve a la pestaña «Jugada a jugada» del partido y pulsa «Capturar» (botón naranja): la app lee la página y guarda el partido.</div><div class='row'><button class='p' onclick='verWeb()'>Abrir la web</button><button onclick='openFav()'>★ Favoritos</button><button onclick='copiarCap()'>Copiar texto capturado</button></div></div>";
 }
 function webCard(g){
-  return"<div class='card np'><b>Actualizar desde la web</b><div class='mu'>"+(g.url?"Lee de nuevo la página del partido y añade las jugadas nuevas, sin borrar lo guardado.":"Este partido aún no tiene enlace. Pulsa «Ver web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».")+"</div><div class='row'><button class='p' onclick='actualizar()'>Actualizar</button><button onclick='verWebGame()'>Ver web</button><button onclick='openFav()'>★ Favoritos</button></div></div>";
+  return"<div class='card np'><b>Actualizar desde la web</b><div class='mu'>"+(g.url?"Lee de nuevo la página del partido y añade las jugadas nuevas, sin borrar lo guardado.":"Este partido aún no tiene enlace. Pulsa «Ver web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».")+"</div><div class='row'><button class='p' onclick='actualizar()'>Actualizar</button><button onclick='verWebGame()'>Ver web</button><button onclick='openFav()'>★ Favoritos</button><button onclick='copiarCap()'>Copiar texto capturado</button></div></div>";
 }
 
 /* Favoritos */
