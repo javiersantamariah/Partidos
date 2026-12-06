@@ -563,7 +563,7 @@ function listScr(){
   if(!games.length)h+="<div class='em'>"+ball(64)+"<b>Todavía no hay partidos</b><div class='mu'>Crea uno en «Partido nuevo» para empezar.</div></div>";
   games.slice().sort(function(a,b){return(b.updated||0)-(a.updated||0)}).forEach(function(g){
     var imp=g.kind==="resumen",T=imp?g.teams:(fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"])),t=imp?g.tot:calc(g).tot;
-    h+="<div class='card it'><div><b>"+crest(T[0],22,undefined,1)+esc(T[0])+" – "+crest(T[1],22,undefined,1)+esc(T[1])+"</b><div><b>"+cell(t[0])+" – "+cell(t[1])+"</b> <span class='mu'>"+(imp?"resumen importado":"con jugadas")+"</span></div><div class='mu'>"+(g.date?esc(g.date)+" · ":"")+"Actualizado "+fmt(g.updated)+"</div></div><button onclick='openGame("+g.id+")'>Abrir</button></div>"});
+    h+="<div class='card it'><div><b><div>"+crest(T[0],22,undefined,1)+esc(T[0])+"</div><div>"+crest(T[1],22,undefined,1)+esc(T[1])+"</div></b><div><b>"+cell(t[0])+" – "+cell(t[1])+"</b> <span class='mu'>"+(imp?"resumen importado":"con jugadas")+"</span></div><div class='mu'>"+(g.date?esc(g.date)+" · ":"")+"Actualizado "+fmt(g.updated)+"</div></div><button onclick='openGame("+g.id+")'>Abrir</button></div>"});
   return h}
 function goNew(){scr="new";render()}
 function goList(){scr="list";render()}
@@ -899,7 +899,7 @@ function injPage(){
   async function toTop(){
     var els=scrollers();
     els.forEach(function(e,q){if(q===0)window.scrollTo(0,0);else e.scrollTop=0});
-    window.scrollTo(0,0);await wait(900)}
+    window.scrollTo(0,0);await wait(400)}
   async function readText(){
     await toTop();
     var best="",how="";
@@ -951,26 +951,32 @@ function injPage(){
     c.sort(function(a,b){return b.scrollHeight-a.scrollHeight});
     return out.concat(c.slice(0,3))}
   function sig(){return document.body.scrollHeight+"|"+document.getElementsByTagName("*").length}
-  async function walk(){
-    var els=scrollers();
+  async function walk(fast){
+    var els=scrollers();if(fast)els=els.slice(0,2);
     for(var q=0;q<els.length;q++){
       var e=els[q],isDoc=(q===0),vh=isDoc?window.innerHeight:e.clientHeight;
       var max=e.scrollHeight-vh,y=Math.max(0,max-3*vh);
-      for(var i=0;i<=5;i++){
-        var yy=Math.min(max,y+i*((max-y)/5));
+      for(var i=0;i<=(fast?2:5);i++){
+        var yy=Math.min(max,y+i*((max-y)/(fast?2:5)));
         if(isDoc)window.scrollTo(0,yy);else e.scrollTop=yy;
-        await wait(150)}
+        await wait(fast?100:150)}
       if(isDoc)window.scrollTo(0,document.body.scrollHeight);else e.scrollTop=e.scrollHeight}
   }
+  function cnt(){var t=document.body.innerText||"",m=t.match(/(mostrant|mostrando|showing)\s+(\d+)\s+(jugad|play|action)/i);
+    if(!m)return{t:0,l:0};return{t:+m[2],l:(t.slice(m.index).match(/^\s*PR?\d+\s*$/gim)||[]).length}}
+  async function waitList(ms){var t0=Date.now();while(Date.now()-t0<ms){if(hasList())return;await wait(100)}}
   async function scrollAll(){
     var same=0,last="",n=0,t0=Date.now();
-    while(same<3&&n<40&&Date.now()-t0<90000){
+    while(n<40&&Date.now()-t0<90000){
       n++;
       setMsg("Capturando… (paso "+n+")");
-      await walk();
+      await walk(n>1);
       clickByText(/^(ver|veure|cargar|carregar|mostrar|load) (mas|mes|more)/);
-      await wait(700);
-      var s=sig();if(s===last)same++;else{same=0;last=s}}
+      await wait(450);
+      var s=sig();if(s===last)same++;else{same=0;last=s}
+      var c=cnt();
+      if(c.t>0&&c.l>=c.t&&same>=1)break;
+      if(same>=3)break}
     return n}
   function toJ(u){return new Promise(function(ok){var im=new Image();im.crossOrigin="anonymous";im.onerror=function(){ok("")};
     im.onload=function(){try{var S=128,c=document.createElement("canvas");c.width=c.height=S;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,S,S);var k=Math.min(S/im.width,S/im.height)*.92,w=im.width*k,h=im.height*k;x.drawImage(im,(S-w)/2,(S-h)/2,w,h);ok(c.toDataURL("image/jpeg",.85))}catch(e){ok("")}};
@@ -989,10 +995,10 @@ function injPage(){
     try{
       if(bar)bar.style.display="none";
       setMsg("Capturando… no toques la pantalla");
-      desktop(true);await wait(1800);try{await getCrests()}catch(e){}
+      desktop(true);await wait(700);await waitList(1300);try{await getCrests()}catch(e){}
       if(!hasList()){
-        if(clickSaved())await wait(1500);
-        if(!hasList()&&clickByText(/^(jugada a jugada|jugades|jugada|play by play)$/))await wait(1500);
+        if(clickSaved())await waitList(1800);
+        if(!hasList()&&clickByText(/^(jugada a jugada|jugades|jugada|play by play)$/))await waitList(1800);
         if(!hasList()){await askTab();await wait(1200)}
       }
       await scrollAll();
