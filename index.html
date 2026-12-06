@@ -31,8 +31,68 @@ tfoot td{font-weight:700}.it{display:flex;justify-content:space-between;gap:8px;
 summary{font-weight:700;cursor:pointer}.pr{display:none}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--soft:#fff;--tx:#000;--mu:#444;--bd:#999;--wa:#7a3b00;--ac:#d9531e;color-scheme:light}body{background:#fff}button,textarea,details,.np{display:none!important}.card{break-inside:avoid;background:#fff}main{padding:0}.pr{display:flex;align-items:center;gap:8px;background:#d9531e;color:#fff;padding:8px 12px;border-radius:8px;font-weight:700;font-size:1.1rem;margin-bottom:8px}th{background:#fde7dd}}
 .ed{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}\n</style>
+<script>(function(){try{var c=JSON.parse(localStorage.getItem("fcbq_partidos_v1_cfg")||"null")||{},r=document.documentElement,m=c.mode||"auto";
+if(m==="light"||m==="dark")r.setAttribute("data-theme",m);
+var d=m==="dark"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
+var a=c.ac||"#e25a12";
+if(d&&/^#[0-9a-f]{6}$/i.test(a)){var n=parseInt(a.slice(1),16),f=function(v){return Math.round(v+(255-v)*.25)};a="rgb("+f(n>>16&255)+","+f(n>>8&255)+","+f(n&255)+")"}
+r.style.setProperty("--spl",a);r.style.setProperty("--sps",d?"#fff":a)}catch(e){}})();</script>
+<style id="sp-css">
+#sp{position:fixed;inset:0;z-index:2147483646;background:var(--bg);display:flex;align-items:center;justify-content:center;animation:spOut .45s ease 2.5s forwards;-webkit-tap-highlight-color:transparent}
+#sp.sp-skip{animation:spSkip .25s ease forwards}
+#sp svg{width:min(88vmin,620px);height:min(88vmin,620px);overflow:visible}
+@keyframes spOut{from{opacity:1}to{opacity:0;visibility:hidden}}
+@keyframes spSkip{from{opacity:1}to{opacity:0;visibility:hidden}}
+#sp .sp-or{fill:var(--spl,#f05c04)}#sp .sg1{stop-color:var(--spl,#f05c04)}#sp .sp-st{fill:var(--sps,#fff)}
+#sp .sp-ball,#sp .sp-sh,#sp .sp-bd,#sp .sp-st,#sp .sp-glow{transform-box:fill-box;transform-origin:center}
+#sp .sp-sh{opacity:0;animation:spPop .5s cubic-bezier(.2,.9,.3,1.15) .1s forwards}
+#sp .sp-bd{opacity:0;animation:spPop .5s cubic-bezier(.2,.9,.3,1.15) 0s forwards}
+@keyframes spPop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+#sp .sp-mp{stroke-dasharray:1 1;stroke-dashoffset:1;animation:spDraw .6s cubic-bezier(.45,.05,.25,1) forwards}
+#sp .sp-l1{animation-delay:.3s!important}#sp .sp-l2{animation-delay:.48s!important}#sp .sp-l3{animation-delay:.66s!important}#sp .sp-l4{animation-delay:.84s!important}
+@keyframes spDraw{to{stroke-dashoffset:0}}
+#sp .sp-ball{animation:spSettle .45s ease 1.5s both}
+@keyframes spSettle{0%{transform:scale(1)}45%{transform:scale(1.045)}100%{transform:scale(1)}}
+#sp .sp-band{animation:spSweep .7s cubic-bezier(.5,0,.3,1) 1.5s both}
+@keyframes spSweep{from{transform:rotate(20deg) translateX(0)}to{transform:rotate(20deg) translateX(1500px)}}
+#sp .sp-glow{opacity:0;animation:spGlow 1s ease-out 1.45s both}
+@keyframes spGlow{0%{opacity:0;transform:scale(.7)}35%{opacity:.85}100%{opacity:0;transform:scale(1.1)}}
+#sp .sp-st{opacity:0;transform:scale(0) rotate(-30deg);animation:spStar .7s ease-out 1.6s both}
+#sp .sp-s2{animation-delay:1.78s}#sp .sp-s3{animation-delay:1.92s}
+@keyframes spStar{0%{opacity:0;transform:scale(0) rotate(-30deg)}40%{opacity:1;transform:scale(1) rotate(15deg)}100%{opacity:0;transform:scale(0) rotate(60deg)}}
+@media (prefers-reduced-motion:reduce){#sp{animation-delay:.9s}#sp .sp-mp{animation:none;stroke-dashoffset:0}#sp .sp-ball,#sp .sp-band,#sp .sp-glow,#sp .sp-st{animation:none}#sp .sp-st,#sp .sp-glow{opacity:0}#sp .sp-sh,#sp .sp-bd{animation:none;opacity:1}}
+@media print{#sp{display:none}}
+.mn{display:grid;gap:12px;margin:18px 0}
+.mn button{display:flex;align-items:center;gap:16px;font-size:1.15rem;font-weight:700;padding:20px 22px;border-radius:20px;text-align:left}
+.mn button span{font-size:1.5rem;width:1.8rem;text-align:center}
+summary{cursor:pointer}
+</style>
 </head>
 <body>
+<div id="sp" aria-hidden="true"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<path id="spShape" d="M550.1 961.3 C517.6 958.6 467.4 943.2 439.6 927.3 C378.8 892.7 331.3 852.5 279.3 791.5 C243.8 749.8 197.9 680.5 181.9 644.3 C178.6 636.9 177.9 637.2 173.5 648.7 C150.3 708.7 164.1 769.9 213.4 826.3 C228.3 843.3 227.8 845.0 211.6 832.9 C168.4 801.0 143.0 757.2 136.3 703.4 C132.3 670.7 142.8 627.2 160.1 605.3 L163.8 600.7 158.9 587.4 C148.4 559.1 138.8 525.2 135.8 506.2 C134.7 499.4 134.5 499.4 125.0 509.5 C104.9 530.8 88.1 563.3 85.3 586.2 C84.4 594.1 83.0 595.3 81.9 589.3 C75.7 554.2 89.7 516.9 121.5 483.4 L130.5 474.0 128.9 460.0 C128.0 451.8 127.3 433.1 127.4 413.9 C127.4 391.3 127.0 381.9 126.1 382.4 C125.4 382.9 122.2 385.0 119.1 387.3 C107.1 395.9 98.4 397.3 92.1 391.7 C87.4 387.4 83.6 372.9 87.2 372.9 C87.9 372.9 88.5 373.7 88.5 374.7 C88.5 375.7 89.7 377.6 91.2 379.0 C97.5 384.8 109.2 380.2 122.7 366.5 C130.4 358.6 130.4 358.6 133.4 340.8 C148.4 252.8 196.1 179.7 267.1 136.1 C282.8 126.5 303.7 116.1 304.9 117.3 C305.3 117.7 305.3 118.2 305.1 118.4 C304.8 118.6 299.9 122.1 294.2 126.0 C232.9 168.7 187.6 227.6 164.9 294.1 C161.2 304.8 155.0 329.4 155.0 333.3 C155.0 334.2 164.2 326.1 175.6 315.4 C288.4 208.3 372.6 149.9 470.8 110.4 C565.8 72.2 635.2 70.8 712.4 105.4 C723.2 110.2 729.6 114.6 722.8 112.6 C721.7 112.3 715.1 110.9 708.4 109.5 C649.6 97.8 592.6 100.5 534.8 117.5 C423.0 150.6 323.2 212.2 182.4 335.1 L150.3 363.2 149.3 376.3 C147.4 402.1 148.6 449.8 151.2 454.1 C152.0 455.3 154.4 453.9 160.7 448.9 C194.7 421.6 274.0 377.7 328.6 355.9 C471.1 299.0 603.3 288.5 740.4 323.2 C820.9 343.6 891.2 379.8 932.0 421.7 C946.0 436.1 958.8 455.9 956.0 458.7 C955.7 459.0 951.5 455.9 946.7 451.8 C894.3 406.7 784.8 361.9 691.1 347.2 C622.8 336.4 554.9 337.4 479.4 350.2 C380.2 367.0 248.3 419.3 171.0 472.4 C154.0 484.0 155.2 482.6 156.4 490.8 C159.6 511.4 178.1 576.1 182.0 580.1 C182.5 580.7 186.6 578.5 191.0 575.4 C216.7 557.5 251.7 549.6 305.2 549.6 C384.3 549.6 440.7 565.4 553.2 619.0 C661.4 670.5 714.4 690.7 767.5 700.8 C820.9 711.0 877.6 708.4 914.5 694.1 C925.1 690.1 926.4 690.3 920.7 695.1 C867.4 740.7 783.7 748.7 686.8 717.4 C662.3 709.4 609.6 689.0 587.8 678.9 C582.6 676.5 578.1 674.5 577.9 674.5 C577.5 674.5 536.6 655.7 516.3 646.2 C446.0 613.3 390.5 594.8 341.5 587.8 C280.1 579.0 227.0 587.6 201.7 610.3 L196.2 615.3 201.1 624.8 C254.4 728.2 348.8 833.7 436.3 887.9 C520.9 940.2 598.2 956.3 675.1 937.5 C694.9 932.7 693.0 934.9 670.2 943.4 C624.9 960.2 593.6 964.9 550.1 961.3 Z"/>
+<radialGradient id="spG"><stop class="sg0" offset="0" stop-color="#ffb070" stop-opacity=".9"/><stop class="sg1" offset=".45" stop-color="#f05c04" stop-opacity=".35"/><stop class="sg1" offset="1" stop-color="#f05c04" stop-opacity="0"/></radialGradient>
+<linearGradient id="spB" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="spM" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect class="sp-band" x="-260" y="-200" width="260" height="1500" fill="url(#spB)"/></mask>
+<mask id="spK1" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><path class="sp-mp sp-l1" pathLength="1" d="M61.9 565.8 L82.1 543.6 L90.8 533.5 L99.8 523.6 L109.1 513.9 L118.6 504.4 L128.4 495.1 L138.5 486.1 L148.8 477.2 L159.4 468.5 L170.2 460.1 L181.3 451.9 L192.5 443.9 L204.0 436.2 L215.7 428.7 L227.5 421.4 L239.6 414.3 L251.9 407.5 L264.3 400.9 L276.9 394.6 L289.6 388.5 L302.5 382.6 L315.6 377.0 L328.7 371.7 L342.0 366.6 L355.5 361.8 L369.0 357.2 L382.6 352.9 L396.4 348.8 L410.2 345.0 L424.1 341.5 L438.1 338.3 L452.1 335.3 L466.2 332.6 L480.4 330.2 L494.6 328.1 L508.8 326.3 L523.1 324.7 L537.3 323.5 L551.6 322.5 L565.9 321.8 L580.2 321.4 L594.5 321.4 L608.7 321.6 L623.0 322.2 L637.2 323.0 L651.3 324.2 L665.4 325.7 L679.5 327.5 L693.5 329.7 L707.4 332.1 L721.2 334.9 L735.0 338.1 L748.7 341.5 L762.2 345.3 L775.7 349.5 L789.0 354.0 L802.3 358.9 L815.3 364.1 L828.3 369.6 L841.1 375.6 L853.8 381.9 L866.3 388.5 L878.6 395.5 L890.7 402.9 L902.7 410.7 L914.5 418.9 L926.1 427.4 L937.5 436.3 L948.6 445.6 L959.6 455.3 L982.7 474.5" fill="none" stroke="#fff" stroke-width="73.9" stroke-linecap="butt" stroke-linejoin="round"/></mask><mask id="spK2" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><path class="sp-mp sp-l2" pathLength="1" d="M256.9 858.3 L232.5 840.8 L218.1 832.9 L205.1 823.5 L193.5 812.8 L183.1 800.8 L174.2 787.8 L166.6 773.9 L160.4 759.3 L155.6 744.3 L152.1 728.9 L150.1 713.4 L149.5 697.9 L150.3 682.7 L152.6 667.8 L156.3 653.4 L161.4 639.9 L168.0 627.2 L176.0 615.6 L185.6 605.3 L196.4 596.2 L208.4 588.3 L221.3 581.6 L235.0 576.1 L249.4 571.7 L264.3 568.3 L279.4 566.1 L294.7 564.8 L309.9 564.5 L325.2 565.1 L340.5 566.5 L355.7 568.7 L370.8 571.6 L385.9 575.1 L400.9 579.2 L415.9 583.7 L430.7 588.6 L445.3 593.9 L459.9 599.5 L474.4 605.4 L488.8 611.5 L503.2 617.8 L517.4 624.2 L531.7 630.8 L545.8 637.4 L560.0 644.0 L574.1 650.6 L588.2 657.2 L602.3 663.6 L616.4 669.9 L630.6 676.0 L644.7 681.9 L658.9 687.5 L673.1 692.8 L687.4 697.7 L701.7 702.2 L716.1 706.3 L730.6 709.9 L745.2 713.0 L759.9 715.4 L774.7 717.3 L789.6 718.6 L804.6 719.1 L819.8 718.9 L835.2 717.9 L850.6 716.1 L866.3 713.5 L882.1 709.9 L898.2 705.4 L914.4 699.8 L930.8 693.3 L959.2 683.6" fill="none" stroke="#fff" stroke-width="73.9" stroke-linecap="butt" stroke-linejoin="round"/></mask><mask id="spK3" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><path class="sp-mp sp-l3" pathLength="1" d="M756.5 122.1 L728.1 112.5 L717.5 108.5 L706.9 104.9 L696.2 101.7 L685.6 99.1 L674.9 96.8 L664.3 95.0 L653.6 93.6 L643.0 92.5 L632.4 91.9 L621.7 91.7 L611.1 91.8 L600.6 92.3 L590.0 93.1 L579.5 94.2 L569.0 95.7 L558.5 97.5 L548.1 99.6 L537.7 101.9 L527.3 104.6 L517.0 107.5 L506.8 110.6 L496.6 114.1 L486.5 117.7 L476.4 121.6 L466.4 125.6 L456.5 129.9 L446.6 134.4 L436.8 139.0 L427.1 143.8 L417.5 148.8 L407.9 153.9 L398.5 159.1 L389.1 164.4 L379.9 169.9 L370.7 175.5 L361.6 181.1 L352.7 186.8 L343.8 192.7 L334.9 198.6 L326.2 204.6 L317.5 210.7 L308.8 216.8 L300.2 223.1 L291.6 229.4 L283.0 235.8 L274.4 242.3 L265.9 248.9 L257.4 255.5 L249.0 262.3 L240.6 269.1 L232.3 276.0 L224.1 283.0 L216.0 290.1 L207.9 297.3 L199.9 304.5 L192.1 311.7 L184.3 319.0 L176.5 326.2 L168.9 333.3 L161.4 340.4 L154.0 347.4 L146.6 354.3 L139.3 361.0 L132.0 367.3 L124.7 373.2 L117.2 378.7 L109.6 383.5 L101.8 387.7 L93.7 391.1 L67.2 405.1" fill="none" stroke="#fff" stroke-width="73.9" stroke-linecap="butt" stroke-linejoin="round"/></mask><mask id="spK4" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><path class="sp-mp sp-l4" pathLength="1" d="M338.0 100.0 L311.8 114.7 L294.3 122.9 L277.8 132.2 L262.3 142.5 L247.7 153.7 L234.1 165.9 L221.5 178.8 L209.8 192.5 L199.1 206.8 L189.2 221.8 L180.2 237.3 L172.2 253.2 L165.0 269.6 L158.6 286.3 L153.1 303.2 L148.5 320.4 L144.6 337.7 L141.6 355.0 L139.4 372.4 L137.9 389.7 L137.2 407.0 L137.3 424.2 L138.0 441.4 L139.4 458.5 L141.6 475.6 L144.3 492.5 L147.7 509.4 L151.7 526.2 L156.3 542.9 L161.5 559.4 L167.2 575.9 L173.4 592.2 L180.1 608.4 L187.4 624.5 L195.0 640.3 L203.2 656.1 L211.7 671.7 L220.7 687.0 L230.1 702.2 L239.8 717.2 L250.0 731.9 L260.6 746.4 L271.6 760.6 L283.0 774.5 L294.8 788.1 L306.9 801.3 L319.4 814.3 L332.3 826.8 L345.6 839.0 L359.2 850.8 L373.2 862.2 L387.6 873.1 L402.3 883.6 L417.3 893.6 L432.7 903.1 L448.4 912.0 L464.4 920.2 L480.7 927.7 L497.3 934.3 L514.1 940.0 L531.2 944.8 L548.4 948.5 L565.9 951.1 L583.6 952.6 L601.5 952.7 L619.6 951.5 L637.8 949.0 L656.1 944.9 L674.5 939.3 L693.1 932.0 L721.8 923.2" fill="none" stroke="#fff" stroke-width="73.9" stroke-linecap="butt" stroke-linejoin="round"/></mask>
+</defs>
+<ellipse class="sp-glow" cx="512" cy="512" rx="560" ry="560" fill="url(#spG)"/>
+<g class="sp-ball">
+<ellipse class="sp-sh" cx="512.0" cy="512.0" rx="448.2" ry="458.0" fill="#011c4b"/>
+<ellipse class="sp-bd" cx="476.3" cy="487.4" rx="411.2" ry="437.1" fill="#01286e"/>
+<use href="#spShape" class="sp-or" mask="url(#spK1)"/><use href="#spShape" class="sp-or" mask="url(#spK2)"/><use href="#spShape" class="sp-or" mask="url(#spK3)"/><use href="#spShape" class="sp-or" mask="url(#spK4)"/>
+<use href="#spShape" fill="#fff" mask="url(#spM)" opacity=".95"/>
+</g>
+<g transform="translate(735 122)"><path class="sp-st sp-s1" d="M0 -85 C6.0 -18.7 18.7 -6.0 85 0 C18.7 6.0 6.0 18.7 0 85 C-6.0 18.7 -18.7 6.0 -85 0 C-18.7 -6.0 -6.0 -18.7 0 -85 Z"/></g>
+<g transform="translate(612 58)"><path class="sp-st sp-s2" d="M0 -34 C2.4 -7.5 7.5 -2.4 34 0 C7.5 2.4 2.4 7.5 0 34 C-2.4 7.5 -7.5 2.4 -34 0 C-7.5 -2.4 -2.4 -7.5 0 -34 Z"/></g>
+<g transform="translate(836 232)"><path class="sp-st sp-s3" d="M0 -28 C2.0 -6.2 6.2 -2.0 28 0 C6.2 2.0 2.0 6.2 0 28 C-2.0 6.2 -6.2 2.0 -28 0 C-6.2 -2.0 -2.0 -6.2 0 -28 Z"/></g>
+</svg></div>
+<script>(function(){var s=document.getElementById("sp");if(!s)return;function rm(){if(s&&s.parentNode)s.parentNode.removeChild(s);s=null}
+s.addEventListener("animationend",function(e){if(e.animationName==="spOut"||e.animationName==="spSkip")rm()});
+s.addEventListener("click",function(){s.classList.add("sp-skip")});
+setTimeout(rm,6000)})();</script>
+
 <main id="app"></main>
 <input type="file" id="cf" accept="image/*" style="display:none">
 <script>
@@ -62,26 +122,40 @@ trophy:'<path d="M9 4h14v8a7 7 0 0 1-14 0zM9 7H4v2a5 5 0 0 0 5 5M23 7h5v2a5 5 0 
 whistle:'<circle cx="11" cy="20" r="7"/><path d="M16 15l12-5v6l-8 3M11 13V8"/>',
 jersey:'<path d="M11 4L4 8l3 6 3-2v16h12V12l3 2 3-6-7-4c-1 3-4 3-5 3s-4 0-5-3z"/>'};
 function ic(n,z){return'<svg width="'+z+'" height="'+z+'" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle" aria-hidden="true">'+(LG[n]||LG.ball)+'</svg>'}
-function ball(z){return ic(cfg.logo,z)}
+var LGS="M550.1 961.3 C517.6 958.6 467.4 943.2 439.6 927.3 C378.8 892.7 331.3 852.5 279.3 791.5 C243.8 749.8 197.9 680.5 181.9 644.3 C178.6 636.9 177.9 637.2 173.5 648.7 C150.3 708.7 164.1 769.9 213.4 826.3 C228.3 843.3 227.8 845.0 211.6 832.9 C168.4 801.0 143.0 757.2 136.3 703.4 C132.3 670.7 142.8 627.2 160.1 605.3 L163.8 600.7 158.9 587.4 C148.4 559.1 138.8 525.2 135.8 506.2 C134.7 499.4 134.5 499.4 125.0 509.5 C104.9 530.8 88.1 563.3 85.3 586.2 C84.4 594.1 83.0 595.3 81.9 589.3 C75.7 554.2 89.7 516.9 121.5 483.4 L130.5 474.0 128.9 460.0 C128.0 451.8 127.3 433.1 127.4 413.9 C127.4 391.3 127.0 381.9 126.1 382.4 C125.4 382.9 122.2 385.0 119.1 387.3 C107.1 395.9 98.4 397.3 92.1 391.7 C87.4 387.4 83.6 372.9 87.2 372.9 C87.9 372.9 88.5 373.7 88.5 374.7 C88.5 375.7 89.7 377.6 91.2 379.0 C97.5 384.8 109.2 380.2 122.7 366.5 C130.4 358.6 130.4 358.6 133.4 340.8 C148.4 252.8 196.1 179.7 267.1 136.1 C282.8 126.5 303.7 116.1 304.9 117.3 C305.3 117.7 305.3 118.2 305.1 118.4 C304.8 118.6 299.9 122.1 294.2 126.0 C232.9 168.7 187.6 227.6 164.9 294.1 C161.2 304.8 155.0 329.4 155.0 333.3 C155.0 334.2 164.2 326.1 175.6 315.4 C288.4 208.3 372.6 149.9 470.8 110.4 C565.8 72.2 635.2 70.8 712.4 105.4 C723.2 110.2 729.6 114.6 722.8 112.6 C721.7 112.3 715.1 110.9 708.4 109.5 C649.6 97.8 592.6 100.5 534.8 117.5 C423.0 150.6 323.2 212.2 182.4 335.1 L150.3 363.2 149.3 376.3 C147.4 402.1 148.6 449.8 151.2 454.1 C152.0 455.3 154.4 453.9 160.7 448.9 C194.7 421.6 274.0 377.7 328.6 355.9 C471.1 299.0 603.3 288.5 740.4 323.2 C820.9 343.6 891.2 379.8 932.0 421.7 C946.0 436.1 958.8 455.9 956.0 458.7 C955.7 459.0 951.5 455.9 946.7 451.8 C894.3 406.7 784.8 361.9 691.1 347.2 C622.8 336.4 554.9 337.4 479.4 350.2 C380.2 367.0 248.3 419.3 171.0 472.4 C154.0 484.0 155.2 482.6 156.4 490.8 C159.6 511.4 178.1 576.1 182.0 580.1 C182.5 580.7 186.6 578.5 191.0 575.4 C216.7 557.5 251.7 549.6 305.2 549.6 C384.3 549.6 440.7 565.4 553.2 619.0 C661.4 670.5 714.4 690.7 767.5 700.8 C820.9 711.0 877.6 708.4 914.5 694.1 C925.1 690.1 926.4 690.3 920.7 695.1 C867.4 740.7 783.7 748.7 686.8 717.4 C662.3 709.4 609.6 689.0 587.8 678.9 C582.6 676.5 578.1 674.5 577.9 674.5 C577.5 674.5 536.6 655.7 516.3 646.2 C446.0 613.3 390.5 594.8 341.5 587.8 C280.1 579.0 227.0 587.6 201.7 610.3 L196.2 615.3 201.1 624.8 C254.4 728.2 348.8 833.7 436.3 887.9 C520.9 940.2 598.2 956.3 675.1 937.5 C694.9 932.7 693.0 934.9 670.2 943.4 C624.9 960.2 593.6 964.9 550.1 961.3 Z";
+function ball(z){var k=z<45?16:0;return'<svg width="'+z+'" height="'+z+'" viewBox="0 0 1024 1024" style="vertical-align:middle" aria-hidden="true"><ellipse cx="512" cy="512" rx="448" ry="458" fill="currentColor" opacity=".2"/><path d="'+LGS+'" fill="currentColor" stroke="currentColor" stroke-width="'+k+'" stroke-linejoin="round"/></svg>'}
 function setCfg(k,v){cfg[k]=k==="size"?+v:(k==="chk"?v==="1":v);saveCfg();applyCfg();render()}
 function resetCfg(){cfg={ac:"#e25a12",mode:"auto",logo:"ball",title:"",size:0,lang:cfg.lang,chk:false};saveCfg();applyCfg();render()}
 function openSet(){setv=true;render()}
 function closeSet(){setv=false;render()}
 function cbtn(l,k,v,on){return"<button class='"+(on?"p":"")+"' onclick='setCfg(\""+k+"\",\""+v+"\")'>"+l+"</button>"}
 function settings(){
-  var h="<div class='row np'><button onclick='closeSet()'>← Partidos</button></div><div class='tt' style='font-size:1.5rem'>Ajustes</div>";
+  var h="<div class='row np'><button onclick='closeSet()'>← Menú</button></div><div class='tt' style='font-size:1.5rem'>Ajustes</div>";
   h+="<div class='card'><b>Idioma</b><div class='row'>"+cbtn("Castellano","lang","es",cfg.lang==="es")+cbtn("English","lang","en",cfg.lang==="en")+cbtn("Català","lang","ca",cfg.lang==="ca")+"</div></div>";
   h+="<div class='card'><b>Aspecto</b><div class='row'>"+cbtn("Automático","mode","auto",cfg.mode==="auto")+cbtn("Claro","mode","light",cfg.mode==="light")+cbtn("Oscuro","mode","dark",cfg.mode==="dark")+"</div></div>";
   h+="<div class='card'><b>Color principal</b><div class='row'>"+["#e25a12","#1f6fd1","#2e9e5b","#d63a3a","#7b4fd1","#12a6a0","#3a4350"].map(function(c){return"<button class='sw2"+(cfg.ac===c?" on":"")+"' style='background:"+c+"' onclick='setCfg(\"ac\",\""+c+"\")'></button>"}).join("")+"<input type='color' value='"+cfg.ac+"' onchange='setCfg(\"ac\",this.value)' style='width:44px;height:44px;border:0;background:none;padding:0'></div></div>";
-  h+="<div class='card'><b>Símbolo del logo</b><div class='row'>"+Object.keys(LG).map(function(n){return"<button class='lg"+(cfg.logo===n?" p":"")+"' onclick='setCfg(\"logo\",\""+n+"\")'>"+ic(n,28)+"</button>"}).join("")+"</div></div>";
   h+="<div class='card'><b>Nombre de la cabecera</b><input type='text' maxlength='24' value='"+esc(cfg.title)+"' placeholder='Partidos' onchange='setCfg(\"title\",this.value)'></div>";
   h+="<div class='card'><b>Tamaño del texto</b><div class='row'>"+cbtn("Normal","size",0,cfg.size===0)+cbtn("Grande","size",1,cfg.size===1)+cbtn("Muy grande","size",2,cfg.size===2)+"</div></div>";
   h+="<div class='card'><b>Avisos de comprobación</b><div class='mu'>Avisos sobre jugadas que faltan o puntos que no cuadran con la web.</div><div class='row'>"+cbtn("Ocultar","chk","0",!cfg.chk)+cbtn("Mostrar","chk","1",cfg.chk)+"</div></div>";
   h+="<div class='card'><b>Vista previa</b><div class='bs' style='margin-top:8px'><b class='big' style='color:var(--ac)'>74</b><span class='dash'>–</span><b class='big'>5</b><div class='tn'>Equipo A</div><div class='td'></div><div class='tn'>Equipo B</div></div></div>";
+  h+="<details class='card'><summary>Importar resumen de IA y copia de seguridad</summary><div style='margin-top:10px'><b>Importar resumen de una IA</b><div class='mu'>Pega el resumen completo (con tablas). Se guarda como «resumen importado».</div><textarea id='rs' placeholder='Pega aquí el resumen'></textarea><div class='row'><button onclick='impSum()'>Importar resumen</button></div></div>";
+  h+="<div style='margin-top:10px'><b>Copia de seguridad</b><div class='mu'>Guarda este texto en Notas o envíatelo. Para recuperar, pégalo y pulsa Restaurar.</div><textarea id='bk' placeholder='Aquí aparece la copia, o pega una para restaurar'></textarea><div class='row'><button class='p' onclick='expAll()'>Copiar copia de seguridad</button><button onclick='impAll()'>Restaurar desde texto</button></div><div class='mu' id='bkm'></div></div></details>";
+  h+="<p class='mu' style='text-align:center'>Los partidos se guardan en este navegador o app, en este dispositivo. Se pierden si borras los datos. "+esc(lastBk())+"</p>";
   h+="<div class='row'><button onclick='resetCfg()'>Restaurar valores originales</button></div>";
   return h;
 }
 var D={
+"Mis partidos":["My games", "Els meus partits"],
+"← Menú":["← Menu", "← Menú"],
+"Continuar último partido":["Continue last game", "Continua l'últim partit"],
+"Herramientas":["Tools", "Eines"],
+"Pegar jugadas":["Paste plays", "Enganxa jugades"],
+"Pegar jugadas (si la web falla)":["Paste plays (if the web fails)", "Enganxa jugades (si el web falla)"],
+"Web":["Web", "Web"],
+"Crea uno en «Partido nuevo» para empezar.":["Create one in \"New game\" to get started.", "Crea'n un a «Partit nou» per començar."],
+"Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».":["This game has no link yet. Tap \"Web\", open the game and its \"Play by play\" tab, and tap \"Capture\".", "Aquest partit encara no té enllaç. Prem «Web», obre el partit i la pestanya «Jugada a jugada», i prem «Captura»."],
+"T2 y T3: canastas anotadas. TL: tiros libres anotados/tirados. Total: puntos. Las faltas cuentan las cometidas por el jugador, sin las recibidas.":["T2 and T3: baskets made. TL: free throws made/attempted. Total: points. Fouls are those committed by the player, not those received.", "T2 i T3: cistelles anotades. TL: tirs lliures anotats/tirats. Total: punts. Les faltes són les comeses pel jugador, sense les rebudes."],
+"canastas anotadas (TL: anotados/tirados). Total: puntos":["baskets made (TL: made/attempted). Total: points", "cistelles anotades (TL: anotats/tirats). Total: punts"],
 "Min: tiempo en pista (mm:ss), calculado con las entradas y salidas de cada jugador. «—» = no se ha podido calcular.":["Min: time on court (mm:ss), calculated from each player's entries and exits. \"—\" = could not be calculated.","Min: temps en pista (mm:ss), calculat amb les entrades i sortides de cada jugador. «—» = no s'ha pogut calcular."],
 "Min: tiempo en pista (mm:ss), calculado con las entradas y salidas de cada jugador.":["Min: time on court (mm:ss), calculated from each player's entries and exits.","Min: temps en pista (mm:ss), calculat amb les entrades i sortides de cada jugador."],
 "Duración del período:":["Period length:","Durada del període:"],"Automática":["Automatic","Automàtica"],
@@ -284,6 +358,7 @@ function parse(text){
     else if(NOR&&ly===1){for(var j2=i+1;j2<=i+4&&j2<end;j2++){if(/^\d+$/.test(t[j2])){dr=t[j2];break}}}
     if(!o.ev[sig])o.ev[sig]={per:p,name:name,kind:kind,n:0,fc:fc,pm:null,tm:ly,d:dr};
     else if(!o.ev[sig].d&&dr)o.ev[sig].d=dr;
+    if(kind==="m"&&o.ev[sig].mk==null)o.ev[sig].mk=/^tir lliure/.test(ka)?1:(/^tir de 3/.test(ka)?3:(/^tir de 2/.test(ka)?2:0));
     if(NOR&&(kind==="t2"||kind==="t3"||kind==="tl"))EV.push({sig:sig,pts:{t2:2,t3:3,tl:1}[kind],side:o.ev[sig].tm});
     if(pm!==null&&(o.ev[sig].pm===null||pm>o.ev[sig].pm))o.ev[sig].pm=pm;
     o.ev[sig].n++;
@@ -311,7 +386,7 @@ function merge(g,o,replace){
   for(var k in o.roster)g.roster[k]=o.roster[k];
   for(var k in o.markers)g.markers[k]=o.markers[k];
   if(replace)g.ev={};
-  for(var s in o.ev){var e=o.ev[s];if(!g.ev[s])g.ev[s]={per:e.per,name:e.name,kind:e.kind,n:e.n,fc:e.fc,pm:e.pm==null?null:e.pm,tm:e.tm==null?null:e.tm,d:e.d||null};else{if(!g.ev[s].d&&e.d)g.ev[s].d=e.d;if(g.ev[s].tm==null)g.ev[s].tm=e.tm==null?null:e.tm;g.ev[s].n=Math.max(g.ev[s].n,e.n);if(e.pm!=null&&(g.ev[s].pm==null||e.pm>g.ev[s].pm))g.ev[s].pm=e.pm}}
+  for(var s in o.ev){var e=o.ev[s];if(!g.ev[s])g.ev[s]={per:e.per,name:e.name,kind:e.kind,n:e.n,fc:e.fc,pm:e.pm==null?null:e.pm,tm:e.tm==null?null:e.tm,d:e.d||null,mk:e.mk==null?null:e.mk};else{if(g.ev[s].mk==null&&e.mk!=null)g.ev[s].mk=e.mk;if(!g.ev[s].d&&e.d)g.ev[s].d=e.d;if(g.ev[s].tm==null)g.ev[s].tm=e.tm==null?null:e.tm;g.ev[s].n=Math.max(g.ev[s].n,e.n);if(e.pm!=null&&(g.ev[s].pm==null||e.pm>g.ev[s].pm))g.ev[s].pm=e.pm}}
   if(replace||!g.sub)g.sub=[];
   var sg2={};g.sub.forEach(function(e){sg2[e.p+"|"+e.n+"|"+e.k+"|"+e.c]=1});
   (o.sub||[]).forEach(function(e){var q=e.p+"|"+e.n+"|"+e.k+"|"+e.c;if(!sg2[q]){sg2[q]=1;g.sub.push(e)}});
@@ -356,15 +431,15 @@ function minutes(g,r,tmap){
   });
   return res}
 function calc(g){
-  var r={pl:[{},{},{}],pp:[{},{},{}],tot:[0,0,0]},per={};
+  var r={pl:[{},{},{}],pp:[{},{},{}],tot:[0,0,0],noMk:false},per={};
   for(var s in g.ev){
     var e=g.ev[s],ro=g.roster[e.name],tm=ro?ro.team:(e.tm==null?2:e.tm);if(tm>1)tm=2;
-    var P=r.pl[tm];if(!P[e.name])P[e.name]={t2:0,t3:0,tl:0,f:0,d:ro?ro.dorsal:(e.d||"?"),pm:0};
+    var P=r.pl[tm];if(!P[e.name])P[e.name]={t2:0,t3:0,tl:0,f:0,c2:0,c3:0,tm:0,tx:0,d:ro?ro.dorsal:(e.d||"?"),pm:0};
     if(!ro&&e.d&&P[e.name].d==="?")P[e.name].d=e.d;
     if(e.pm)P[e.name].pm=Math.max(P[e.name].pm||0,e.pm);
-    if(e.kind==="m")continue;
+    if(e.kind==="m"){if(e.mk===1)P[e.name].tx+=e.n;else if(e.mk==null)r.noMk=true;continue}
     if(e.kind==="f"){P[e.name].f+=e.n;if(e.fc)P[e.name].fm=Math.max(P[e.name].fm||0,e.fc)}
-    else{var v={t2:2,t3:3,tl:1}[e.kind]*e.n;P[e.name][e.kind]+=v;r.tot[tm]+=v;r.pp[tm][e.per]=(r.pp[tm][e.per]||0)+v;per[e.per]=1}
+    else{var v={t2:2,t3:3,tl:1}[e.kind]*e.n;P[e.name][e.kind]+=v;P[e.name][e.kind==="t2"?"c2":(e.kind==="t3"?"c3":"tm")]+=e.n;r.tot[tm]+=v;r.pp[tm][e.per]=(r.pp[tm][e.per]||0)+v;per[e.per]=1}
   }
   r.pl.forEach(function(P){for(var n in P)if(P[n].fm)P[n].f=P[n].fm});
   for(var k in g.markers)per[k]=1;
@@ -387,7 +462,7 @@ function calc(g){
     var fl=dg>ag?1:0;
     g.sub.forEach(function(e){var ro=g.roster[e.n],tm=tmap[e.n];
       if(tm===undefined){tm=e.s===undefined?2:((sv[e.n][1]>sv[e.n][0]?1:0)^fl);tmap[e.n]=tm}
-      if(tm>1)tm=2;if(!r.pl[tm][e.n])r.pl[tm][e.n]={t2:0,t3:0,tl:0,f:0,d:ro?ro.dorsal:(e.d||"?"),pm:0};
+      if(tm>1)tm=2;if(!r.pl[tm][e.n])r.pl[tm][e.n]={t2:0,t3:0,tl:0,f:0,c2:0,c3:0,tm:0,tx:0,d:ro?ro.dorsal:(e.d||"?"),pm:0};
       else if(r.pl[tm][e.n].d==="?"&&e.d)r.pl[tm][e.n].d=e.d});
     var M=minutes(g,r,tmap);r.mwarn=M.warn;
     r.pl.forEach(function(P){for(var n in P)if(M.mn[n]!==undefined)P[n].mn=M.mn[n]});r.hasMin=true}
@@ -418,14 +493,14 @@ function setCrest(file,name){
   r.readAsDataURL(file)}
 function title(g){return g.teams&&g.teams.length===2?fixT(g.teams).join(" - "):"Partido sin nombre"}
 function fmt(ts){return ts?new Date(ts).toLocaleString(LOC[cfg.lang]||"es-ES",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"-"}
-function tbl(P,hm){
+function tlTxt(x,nm){return nm?x.tm:x.tm+"/"+(x.tm+x.tx)}
+function tbl(P,hm,nm){
   var ns=Object.keys(P).sort(function(a,b){var x=P[a],y=P[b];return(y.t2+y.t3+y.tl)-(x.t2+x.t3+x.tl)||a.localeCompare(b)});
   if(!ns.length)return'<p class="mu">Sin jugadas de puntos ni faltas.</p>';
-  var s=[0,0,0,0,0],h='<div class="sw"><table><thead><tr><th>Jugador</th>'+(hm?'<th>Min</th>':'')+'<th>T2</th><th>T3</th><th>TL</th><th>Total</th><th>Faltas</th></tr></thead><tbody>';
-  ns.forEach(function(n){var x=P[n],tt=x.t2+x.t3+x.tl;s[0]+=x.t2;s[1]+=x.t3;s[2]+=x.tl;s[3]+=tt;s[4]+=x.f;
-    h+="<tr><td>"+esc(x.d)+" "+esc(n)+"</td>"+(hm?"<td>"+fm(x.mn)+"</td>":"")+"<td>"+x.t2+"</td><td>"+x.t3+"</td><td>"+x.tl+"</td><td><b>"+tt+"</b></td><td>"+x.f+"</td></tr>"});
-  return h+"</tbody><tfoot><tr><td>Equipo</td>"+(hm?"<td></td>":"")+"<td>"+s[0]+"</td><td>"+s[1]+"</td><td>"+s[2]+"</td><td>"+s[3]+"</td><td>"+s[4]+"</td></tr></tfoot></table></div>";
-}
+  var s=[0,0,0,0,0,0],h='<div class="sw"><table><thead><tr><th>Jugador</th>'+(hm?'<th>Min</th>':'')+'<th>T2</th><th>T3</th><th>TL</th><th>Total</th><th>Faltas</th></tr></thead><tbody>';
+  ns.forEach(function(n){var x=P[n],tt=x.t2+x.t3+x.tl;s[0]+=x.c2;s[1]+=x.c3;s[2]+=x.tm;s[5]+=x.tx;s[3]+=tt;s[4]+=x.f;
+    h+="<tr><td>"+esc(x.d)+" "+esc(n)+"</td>"+(hm?"<td>"+fm(x.mn)+"</td>":"")+"<td>"+x.c2+"</td><td>"+x.c3+"</td><td>"+tlTxt(x,nm)+"</td><td><b>"+tt+"</b></td><td>"+x.f+"</td></tr>"});
+  return h+"</tbody><tfoot><tr><td>Equipo</td>"+(hm?"<td></td>":"")+"<td>"+s[0]+"</td><td>"+s[1]+"</td><td>"+(nm?s[2]:s[2]+"/"+(s[2]+s[5]))+"</td><td>"+s[3]+"</td><td>"+s[4]+"</td></tr></tfoot></table></div>"}
 function lastBk(){try{var t=+localStorage.getItem(KEY+"_bk");if(!t)return"Todavía no has hecho ninguna copia de seguridad.";var d=Math.floor((Date.now()-t)/864e5);return"Última copia de seguridad: "+(d<1?"hoy":"hace "+d+" días")+"."}catch(e){return""}}
 function nper(g,ps){return g.nper||(Math.max.apply(null,ps.concat([0]))>4?8:4)}
 var LAB=null;function lb(p){return LAB&&LAB[p-1]||"P"+p}
@@ -438,34 +513,63 @@ function board(T,tot,N,gets,cp,sub){T=fixT(T);CT=T;
 }
 function won(gets,N,cp){if(N!==8)return"";var a=0,b=0,n=0;for(var p=1;p<=N;p++){if(p===cp)continue;var x=gets[0](p),y=gets[1](p);if(x===undefined||y===undefined)continue;n++;if(x>y)a++;else if(y>x)b++}
   return n>=2?"<div class='mu'>Períodos ganados (cuenta propia, no oficial): "+a+" – "+b+"</div>":""}
-function home(){
-  var h="<div class='hd'><div class='ic'>"+ball(38)+"</div><div><div class='tt'>"+esc(cfg.title||"Partidos")+"</div><div class='mu'>Seguimiento FCBQ</div></div><button onclick='openSet()' style='margin-left:auto;font-size:1.3rem;padding:8px 12px'>⚙</button></div>";
-  h+=webHome();
-  h+="<div class='card'><b>Nuevo partido</b><div class='mu'>Copia la página del partido (pestaña «Jugada a jugada», seleccionar todo, copiar) y pulsa el botón: la app lee el portapapeles. Si no puede, pega el texto en el cuadro.</div><textarea id='nt' placeholder='Pega aquí el texto'></textarea><div class='row'><button class='p' onclick='saveNew()'>Pegar y guardar partido</button></div></div>";
-  if(!games.length)h+="<div class='em'>"+ball(64)+"<b>Todavía no hay partidos</b><div class='mu'>Pega arriba el texto de un partido para empezar.</div></div>";
+var scr="menu",hp=0,ign=0,lkey="";
+function lastG(){var a=games.slice().sort(function(a,b){return(b.updated||0)-(a.updated||0)});return a[0]||null}
+function gname(g){var T=g.kind==="resumen"?g.teams:fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"]);return T[0]+" – "+T[1]}
+function hdr(){return"<div class='hd'><div class='ic'>"+ball(38)+"</div><div><div class='tt'>"+esc(cfg.title||"Partidos")+"</div><div class='mu'>Seguimiento FCBQ</div></div></div>"}
+function menu(){
+  var h=hdr(),l=lastG();
+  h+="<div class='mn'><button class='p' onclick='goNew()'><span>＋</span> Partido nuevo</button><button onclick='goList()'><span>☰</span> Mis partidos</button><button onclick='openSet()'><span>⚙</span> Ajustes</button></div>";
+  if(l)h+="<div class='card it'><div><div class='mu'>Continuar último partido</div><b>"+esc(gname(l))+"</b></div><button onclick='openGame("+l.id+")'>Abrir</button></div>";
+  h+="<p class='mu' style='text-align:center'>Los partidos se guardan en este navegador o app, en este dispositivo. Se pierden si borras los datos. "+esc(lastBk())+"</p>";
+  return h}
+function newScr(){
+  var h="<div class='row np'><button onclick='toMenu()'>← Menú</button></div><div class='tt' style='font-size:1.5rem'>Partido nuevo</div>";
+  h+="<div class='card'><b>Desde la web</b><div class='mu'>Abre Bàsquet Català dentro de la app, ve a la pestaña «Jugada a jugada» del partido y pulsa «Capturar» (botón naranja): la app lee la página y guarda el partido.</div><div class='row'><button class='p' onclick='verWeb()'>Abrir la web</button><button onclick='openFav()'>★ Favoritos</button></div></div>";
+  h+="<details class='card'><summary>Herramientas</summary><div class='row'><button onclick='copiarCap()'>Copiar texto capturado</button></div></details>";
+  h+="<details class='card'><summary>Pegar jugadas (si la web falla)</summary><div class='mu' style='margin-top:8px'>Copia la página del partido (pestaña «Jugada a jugada», seleccionar todo, copiar) y pulsa el botón: la app lee el portapapeles. Si no puede, pega el texto en el cuadro.</div><textarea id='nt' placeholder='Pega aquí el texto'></textarea><div class='row'><button class='p' onclick='saveNew()'>Pegar y guardar partido</button></div></details>";
+  return h}
+function listScr(){
+  var h="<div class='row np'><button onclick='toMenu()'>← Menú</button></div><div class='tt' style='font-size:1.5rem'>Mis partidos</div>";
+  if(!games.length)h+="<div class='em'>"+ball(64)+"<b>Todavía no hay partidos</b><div class='mu'>Crea uno en «Partido nuevo» para empezar.</div></div>";
   games.slice().sort(function(a,b){return(b.updated||0)-(a.updated||0)}).forEach(function(g){
     var imp=g.kind==="resumen",T=imp?g.teams:(fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"])),t=imp?g.tot:calc(g).tot;
-    h+="<div class='card it'><div><b>"+crest(T[0],22,undefined,1)+esc(T[0])+" – "+crest(T[1],22,undefined,1)+esc(T[1])+"</b><div><b>"+cell(t[0])+" – "+cell(t[1])+"</b> <span class='mu'>"+(imp?"resumen importado":"con jugadas")+"</span></div><div class='mu'>"+esc(g.date||"")+" · actualizado "+fmt(g.updated)+"</div></div><button onclick='openGame("+g.id+")'>Abrir</button></div>"});
-  h+="<details class='card'><summary>Importar resumen de IA y copia de seguridad</summary><div style='margin-top:10px'><b>Importar resumen de una IA</b><div class='mu'>Pega el resumen completo (con tablas). Se guarda como «resumen importado».</div><textarea id='rs' placeholder='Pega aquí el resumen'></textarea><div class='row'><button onclick='impSum()'>Importar resumen</button></div></div>";
-  h+="<div style='margin-top:10px'><b>Copia de seguridad</b><div class='mu'>Guarda este texto en Notas o envíatelo. Para recuperar, pégalo y pulsa Restaurar.</div><textarea id='bk' placeholder='Aquí aparece la copia, o pega una para restaurar'></textarea><div class='row'><button class='p' onclick='expAll()'>Copiar copia de seguridad</button><button onclick='impAll()'>Restaurar desde texto</button></div><div class='mu' id='bkm'></div></div></details>";
-  h+="<p class='mu' style='text-align:center'>Los partidos se guardan en este navegador o app, en este dispositivo. Se pierden si borras los datos. "+esc(lastBk())+"</p>";
-  return h;
-}
+    h+="<div class='card it'><div><b>"+crest(T[0],22,undefined,1)+esc(T[0])+" – "+crest(T[1],22,undefined,1)+esc(T[1])+"</b><div><b>"+cell(t[0])+" – "+cell(t[1])+"</b> <span class='mu'>"+(imp?"resumen importado":"con jugadas")+"</span></div><div class='mu'>"+(g.date?esc(g.date)+" · ":"")+"Actualizado "+fmt(g.updated)+"</div></div><button onclick='openGame("+g.id+")'>Abrir</button></div>"});
+  return h}
+function goNew(){scr="new";render()}
+function goList(){scr="list";render()}
+function toMenu(){cur=null;rep=false;favv=false;setv=false;scr="menu";render()}
+function actRow(){return"<div class='row np'><button class='p' onclick='pdfShare()'>Descargar PDF</button><button onclick='openRep()'>Informe</button></div>"}
+function deep(){return!!(setv||favv||rep||cur||scr!=="menu")}
+function navH(){
+  if(deep()&&!hp){try{history.pushState({d:1},"")}catch(e){}hp=1}
+  else if(!deep()&&hp){ign=1;hp=0;try{history.back()}catch(e){ign=0}}
+  var k=setv?"s":(favv?"f":(cur?"g"+cur+(rep?"r":""):scr));if(k!==lkey){lkey=k;try{window.scrollTo(0,0)}catch(e){}}}
+window.addEventListener("popstate",function(){
+  if(ign){ign=0;return}
+  hp=0;
+  if(favv){favv=false;fsave=null}else if(setv)setv=false;else if(rep)rep=false;else if(cur){cur=null;scr="list"}else if(scr!=="menu")scr="menu";
+  render()});
 function game(g){LAB=g.labels||null;
   var r=calc(g),T=fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"]);
   var N=nper(g,r.per),mx=r.per.length?r.per[r.per.length-1]:0,cp=(mx&&!g.markers[mx])?mx:0;
   var gets=[0,1].map(function(i){return function(p){return r.per.indexOf(p)>=0?(r.pp[i][p]||0):undefined}});
-  var h="<div class='pr'>"+ball(28)+" Partidos FCBQ</div>"+topbar()+"";
+  var h="<div class='pr'>"+ball(28)+" Partidos FCBQ</div>";
+  if(rep)h+=topbar();
+  else h+="<div class='row np' style='justify-content:space-between'><button onclick='goHome()'>← Partidos</button><button onclick='openFav()'>★ Favoritos</button></div><div class='row np'><button onclick='verWebGame()'>Web</button><button class='p' onclick='actualizar()'>Actualizar</button></div>"+(g.url?"":"<div class='mu np'>Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».</div>");
   h+=board(T,r.tot,N,gets,cp,g.date)+won(gets,N,cp)+(g.comp?"<div class='mu' style='text-align:center'>"+esc(g.comp)+"</div>":"");
-  h+="<div class='mu'>Última actualización: "+fmt(g.updated)+(g.claimed!=null?" · jugadas leídas "+g.parsed+" de "+g.claimed:"")+"</div>";
-  vis(r.warn).forEach(function(w){h+="<div class='wa'>⚠ "+esc(w)+"</div>"});h+="</div>";
-  if(!rep)h+=webCard(g);
-  if(!rep)h+="<div class='card np'><b>Añadir jugadas</b><div class='mu'>Copia toda la página del partido y pulsa «Añadir y actualizar»: lee el portapapeles. Si no puede, pega el texto en el cuadro.</div><textarea id='tx' placeholder='Pega aquí el texto de la página'></textarea><div class='row'><button class='p' onclick='paste(false)'>Añadir y actualizar</button><button onclick='paste(true)'>Sustituir jugadas</button></div><div class='mu'>«Añadir» conserva lo ya guardado y no duplica. «Sustituir» borra las jugadas guardadas y usa solo esta pegada (útil si la web corrigió algo).</div></div>";
-  [0,1].forEach(function(i){h+="<h2>"+crest(T[i],24,undefined,1)+esc(T[i])+"</h2>"+tbl(r.pl[i],r.hasMin)});
-  if(Object.keys(r.pl[2]).length)h+="<h2>Sin equipo asignado</h2>"+tbl(r.pl[2],r.hasMin);
-  h+="<p class='mu'>T2: puntos de tiros de 2. T3: puntos de triples. TL: tiros libres. Las faltas cuentan las cometidas por el jugador, sin las recibidas.</p>"+(r.hasMin?"<p class='mu'>Min: tiempo en pista (mm:ss), calculado con las entradas y salidas de cada jugador. «—» = no se ha podido calcular.</p><div class='mu np'>Duración del período: <select onchange='setPlen(this.value)'>"+[[0,"Automática"],[5,"5 min"],[6,"6 min"],[7,"7 min"],[8,"8 min"],[10,"10 min"],[12,"12 min"]].map(function(o){return"<option value='"+o[0]+"'"+((g.plen||0)===o[0]?" selected":"")+">"+o[1]+"</option>"}).join("")+"</select></div>":"")+(rep?"":"<div class='row np'><button onclick='del()'>Eliminar partido</button></div>")+"";
-  return h;
-}
+  h+="<div class='mu'>Última actualización: "+fmt(g.updated)+(g.claimed!=null?" · jugadas leídas "+g.parsed+" de "+g.claimed:"")+"</div></div>";
+  [0,1].forEach(function(i){h+="<h2>"+crest(T[i],24,undefined,1)+esc(T[i])+"</h2>"+tbl(r.pl[i],r.hasMin,r.noMk)});
+  if(Object.keys(r.pl[2]).length)h+="<h2>Sin equipo asignado</h2>"+tbl(r.pl[2],r.hasMin,r.noMk);
+  h+="<p class='mu'>"+(r.noMk?"T2 y T3: canastas anotadas. TL: tiros libres anotados (en este partido no están guardados los fallados; captúralo de nuevo con «Sustituir jugadas» para ver los tirados). Total: puntos. Las faltas cuentan las cometidas por el jugador, sin las recibidas.":"T2 y T3: canastas anotadas. TL: tiros libres anotados/tirados. Total: puntos. Las faltas cuentan las cometidas por el jugador, sin las recibidas.")+"</p>";
+  if(r.hasMin)h+="<p class='mu'>Min: tiempo en pista (mm:ss), calculado con las entradas y salidas de cada jugador. «—» = no se ha podido calcular.</p><div class='mu np'>Duración del período: <select onchange='setPlen(this.value)'>"+[[0,"Automática"],[5,"5 min"],[6,"6 min"],[7,"7 min"],[8,"8 min"],[10,"10 min"],[12,"12 min"]].map(function(o){return"<option value='"+o[0]+"'"+((g.plen||0)===o[0]?" selected":"")+">"+o[1]+"</option>"}).join("")+"</select></div>";
+  vis(r.warn).forEach(function(w){h+="<div class='wa'>⚠ "+esc(w)+"</div>"});
+  if(!rep){
+    h+=actRow();
+    h+="<details class='card np'><summary>Herramientas</summary><div class='row'><button onclick='copiarCap()'>Copiar texto capturado</button>"+(hasDiag()?"<button onclick='copiarDiag()'>Copiar diagnóstico</button>":"")+"</div></details>";
+    h+="<details class='card np'><summary>Pegar jugadas</summary><div class='mu' style='margin-top:8px'>Copia toda la página del partido y pulsa «Añadir y actualizar»: lee el portapapeles. Si no puede, pega el texto en el cuadro.</div><textarea id='tx' placeholder='Pega aquí el texto de la página'></textarea><div class='row'><button class='p' onclick='paste(false)'>Añadir y actualizar</button><button onclick='paste(true)'>Sustituir jugadas</button></div><div class='mu'>«Añadir» conserva lo ya guardado y no duplica. «Sustituir» borra las jugadas guardadas y usa solo esta pegada (útil si la web corrigió algo).</div></details>";
+    h+="<div class='row np'><button onclick='del()'>Eliminar partido</button></div>"}
+  return h}
 function saveNew(){getText("nt",function(v){newFromText(v)})}
 function newFromText(v,url){
   v=fixMobile(v);var o=parse(v);
@@ -473,7 +577,7 @@ function newFromText(v,url){
   var g={id:Date.now(),teams:[],abbr:[],roster:{},markers:{},ev:{},updated:null};merge(g,o,false);if(url)g.url=url;games.push(g);save();cur=g.id;if(url&&o.claimed)msg="Partido guardado. Leídas "+o.parsed+" de "+o.claimed+" jugadas"+(o.parsed<o.claimed&&capInfo?" ("+capInfo+")":"")+".";render();
 }
 function render(){var g=games.find(function(x){return x.id===cur});
-  var htm=setv?settings():(favv?favsView():(g?(g.kind==="resumen"?gameImp(g):game(g)):home()));htm+=(msg?"<div class='wa'>"+esc(msg)+"</div>":"");document.getElementById("app").innerHTML=tr(htm);msg=""}
+  var htm=setv?settings():(favv?favsView():(g?(g.kind==="resumen"?gameImp(g):game(g)):(scr==="new"?newScr():(scr==="list"?listScr():menu()))));htm+=(msg?"<div class='wa'>"+esc(msg)+"</div>":"");document.getElementById("app").innerHTML=tr(htm);msg="";navH()}
 function newGame(){var g={id:Date.now(),teams:[],abbr:[],roster:{},markers:{},ev:{},updated:null};games.push(g);save();cur=g.id;render()}
 function setPlen(x){var g=games.find(function(y){return y.id===cur});if(!g)return;g.plen=+x||0;save();render()}
 function openGame(id){cur=id;render()}
@@ -501,7 +605,7 @@ function pdfBuild(g){
   [0,1].forEach(function(i){var x=[40,310][i],yy=y;for(var rw=0;rw<Math.ceil(N/(N<=5?N:4));rw++){for(var c=0;c<(N<=5?N:4);c++){var p=rw*(N<=5?N:4)+c+1;if(p>N)break;var q=get(i,p);tx(x+c*Math.floor(250/(N<=5?N:4)),yy,(g.labels&&g.labels[p-1]||"P"+p),8,0,GR);tx(x+c*Math.floor(250/(N<=5?N:4)),yy-14,q===undefined?"—":String(q),13,1)}yy-=36}});
   y-=36*Math.ceil(N/(N<=5?N:4))+8;
   [0,1].forEach(function(i){
-    var P=imp?g.pl[i].slice():Object.keys(r.pl[i]).map(function(n){var x=r.pl[i][n];return{n:x.d+" "+n,t2:x.t2,t3:x.t3,tl:x.tl,tot:x.t2+x.t3+x.tl,f:x.f,mn:x.mn}});
+    var P=imp?g.pl[i].slice():Object.keys(r.pl[i]).map(function(n){var x=r.pl[i][n];return{n:x.d+" "+n,t2:x.c2,t3:x.c3,tl:tlTxt(x,r.noMk),tot:x.t2+x.t3+x.tl,f:x.f,mn:x.mn}});
     var hm=!imp&&r.hasMin;
     P.sort(function(a,b){return(b.tot||0)-(a.tot||0)});
     chk(60);tx(40,y,T[i].toUpperCase(),11,1);y-=16;rc(40,y-4,515,14,rgb(cfg.ac).map(function(v){return((v+(255-v)*.88)/255).toFixed(3)}).join(" "));
@@ -509,7 +613,7 @@ function pdfBuild(g){
     P.forEach(function(p){chk(16);tx(44,y,String(p.n).slice(0,hm?32:42),9.5,0);if(hm)tx(252,y,fm(p.mn),9.5,0);[[p.t2,300],[p.t3,345],[p.tl,390],[p.tot,435,1],[p.f,495]].forEach(function(c){tx(c[1],y,String(v(c[0])),9.5,c[2]?1:0)});y-=14});
     y-=10});
   if(!imp&&r.hasMin){chk(14);tx(40,y,TS("Min: tiempo en pista (mm:ss), calculado con las entradas y salidas de cada jugador."),8,0,GR);y-=14}
-  chk(30);tx(40,y,TS("T2, T3 y TL: ")+TS(imp?(g.parcial?"puntos identificados solo en parte de las jugadas":"canastas, según el resumen"):"puntos")+". "+TS("«—» = dato no disponible, no cero."),8,0,GR);y-=14;
+  chk(30);tx(40,y,TS("T2, T3 y TL: ")+TS(imp?(g.parcial?"puntos identificados solo en parte de las jugadas":"canastas, según el resumen"):(r.noMk?"canastas anotadas. Total: puntos":"canastas anotadas (TL: anotados/tirados). Total: puntos"))+". "+TS("«—» = dato no disponible, no cero."),8,0,GR);y-=14;
   vis(imp?g.warn:r.warn).forEach(function(s){wr(TS("Aviso")+": "+TS(s),105).forEach(function(l){chk(12);tx(40,y,l,8.5,0,"0.7 0.3 0");y-=11})});
   chk(20);tx(40,y-6,"Generado el "+new Date().toLocaleDateString(LOC[cfg.lang]||"es-ES")+" con Partidos FCBQ",8,0,"0.5 0.5 0.5");
   var objs=[];function add(o){objs.push(o)}
@@ -542,7 +646,7 @@ function pdfShare(){
 }
 function topbar(){
   if(rep)return"<div class='row np'><button onclick='closeRep()'>← Volver</button><button class='p' onclick='pdfShare()'>Descargar PDF</button><button onclick='copyRep()'>Copiar informe</button></div><div class='mu np'>«Descargar PDF» abre el menú de compartir para guardarlo o enviarlo. También puedes copiar el informe como texto o hacer una captura de esta vista.</div>"+(repTxt?"<textarea id='rt' class='np' readonly style='min-height:220px'>"+esc(repTxt)+"</textarea>":"");
-  return"<div class='row np'><button onclick='goHome()'>← Partidos</button><button class='p' onclick='pdfShare()'>Descargar PDF</button><button onclick='openRep()'>Informe</button></div>";
+  return"<div class='row np'><button onclick='goHome()'>← Partidos</button></div>";
 }
 function openRep(){rep=true;repTxt="";render()}
 function closeRep(){rep=false;repTxt="";render()}
@@ -556,11 +660,11 @@ function repText(g){
   ps.forEach(function(p){var a=imp?g.per[p][0]:(r.pp[0][p]||0),b=imp?g.per[p][1]:(r.pp[1][p]||0);L.push((g.labels&&g.labels[p-1]||"P"+p)+": "+a+" - "+b)});
   [0,1].forEach(function(i){
     L.push("",T[i].toUpperCase());
-    var P=imp?g.pl[i]:Object.keys(r.pl[i]).map(function(n){var x=r.pl[i][n];return{n:x.d+" "+n,t2:x.t2,t3:x.t3,tl:x.tl,tot:x.t2+x.t3+x.tl,f:x.f,mn:x.mn}});
+    var P=imp?g.pl[i]:Object.keys(r.pl[i]).map(function(n){var x=r.pl[i][n];return{n:x.d+" "+n,t2:x.c2,t3:x.c3,tl:tlTxt(x,r.noMk),tot:x.t2+x.t3+x.tl,f:x.f,mn:x.mn}});
     P=P.slice().sort(function(a,b){return(b.tot||0)-(a.tot||0)});
     P.forEach(function(x){L.push(x.n+": "+(!imp&&r.hasMin?"Min "+fm(x.mn)+", ":"")+"T2 "+v(x.t2)+", T3 "+v(x.t3)+", TL "+v(x.tl)+", Total "+v(x.tot)+", "+TS("Faltas")+" "+v(x.f))})
   });
-  L.push("",TS("T2, T3 y TL: ")+TS(imp?(g.parcial?"puntos identificados solo en parte de las jugadas":"canastas, según el resumen"):"puntos")+". "+TS("«—» = dato no disponible, no cero."));
+  L.push("",TS("T2, T3 y TL: ")+TS(imp?(g.parcial?"puntos identificados solo en parte de las jugadas":"canastas, según el resumen"):(r.noMk?"canastas anotadas. Total: puntos":"canastas anotadas (TL: anotados/tirados). Total: puntos"))+". "+TS("«—» = dato no disponible, no cero."));
   var w=vis(imp?g.warn:r.warn);if(w.length){L.push("",TS("AVISOS"));w.forEach(function(x){L.push("- "+TS(x))})}
   return L.join("\n");
 }
@@ -570,8 +674,8 @@ function copyRep(){
   try{navigator.clipboard.writeText(repTxt).then(function(){msg="Informe copiado. Pégalo en Notas o WhatsApp."},function(){msg="No se pudo copiar solo: selecciona el texto de abajo y cópialo."}).then(render)}
   catch(e){msg="No se pudo copiar solo: selecciona el texto de abajo y cópialo.";render()}
 }
-function goHome(){cur=null;rep=false;render()}
-function del(){if(!confirm("¿Eliminar este partido guardado?"))return;games=games.filter(function(x){return x.id!==cur});save();cur=null;render()}
+function goHome(){cur=null;rep=false;scr="list";render()}
+function del(){if(!confirm("¿Eliminar este partido guardado?"))return;games=games.filter(function(x){return x.id!==cur});save();cur=null;scr="list";render()}
 function bkm(t){var e=document.getElementById("bkm");if(e)e.textContent=t}
 function expAll(){var el=document.getElementById("bk"),s=JSON.stringify({v:1,games:games,cfg:cfg,crests:CR,favs:favs});el.value=s;el.select();try{localStorage.setItem(KEY+"_bk",String(Date.now()))}catch(e){}
   try{navigator.clipboard.writeText(s).then(function(){bkm("Copiado ("+games.length+" partidos). Pégalo en un sitio seguro.")},function(){bkm("Selecciona el texto y cópialo a mano.")})}catch(e){bkm("Selecciona el texto y cópialo a mano.")}}
@@ -647,7 +751,7 @@ function gameImp(g){LAB=null;
   h+="<div class='mu'>Importado "+fmt(g.updated)+"</div>";
   g.warn.forEach(function(w){h+="<div class='wa'>⚠ "+esc(w)+"</div>"});h+="</div>";
   [0,1].forEach(function(i){h+="<h2>"+crest(T[i],24,undefined,1)+esc(T[i])+"</h2>"+(g.pl[i].length?timp(g.pl[i]):"<p class='mu'>Sin jugadores.</p>")});
-  h+="<p class='mu'>"+(g.parcial?"Los valores T2, T3 y TL son puntos identificados solo en parte de las jugadas (por ejemplo, P7 y P8), no el desglose completo.":"Los valores T2, T3 y TL son canastas, tal como vienen en el resumen.")+" «—» significa dato no disponible, no cero.</p><details class='card'><summary>Texto original</summary><pre style='white-space:pre-wrap;font-size:.8rem'>"+esc(g.src)+"</pre></details>"+(rep?"":"<div class='row np'><button onclick='del()'>Eliminar partido</button></div>")+"";
+  h+="<p class='mu'>"+(g.parcial?"Los valores T2, T3 y TL son puntos identificados solo en parte de las jugadas (por ejemplo, P7 y P8), no el desglose completo.":"Los valores T2, T3 y TL son canastas, tal como vienen en el resumen.")+" «—» significa dato no disponible, no cero.</p>"+(rep?"":actRow())+"<details class='card'><summary>Texto original</summary><pre style='white-space:pre-wrap;font-size:.8rem'>"+esc(g.src)+"</pre></details>"+(rep?"":"<div class='row np'><button onclick='del()'>Eliminar partido</button></div>")+"";
   return h;
 }
 function impSum(){var v=document.getElementById("rs").value;if(!v.trim()){msg="No hay texto que importar.";render();return}
