@@ -492,6 +492,13 @@ function setCrest(file,name){
       var key=nz(name);CR[key]=c.toDataURL("image/jpeg",.85);if(!saveCR())delete CR[key];render()};
     im.src=r.result};
   r.readAsDataURL(file)}
+function crestsFrom(L){
+  var g=games.find(function(x){return x.id===cur});
+  if(!g||!g.teams||g.teams.length!==2||!L||L.length!==2)return;
+  var T=fixT(g.teams);
+  L.forEach(function(c,i){var k=nz(T[i]);if(CR[k]||!c)return;
+    if(c.d&&c.d.indexOf("data:image/jpeg")===0){CR[k]=c.d;saveCR();render();return}
+    if(c.s)fetch(c.s).then(function(r){return r.blob()}).then(function(b){setCrest(b,T[i])}).catch(function(){})})}
 function title(g){return g.teams&&g.teams.length===2?fixT(g.teams).join(" - "):"Partido sin nombre"}
 function fmt(ts){return ts?new Date(ts).toLocaleString(LOC[cfg.lang]||"es-ES",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"-"}
 function tlTxt(x,nm){return nm?x.tm:x.tm+"/"+(x.tm+x.tx)}
@@ -944,9 +951,17 @@ function injPage(){
       await wait(700);
       var s=sig();if(s===last)same++;else{same=0;last=s}}
     return n}
+  function toJ(u){return new Promise(function(ok){var im=new Image();im.crossOrigin="anonymous";im.onerror=function(){ok("")};
+    im.onload=function(){try{var S=128,c=document.createElement("canvas");c.width=c.height=S;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,S,S);var k=Math.min(S/im.width,S/im.height)*.92,w=im.width*k,h=im.height*k;x.drawImage(im,(S-w)/2,(S-h)/2,w,h);ok(c.toDataURL("image/jpeg",.85))}catch(e){ok("")}};
+    setTimeout(function(){ok("")},8000);im.src=u})}
+  async function getCrests(){
+    var out=[],seen={},as=document.querySelectorAll("a[href*='/estadistica/equip/']");
+    for(var i=0;i<as.length&&out.length<2;i++){var im=as[i].querySelector("img"),u=im&&(im.currentSrc||im.src);
+      if(!u||seen[u])continue;seen[u]=1;out.push({s:u,d:await toJ(u)})}
+    F.cr=JSON.stringify(out)}
   F.cap=async function(){
     if(F.st==="run"||F.st==="needtab")return;
-    F.st="run";F.msg="";F.txt="";F.iw=0;F.tab=null;
+    F.st="run";F.msg="";F.txt="";F.iw=0;F.tab=null;F.cr="";
     try{
       if(bar)bar.style.display="none";
       setMsg("Capturando… no toques la pantalla");
@@ -962,6 +977,7 @@ function injPage(){
       F.iw=window.innerWidth;
       desktop(false);
       if(bar)bar.style.display="flex";
+      try{await getCrests()}catch(e){}
       F.txt=t;F.url=location.href;F.title=document.title;F.st="done";
     }catch(e){
       F.st="err";F.msg=String(e&&e.message||e);setMsg("");ask(false);desktop(false);if(bar)bar.style.display="flex"}
@@ -1090,7 +1106,7 @@ function wRead2(id){
     capInfo="ancho de página "+(p[1]||"?")+", texto por "+(p[2]||"?")+", cabecera "+(p[3]||"?")+", "+Math.round(n/1000)+" mil caracteres";
     function next(tries){
       if(id!==Wcap)return;
-      if(i>=n){var v=got.join("");Wbusy=false;Wcap=0;wHide();wGot(v,url);return}
+      if(i>=n){var v=got.join("");wExec("window.__fcbq.cr||''",function(rc){var L=[];try{L=JSON.parse((rc&&rc[0])||"[]")}catch(e){}Wbusy=false;Wcap=0;wHide();wGot(v,url);setTimeout(function(){crestsFrom(L)},400)},6000);return}
       wExec("window.__fcbq.txt.substr("+i+","+CH+")",function(r2){
         if(id!==Wcap)return;
         if(!r2||typeof r2[0]!=="string"){
