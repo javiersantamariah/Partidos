@@ -24,11 +24,12 @@ jobs:
           mkdir -p www assets
           cp index.html www/index.html
           npx cap add android
-      - name: Icono (si falla, se usa el de serie)
-        continue-on-error: true
+      - name: Generar iconos
         run: |
-          cp icon-foreground.png assets/icon-foreground.png
-          npx @capacitor/assets generate --android --iconBackgroundColor '#011f68' --iconBackgroundColorDark '#011f68'
+          mkdir -p assets
+          cp icon-only.png icon-foreground.png icon-background.png assets/
+          npm install --no-save @capacitor/assets
+          npx capacitor-assets generate --android
       - name: Sincronizar
         run: npx cap sync android
       - name: Versión
