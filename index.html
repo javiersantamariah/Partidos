@@ -129,6 +129,7 @@ function resetCfg(){cfg={ac:"#e25a12",mode:"auto",logo:"ball",title:"",size:0,la
 function openSet(){setv=true;render()}
 function closeSet(){setv=false;render()}
 function cbtn(l,k,v,on){return"<button class='"+(on?"p":"")+"' onclick='setCfg(\""+k+"\",\""+v+"\")'>"+l+"</button>"}
+var APP_VER="__APP_VER__";
 function settings(){
   var h="<div class='row np'><button onclick='closeSet()'>← Menú</button></div><div class='tt' style='font-size:1.5rem'>Ajustes</div>";
   h+="<div class='card'><b>Idioma</b><div class='row'>"+cbtn("Castellano","lang","es",cfg.lang==="es")+cbtn("English","lang","en",cfg.lang==="en")+cbtn("Català","lang","ca",cfg.lang==="ca")+"</div></div>";
@@ -141,6 +142,7 @@ function settings(){
   h+="<details class='card'><summary>Importar resumen de IA y copia de seguridad</summary><div style='margin-top:10px'><b>Importar resumen de una IA</b><div class='mu'>Pega el resumen completo (con tablas). Se guarda como «resumen importado».</div><textarea id='rs' placeholder='Pega aquí el resumen'></textarea><div class='row'><button onclick='impSum()'>Importar resumen</button></div></div>";
   h+="<div style='margin-top:10px'><b>Copia de seguridad</b><div class='mu'>Guarda este texto en Notas o envíatelo. Para recuperar, pégalo y pulsa Restaurar.</div><textarea id='bk' placeholder='Aquí aparece la copia, o pega una para restaurar'></textarea><div class='row'><button class='p' onclick='expAll()'>Copiar copia de seguridad</button><button onclick='impAll()'>Restaurar desde texto</button></div><div class='mu' id='bkm'></div></div></details>";
   h+="<p class='mu' style='text-align:center'>Los partidos se guardan en este navegador o app, en este dispositivo. Se pierden si borras los datos. "+esc(lastBk())+"</p>";
+  h+="<div class='card'><b>Versión de la app</b><div class='mu'>"+(APP_VER.indexOf("__")===0?"Sin número (versión de desarrollo)":esc(APP_VER))+"</div></div>";
   h+="<div class='row'><button onclick='resetCfg()'>Restaurar valores originales</button></div>";
   return h;
 }
@@ -184,7 +186,7 @@ var D={
 "T2: puntos de tiros de 2. T3: puntos de triples. TL: tiros libres. Las faltas cuentan las cometidas por el jugador, sin las recibidas.":["T2: points from 2-pointers. T3: points from 3-pointers. TL: free throws. Fouls are those committed by the player, not those received.","T2: punts de tirs de 2. T3: punts de triples. TL: tirs lliures. Les faltes són les comeses pel jugador, sense les rebudes."],
 "Eliminar partido":["Delete game","Elimina el partit"],"Texto original":["Original text","Text original"],
 "Resumen importado: no tiene jugadas y no se puede verificar con la cronología.":["Imported summary: it has no plays and cannot be checked against the play-by-play.","Resum importat: no té jugades i no es pot verificar amb la cronologia."],
-"Ajustes":["Settings","Ajustos"],"Avisos de comprobación":["Check warnings","Avisos de comprovació"],"Ocultar":["Hide","Amaga"],"Mostrar":["Show","Mostra"],"Avisos sobre jugadas que faltan o puntos que no cuadran con la web.":["Warnings about missing plays or points that do not match the website.","Avisos sobre jugades que falten o punts que no quadren amb la web."],"Idioma":["Language","Idioma"],"Aspecto":["Appearance","Aspecte"],"Automático":["Automatic","Automàtic"],"Claro":["Light","Clar"],"Oscuro":["Dark","Fosc"],
+"Ajustes":["Settings","Ajustos"],"Versión de la app":["App version","Versió de l'aplicació"],"Sin número (versión de desarrollo)":["No number (development version)","Sense número (versió de desenvolupament)"],"Avisos de comprobación":["Check warnings","Avisos de comprovació"],"Ocultar":["Hide","Amaga"],"Mostrar":["Show","Mostra"],"Avisos sobre jugadas que faltan o puntos que no cuadran con la web.":["Warnings about missing plays or points that do not match the website.","Avisos sobre jugades que falten o punts que no quadren amb la web."],"Idioma":["Language","Idioma"],"Aspecto":["Appearance","Aspecte"],"Automático":["Automatic","Automàtic"],"Claro":["Light","Clar"],"Oscuro":["Dark","Fosc"],
 "Color principal":["Main colour","Color principal"],"Símbolo del logo":["Logo symbol","Símbol del logo"],"Nombre de la cabecera":["Header name","Nom de la capçalera"],"Tamaño del texto":["Text size","Mida del text"],
 "Normal":["Normal","Normal"],"Grande":["Large","Gran"],"Muy grande":["Extra large","Molt gran"],"Vista previa":["Preview","Previsualització"],"Equipo A":["Team A","Equip A"],"Equipo B":["Team B","Equip B"],"Restaurar valores originales":["Restore defaults","Restaura els valors originals"],
 "Aviso":["Warning","Avís"],
@@ -479,6 +481,7 @@ function calc(g){
 }
 var CRK=KEY+"_crests",CR={},CT=["",""];
 try{CR=JSON.parse(localStorage.getItem(CRK)||"{}")||{}}catch(e){CR={}}
+try{if(CR.visitante||CR.local){delete CR.visitante;delete CR.local;localStorage.setItem(CRK,JSON.stringify(CR))}}catch(e){}
 function saveCR(){try{localStorage.setItem(CRK,JSON.stringify(CR));return true}catch(e){msg="No se pudo guardar el escudo: el almacenamiento está lleno.";return false}}
 function ini(n){var w=String(n).split(/[^A-Za-zÀ-ÿ0-9]+/).filter(function(x){return x&&!/^(cb|bc|club|de|del|la|el|els|les|a|b|c)$/i.test(x)});return(w.length>1?w[0].charAt(0)+w[1].charAt(0):(w[0]||"?").slice(0,2)).toUpperCase()}
 function crest(n,z,i,inl){var s=CR[nz(n)],c=(inl?" in":"")+(i===undefined?"":" pk"),a=i===undefined?"":" onclick='pickCrest("+i+")' title='Cambiar escudo'",st=" style='--z:"+z+"px;font-size:"+Math.round(z*.38)+"px'";
@@ -511,12 +514,16 @@ function crestGet(src,name,cb){
 function crestsFrom(o){
   var g=games.find(function(x){return x.id===cur});
   if(!g||!g.teams||g.teams.length!==2)return;
+  var NM=(o&&o.nm)||[];
+  if(NM.length===2&&!(g.ed&&(g.ed[0]||g.ed[1]))){
+    var ph=function(x){return !x||/^(local|visitante)$/i.test(x)||/^[-–—·\s]*$/.test(x)};
+    if(g.tmiss||ph(g.teams[0])||ph(g.teams[1])){g.teams=[NM[0],NM[1]];g.tmiss=false;save()}}
   var L=(o&&o.l)||[],T=fixT(g.teams);
   function diag(){try{localStorage.setItem(DKEY,JSON.stringify({escudos:o}))}catch(e){}}
   if(L.length<2){msg="No he encontrado los dos escudos en la cabecera del partido. Pulsa «Copiar diagnóstico» y pégalo en el chat.";diag();render();return}
   var pend=0,bad=0;
   function fin(){if(--pend>0)return;if(bad){msg="He encontrado los escudos pero no he podido descargarlos. Pulsa «Copiar diagnóstico» y pégalo en el chat.";diag()}render()}
-  L.slice(0,2).forEach(function(c,i){var k=nz(T[i]);if(CR[k])return;
+  L.slice(0,2).forEach(function(c,i){var k=nz(T[i]);if(CR[k]||/^(local|visitante)$/.test(k))return;
     if(c.d&&c.d.indexOf("data:image/jpeg")===0){CR[k]=c.d;saveCR();return}
     pend++;crestGet(c.s,T[i],function(ok){if(!ok)bad++;fin()})});
   render()}
@@ -988,7 +995,12 @@ function injPage(){
     for(var i=0;i<as.length;i++){var im=as[i].querySelector("img");if(im)await add(im)}
     var all=document.querySelectorAll("img");
     for(var k=0;k<all.length;k++){var u=u0(all[k]);if(info.i.length<8&&u)info.i.push(u.slice(0,160));if(out.length<2&&/imatges\/multimedia/.test(u)&&all[k].naturalWidth>=30)await add(all[k])}
-    F.cr=JSON.stringify({l:out,n:info.n,h:info.h,i:info.i})}
+    var nm=[],usedN={};
+    for(var q=0;q<as.length&&nm.length<2;q++){if(!as[q].querySelector("img"))continue;
+      var par=as[q].parentElement,ls=((par&&par.innerText)||"").split("\n").map(function(x){return x.replace(/\s+/g," ").trim()}).filter(Boolean),pick="";
+      for(var w=0;w<ls.length;w++){var z=ls[w];if(/^[-–—·\s\d:]*$/.test(z)||z.length<3||usedN[z])continue;pick=z;break}
+      if(pick){usedN[pick]=1;nm.push(pick)}}
+    F.cr=JSON.stringify({l:out,n:info.n,h:info.h,i:info.i,nm:nm})}
   F.cap=async function(){
     if(F.st==="run"||F.st==="needtab")return;
     F.st="run";F.msg="";F.txt="";F.iw=0;F.tab=null;F.cr="";
@@ -1190,7 +1202,7 @@ function wGot(v,url){
 function baseUrl(u){return String(u||"").split("#")[0]}
 function verWeb(url){
   if(!iab()){noIab();return}
-  url=url||lastUrl()||HOME_URL;
+  url=url||HOME_URL;
   favv=false;setv=false;
   if(W){if(baseUrl(url)!==baseUrl(Wurl))wNav(url);wShow();return}
   wInit(url,false);
