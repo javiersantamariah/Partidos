@@ -155,6 +155,7 @@ var D={
 "Pegar jugadas":["Paste plays", "Enganxa jugades"],
 "Pegar jugadas (si la web falla)":["Paste plays (if the web fails)", "Enganxa jugades (si el web falla)"],
 "Web":["Web", "Web"],
+"Actualizar desde Resum":["Update from Summary","Actualitza des de Resum"],"Sin atribuir a ningún jugador":["Not attributed to any player","Sense atribuir a cap jugador"],"Ajuste oficial de la web":["Official adjustment from the website","Ajust oficial del web"],
 "Crea uno en «Partido nuevo» para empezar.":["Create one in \"New game\" to get started.", "Crea'n un a «Partit nou» per començar."],
 "Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».":["This game has no link yet. Tap \"Web\", open the game and its \"Play by play\" tab, and tap \"Capture\".", "Aquest partit encara no té enllaç. Prem «Web», obre el partit i la pestanya «Jugada a jugada», i prem «Captura»."],
 "T2 y T3: canastas anotadas. TL: tiros libres anotados/tirados. Total: puntos. Las faltas cuentan las cometidas por el jugador, sin las recibidas.":["T2 and T3: baskets made. TL: free throws made/attempted. Total: points. Fouls are those committed by the player, not those received.", "T2 i T3: cistelles anotades. TL: tirs lliures anotats/tirats. Total: punts. Les faltes són les comeses pel jugador, sense les rebudes."],
@@ -376,6 +377,73 @@ function parse(text){
   o.unk=o.unk.slice(0,5);
   return o;
 }
+
+/* ===== Pestaña Resum de la web: marcador oficial y parciales por período ===== */
+function parseResum(text){
+  var t=String(text||"").split(/\r?\n/).map(function(s){return s.replace(/[\u00a0\u2007\u202f\u200b\ufeff]/g," ").replace(/\s+/g," ").trim()}).filter(Boolean);
+  var DT=/(\d{2}\/\d{2}\/\d{4})\s*·\s*(\d{1,2}:\d{2})/,PL=/^(P|PR)\d+$/i;
+  var di=t.findIndex(function(s){return DT.test(s)});if(di<0)return null;
+  var li=-1;for(var i=di+1;i<t.length;i++){if(PL.test(t[i])){li=i;break}}
+  if(li<0)return null;
+  var dm=t[di].match(DT),o={date:dm[1]+" · "+dm[2],teams:[],tot:[],labels:[],per:{},abbr:[],sum:[0,0]};
+  var pre=t[di].slice(0,dm.index).replace(/[·\s]+$/,"").trim();
+  var comp=[(t[di-1]&&!/^(en directe|connecta|toggle navigation)$/i.test(t[di-1]))?t[di-1]:"",pre].filter(Boolean).join(" · ");
+  if(comp)o.comp=comp;
+  var NOT=/^(en directe|directe|en joc|finalitzat|final|suspes|suspès|aplaçat|filtres|connecta|toggle navigation)$/i;
+  for(var i=di+1;i<li;i++){
+    if(NOT.test(t[i]))continue;
+    if(/^\d+$/.test(t[i])){if(o.teams.length&&o.tot.length<o.teams.length)o.tot.push(+t[i]);continue}
+    if(/^[\d\s\-–—·:]+$/.test(t[i]))continue;
+    if(o.teams.length<2&&o.tot.length===o.teams.length)o.teams.push(t[i])}
+  var j=li;while(j<t.length&&PL.test(t[j])){o.labels.push(t[j].toUpperCase());j++}
+  var NN=o.labels.length;if(NN<2||NN>12)return null;
+  var rows=[];
+  for(var q=0;q<2;q++){
+    if(j>=t.length||/^\d+$/.test(t[j]))return null;
+    o.abbr.push(t[j]);j++;
+    var a=[];while(a.length<NN&&/^\d+$/.test(t[j]||"")){a.push(+t[j]);j++}
+    if(a.length!==NN)return null;
+    rows.push(a)}
+  for(var k=0;k<NN;k++){o.per[k+1]=[rows[0][k],rows[1][k]];o.sum[0]+=rows[0][k];o.sum[1]+=rows[1][k]}
+  if(o.tot.length!==2)o.tot=[];
+  return o}
+function applyResum(g,R,url,isNew){
+  var ed=g.ed||[],gm=g.tmiss||/^[-–—·\s]*$/.test((g.teams&&g.teams[1])||"");
+  var d0=!ed[0]&&g.teams&&g.teams[0]&&R.teams[0]&&nz(R.teams[0])!==nz(g.teams[0]);
+  var d1=!ed[1]&&!gm&&g.teams&&g.teams[1]&&R.teams[1]&&nz(R.teams[1])!==nz(g.teams[1]);
+  if(!isNew&&g.teams&&g.teams.length===2&&R.teams.length===2&&(d0||d1)){
+    msg="La página copiada es de otro partido ("+R.teams[0]+" - "+R.teams[1]+"). No se ha cambiado nada en este.";render();return}
+  if(R.teams.length===2&&(!g.teams||g.teams.length<2||(gm&&!(ed[0]||ed[1]))))g.teams=R.teams.slice();
+  if(!g.teams||g.teams.length<2)g.teams=R.abbr.length===2?R.abbr.slice():[];
+  g.tmiss=false;
+  g.date=R.date;if(R.comp)g.comp=R.comp;
+  if(R.abbr.length===2&&!(g.abbr&&g.abbr.length))g.abbr=R.abbr.slice();
+  g.labels=R.labels;g.nper=R.labels.length;g.hdr=R.per;
+  g.webTot=R.tot.length===2?R.tot:null;
+  g.offAt=Date.now();g.updated=Date.now();
+  if(url)g.url=url;
+  save();
+  var r=calc(g),m=(isNew?"Partido guardado desde Resum. ":"Marcador actualizado desde Resum. ")+"Oficial: "+r.off[0]+" – "+r.off[1]+".";
+  if(!r.noPlays&&(r.tot[0]!==r.off[0]||r.tot[1]!==r.off[1]))m+=" Las jugadas guardadas suman "+r.tot[0]+" – "+r.tot[1]+" (se indica abajo en qué período).";
+  if(r.noPlays)m+=" No hay jugadas guardadas: los puntos no se pueden atribuir a jugadores.";
+  else m+=" Si esperabas jugadas nuevas, abre la pestaña «Jugada a jugada» y vuelve a capturar.";
+  msg=m;render()}
+function newFromResum(R,url){
+  var g={id:Date.now(),teams:[],abbr:[],roster:{},markers:{},ev:{},updated:null};
+  games.push(g);cur=g.id;applyResum(g,R,url,true)}
+function sg(n){return(n>0?"+":"")+n}
+function cmpBlock(g,r,T){
+  if(!r.off)return"";
+  var nt="";
+  if(g.webTot&&(g.webTot[0]!==r.off[0]||g.webTot[1]!==r.off[1]))
+    nt="<div class='mu'>La cabecera de la web indica "+g.webTot[0]+" – "+g.webTot[1]+", pero sus parciales suman "+r.off[0]+" – "+r.off[1]+". Se usa la suma de parciales"+(Math.abs(r.off[0]-r.off[1])>50?" (la web limita a 50 puntos la diferencia que muestra)":"")+".</div>";
+  if(r.noPlays)return"<div class='mu np' style='text-align:center'>Marcador leído de la pestaña Resum de la web"+(g.offAt?" ("+fmt(g.offAt)+")":"")+". Este partido no tiene jugadas guardadas.</div>"+nt;
+  var h="",d0=r.tot[0]-r.off[0],d1=r.tot[1]-r.off[1];
+  if(d0||d1){
+    h+="<div class='wa'>⚠ <b>Marcador oficial de la web: "+r.off[0]+" – "+r.off[1]+".</b> Las jugadas registradas suman "+r.tot[0]+" – "+r.tot[1]+" ("+esc(T[0])+" "+sg(d0)+", "+esc(T[1])+" "+sg(d1)+").";
+    if(r.pd.length)h+="<br>Por período: "+r.pd.map(function(x){return esc(String(x.l))+": web "+x.m[0]+"–"+x.m[1]+", jugadas "+x.a+"–"+x.b}).join(" · ")+".";
+    h+="<br>Si faltan jugadas, pulsa «Actualizar». Si la web ya no las ofrece, usa «Actualizar desde Resum».</div>"}
+  return h+nt}
 function merge(g,o,replace){
   var gbad=g.teams&&g.teams.length===2&&(g.tmiss||/^[-–—·\s]*$/.test(g.teams[0])||/^[-–—·\s]*$/.test(g.teams[1]));
   if(o.teams.length===2&&(!g.teams||g.teams.length<2||(gbad&&!(g.ed&&(g.ed[0]||g.ed[1]))))){g.teams=o.teams;g.tmiss=!!o.tmiss}
@@ -434,7 +502,7 @@ function minutes(g,r,tmap){
   });
   return res}
 function calc(g){
-  var r={pl:[{},{},{}],pp:[{},{},{}],tot:[0,0,0],noMk:false},per={};
+  var r={pl:[{},{},{}],pp:[{},{},{}],tot:[0,0,0],noMk:false,pd:[],off:null,una:[0,0]},per={};
   for(var s in g.ev){
     var e=g.ev[s],ro=g.roster[e.name],tm=ro?ro.team:(e.tm==null?2:e.tm);if(tm>1)tm=2;
     var P=r.pl[tm];if(!P[e.name])P[e.name]={t2:0,t3:0,tl:0,f:0,c2:0,c3:0,tm:0,tx:0,d:ro?ro.dorsal:(e.d||"?"),pm:0};
@@ -448,14 +516,16 @@ function calc(g){
   for(var k in g.markers)per[k]=1;
   if(g.hdr)for(var k in g.hdr)if(g.hdr[k][0]||g.hdr[k][1])per[k]=1;
   r.per=Object.keys(per).map(Number).sort(function(a,b){return a-b});
-  r.warn=[];
+  r.warn=[];var noPl=!Object.keys(g.ev).length;r.noPlays=noPl;
   var ca=0,cb=0;
   r.per.forEach(function(p){var a=r.pp[0][p]||0,b=r.pp[1][p]||0;ca+=a;cb+=b;
     var m=g.hdr&&g.hdr[p],ok=true,lab=(g.labels&&g.labels[p-1])||p;
     if(m)ok=a===m[0]&&b===m[1];
     else if(g.markers[p]){m=g.markers[p];ok=(a===m[0]&&b===m[1])||(ca===m[0]&&cb===m[1])}
     else return;
-    if(!ok)r.warn.push("Período "+lab+": las jugadas suman "+a+"-"+b+" pero la web indica "+m[0]+"-"+m[1]+". Faltan o sobran jugadas.")});
+    if(!ok&&!noPl)r.pd.push({l:lab,a:a,b:b,m:m});if(!ok&&!noPl)r.warn.push("Período "+lab+": las jugadas suman "+a+"-"+b+" pero la web indica "+m[0]+"-"+m[1]+". Faltan o sobran jugadas.")});
+  (function(){var N=g.nper||0,ks=g.hdr?Object.keys(g.hdr):[];if(!N||ks.length!==N)return;var a=0,b=0;for(var k in g.hdr){a+=g.hdr[k][0]||0;b+=g.hdr[k][1]||0}r.off=[a,b];r.una=[a-r.tot[0],b-r.tot[1]]})();
+  r.shown=r.off||r.tot;
   if(g.sub&&g.sub.length){
     var tmap={},sv={},ag=0,dg=0;
     [0,1].forEach(function(i){for(var n in r.pl[i])tmap[n]=i});
@@ -530,12 +600,13 @@ function crestsFrom(o){
 function title(g){return g.teams&&g.teams.length===2?fixT(g.teams).join(" - "):"Partido sin nombre"}
 function fmt(ts){return ts?new Date(ts).toLocaleString(LOC[cfg.lang]||"es-ES",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"-"}
 function tlTxt(x,nm){return nm?x.tm:x.tm+"/"+(x.tm+x.tx)}
-function tbl(P,hm,nm){
+function tbl(P,hm,nm,un){
   var ns=Object.keys(P).sort(function(a,b){var x=P[a],y=P[b];return(y.t2+y.t3+y.tl)-(x.t2+x.t3+x.tl)||a.localeCompare(b)});
-  if(!ns.length)return'<p class="mu">Sin jugadas de puntos ni faltas.</p>';
+  if(!ns.length&&!un)return'<p class="mu">Sin jugadas de puntos ni faltas.</p>';
   var s=[0,0,0,0,0,0],h='<div class="sw"><table><thead><tr><th>Jugador</th>'+(hm?'<th>Min</th>':'')+'<th>T2</th><th>T3</th><th>TL</th><th>Total</th><th>Faltas</th></tr></thead><tbody>';
   ns.forEach(function(n){var x=P[n],tt=x.t2+x.t3+x.tl;s[0]+=x.c2;s[1]+=x.c3;s[2]+=x.tm;s[5]+=x.tx;s[3]+=tt;s[4]+=x.f;
     h+="<tr><td>"+esc(x.d)+" "+esc(n)+"</td>"+(hm?"<td>"+fm(x.mn)+"</td>":"")+"<td>"+x.c2+"</td><td>"+x.c3+"</td><td>"+tlTxt(x,nm)+"</td><td><b>"+tt+"</b></td><td>"+x.f+"</td></tr>"});
+  if(un){s[3]+=un;h+="<tr><td><i>"+(un>0?"Sin atribuir a ningún jugador":"Ajuste oficial de la web")+"</i></td>"+(hm?"<td></td>":"")+"<td></td><td></td><td></td><td><b>"+sg(un)+"</b></td><td></td></tr>"}
   return h+"</tbody><tfoot><tr><td>Equipo</td>"+(hm?"<td></td>":"")+"<td>"+s[0]+"</td><td>"+s[1]+"</td><td>"+(nm?s[2]:s[2]+"/"+(s[2]+s[5]))+"</td><td>"+s[3]+"</td><td>"+s[4]+"</td></tr></tfoot></table></div>"}
 function lastBk(){try{var t=+localStorage.getItem(KEY+"_bk");if(!t)return"Todavía no has hecho ninguna copia de seguridad.";var d=Math.floor((Date.now()-t)/864e5);return"Última copia de seguridad: "+(d<1?"hoy":"hace "+d+" días")+"."}catch(e){return""}}
 function nper(g,ps){return g.nper||(Math.max.apply(null,ps.concat([0]))>4?8:4)}
@@ -569,8 +640,8 @@ function listScr(){
   var h="<div class='row np'><button onclick='toMenu()'>← Menú</button></div><div class='tt' style='font-size:1.5rem'>Mis partidos</div>";
   if(!games.length)h+="<div class='em'>"+ball(64)+"<b>Todavía no hay partidos</b><div class='mu'>Crea uno en «Partido nuevo» para empezar.</div></div>";
   games.slice().sort(function(a,b){return(b.updated||0)-(a.updated||0)}).forEach(function(g){
-    var imp=g.kind==="resumen",T=imp?g.teams:(fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"])),t=imp?g.tot:calc(g).tot;
-    h+="<div class='card it'><div><b><div>"+crest(T[0],22,undefined,1)+esc(T[0])+"</div><div>"+crest(T[1],22,undefined,1)+esc(T[1])+"</div></b><div><b>"+cell(t[0])+" – "+cell(t[1])+"</b> <span class='mu'>"+(imp?"resumen importado":"con jugadas")+"</span></div><div class='mu'>"+(g.date?esc(g.date)+" · ":"")+"Actualizado "+fmt(g.updated)+"</div></div><button onclick='openGame("+g.id+")'>Abrir</button></div>"});
+    var imp=g.kind==="resumen",T=imp?g.teams:(fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"])),t=imp?g.tot:calc(g).shown;
+    h+="<div class='card it'><div><b><div>"+crest(T[0],22,undefined,1)+esc(T[0])+"</div><div>"+crest(T[1],22,undefined,1)+esc(T[1])+"</div></b><div><b>"+cell(t[0])+" – "+cell(t[1])+"</b> <span class='mu'>"+(imp?"resumen importado":(calc(g).noPlays?"solo marcador (Resum)":"con jugadas"))+"</span></div><div class='mu'>"+(g.date?esc(g.date)+" · ":"")+"Actualizado "+fmt(g.updated)+"</div></div><button onclick='openGame("+g.id+")'>Abrir</button></div>"});
   return h}
 function goNew(){scr="new";render()}
 function goList(){scr="list";render()}
@@ -589,13 +660,14 @@ window.addEventListener("popstate",function(){
 function game(g){LAB=g.labels||null;
   var r=calc(g),T=fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"]);
   var N=nper(g,r.per),mx=r.per.length?r.per[r.per.length-1]:0,cp=(mx&&!g.markers[mx])?mx:0;
-  var gets=[0,1].map(function(i){return function(p){return r.per.indexOf(p)>=0?(r.pp[i][p]||0):undefined}});
+  var gets=[0,1].map(function(i){return function(p){if(r.per.indexOf(p)<0)return undefined;var hh=g.hdr&&g.hdr[p];return hh?hh[i]:(r.pp[i][p]||0)}});
   var h="<div class='pr'>"+ball(28)+" Partidos FCBQ</div>";
   if(rep)h+=topbar();
-  else h+="<div class='row np' style='justify-content:space-between'><button onclick='goHome()'>← Partidos</button><button onclick='openFav()'>★ Favoritos</button></div><div class='row np'><button onclick='verWebGame()'>Web</button><button class='p' onclick='actualizar()'>Actualizar</button></div>"+(g.url?"":"<div class='mu np'>Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».</div>");
-  h+=board(T,r.tot,N,gets,cp,g.date)+won(gets,N,cp)+(g.comp?"<div class='mu' style='text-align:center'>"+esc(g.comp)+"</div>":"");
+  else h+="<div class='row np' style='justify-content:space-between'><button onclick='goHome()'>← Partidos</button><button onclick='openFav()'>★ Favoritos</button></div><div class='row np'><button onclick='verWebGame()'>Web</button><button class='p' onclick='actualizar()'>Actualizar</button><button onclick='actualizarResum()'>Actualizar desde Resum</button></div>"+(g.url?"":"<div class='mu np'>Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».</div>");
+  h+=board(T,r.shown,N,gets,cp,g.date)+won(gets,N,cp)+(g.comp?"<div class='mu' style='text-align:center'>"+esc(g.comp)+"</div>":"");
   h+="<div class='mu'>Última actualización: "+fmt(g.updated)+(g.claimed!=null?" · jugadas leídas "+g.parsed+" de "+g.claimed:"")+"</div></div>";
-  [0,1].forEach(function(i){h+="<h2>"+crest(T[i],24,undefined,1)+esc(T[i])+"</h2>"+tbl(r.pl[i],r.hasMin,r.noMk)});
+  h+=cmpBlock(g,r,T);
+  [0,1].forEach(function(i){h+="<h2>"+crest(T[i],24,undefined,1)+esc(T[i])+"</h2>"+tbl(r.pl[i],r.hasMin,r.noMk,r.una[i])});
   if(Object.keys(r.pl[2]).length)h+="<h2>Sin equipo asignado</h2>"+tbl(r.pl[2],r.hasMin,r.noMk);
   h+="<p class='mu'>"+(r.noMk?"T2 y T3: canastas anotadas. TL: tiros libres anotados (en este partido no están guardados los fallados; captúralo de nuevo con «Sustituir jugadas» para ver los tirados). Total: puntos. Las faltas cuentan las cometidas por el jugador, sin las recibidas.":"T2 y T3: canastas anotadas. TL: tiros libres anotados/tirados. Total: puntos. Las faltas cuentan las cometidas por el jugador, sin las recibidas.")+"</p>";
   if(r.hasMin)h+="<p class='mu'>Min: tiempo en pista (mm:ss), calculado con las entradas y salidas de cada jugador. «—» = no se ha podido calcular.</p><div class='mu np'>Duración del período: <select onchange='setPlen(this.value)'>"+[[0,"Automática"],[5,"5 min"],[6,"6 min"],[7,"7 min"],[8,"8 min"],[10,"10 min"],[12,"12 min"]].map(function(o){return"<option value='"+o[0]+"'"+((g.plen||0)===o[0]?" selected":"")+">"+o[1]+"</option>"}).join("")+"</select></div>";
@@ -609,6 +681,7 @@ function game(g){LAB=g.labels||null;
 function saveNew(){getText("nt",function(v){newFromText(v)})}
 function newFromText(v,url){
   v=fixMobile(v);var o=parse(v);
+  if(!o.parsed){var R0=parseResum(v);if(R0){newFromResum(R0,url);return}}
   if(!o.parsed){msg=url?"No he encontrado jugadas en la página capturada. Abre la pestaña «Jugada a jugada» en la web y vuelve a pulsar «Capturar».":((/\|/.test(v)&&/PUNTOS|PARCIALES/i.test(v))?"Parece un resumen de IA: impórtalo en la sección «Importar resumen de IA».":"No he encontrado jugadas en el texto. Copia la página completa, con la pestaña «Jugada a jugada» abierta.");render();return}
   var g={id:Date.now(),teams:[],abbr:[],roster:{},markers:{},ev:{},updated:null};merge(g,o,false);if(url)g.url=url;games.push(g);save();cur=g.id;if(url&&o.claimed)msg="Partido guardado. Leídas "+o.parsed+" de "+o.claimed+" jugadas"+(o.parsed<o.claimed&&capInfo?" ("+capInfo+")":"")+".";render();
 }
@@ -622,9 +695,9 @@ function v(x){return x===null||x===undefined?"—":x}
 function pe(s){var m={"–":150,"—":151,"’":146,"“":147,"”":148,"…":133};
   return String(s).split("").map(function(c){var k=m[c]||c.charCodeAt(0);if(k>255)return"?";c=String.fromCharCode(k);return(c==="("||c===")"||c==="\\")?"\\"+c:c}).join("")}
 function pdfBuild(g){
-  var imp=g.kind==="resumen",T=imp?g.teams:(fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"])),r=imp?null:calc(g),tot=imp?g.tot:r.tot;
+  var imp=g.kind==="resumen",T=imp?g.teams:(fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"])),r=imp?null:calc(g),tot=imp?g.tot:r.shown;
   var ps=imp?Object.keys(g.per).map(Number):r.per,N=nper(g,ps);
-  function get(i,p){if(imp)return g.per[p]?g.per[p][i]:undefined;return r.per.indexOf(p)>=0?(r.pp[i][p]||0):undefined}
+  function get(i,p){if(imp)return g.per[p]?g.per[p][i]:undefined;if(r.per.indexOf(p)<0)return undefined;var hh=g.hdr&&g.hdr[p];return hh?hh[i]:(r.pp[i][p]||0)}
   var pages=[],cs,y,OR=rgb(cfg.ac).map(function(v){return(v/255).toFixed(3)}).join(" "),GR="0.4 0.4 0.4";
   function np(){cs=[];pages.push(cs);y=800}
   function tx(x,yy,s,sz,b,col){cs.push((col||"0 0 0")+" rg BT /"+(b?"F2":"F1")+" "+sz+" Tf "+x+" "+yy+" Td ("+pe(TS(s))+") Tj ET")}
@@ -644,6 +717,7 @@ function pdfBuild(g){
     var P=imp?g.pl[i].slice():Object.keys(r.pl[i]).map(function(n){var x=r.pl[i][n];return{n:x.d+" "+n,t2:x.c2,t3:x.c3,tl:tlTxt(x,r.noMk),tot:x.t2+x.t3+x.tl,f:x.f,mn:x.mn}});
     var hm=!imp&&r.hasMin;
     P.sort(function(a,b){return(b.tot||0)-(a.tot||0)});
+    if(!imp&&r.una&&r.una[i])P.push({n:r.una[i]>0?"Sin atribuir a ningun jugador":"Ajuste oficial de la web",t2:null,t3:null,tl:null,tot:r.una[i],f:null});
     chk(60);tx(40,y,T[i].toUpperCase(),11,1);y-=16;rc(40,y-4,515,14,rgb(cfg.ac).map(function(v){return((v+(255-v)*.88)/255).toFixed(3)}).join(" "));
     [["Jugador",44],["T2",300],["T3",345],["TL",390],["Total",435],["Faltas",495]].concat(hm?[["Min",252]]:[]).forEach(function(h){tx(h[1],y,h[0],9,1)});y-=16;
     P.forEach(function(p){chk(16);tx(44,y,String(p.n).slice(0,hm?32:42),9.5,0);if(hm)tx(252,y,fm(p.mn),9.5,0);[[p.t2,300],[p.t3,345],[p.tl,390],[p.tot,435,1],[p.f,495]].forEach(function(c){tx(c[1],y,String(v(c[0])),9.5,c[2]?1:0)});y-=14});
@@ -687,17 +761,18 @@ function topbar(){
 function openRep(){rep=true;repTxt="";render()}
 function closeRep(){rep=false;repTxt="";render()}
 function repText(g){
-  var imp=g.kind==="resumen",T=imp?g.teams:(fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"])),r=imp?null:calc(g),tot=imp?g.tot:r.tot;
+  var imp=g.kind==="resumen",T=imp?g.teams:(fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"])),r=imp?null:calc(g),tot=imp?g.tot:r.shown;
   var ps=imp?Object.keys(g.per).map(Number).sort(function(a,b){return a-b}):r.per;
   var L=[TS("INFORME DEL PARTIDO"),T[0]+" "+v(tot[0])+" - "+v(tot[1])+" "+T[1]];
   if(g.date)L.push(g.date+(g.comp?" · "+g.comp:""));
   if(imp)L.push(TS("(Resumen importado: no se puede verificar con jugadas)"));
   L.push("",TS("PARCIALES"));
-  ps.forEach(function(p){var a=imp?g.per[p][0]:(r.pp[0][p]||0),b=imp?g.per[p][1]:(r.pp[1][p]||0);L.push((g.labels&&g.labels[p-1]||"P"+p)+": "+a+" - "+b)});
+  ps.forEach(function(p){var a=imp?g.per[p][0]:(g.hdr&&g.hdr[p]?g.hdr[p][0]:(r.pp[0][p]||0)),b=imp?g.per[p][1]:(g.hdr&&g.hdr[p]?g.hdr[p][1]:(r.pp[1][p]||0));L.push((g.labels&&g.labels[p-1]||"P"+p)+": "+a+" - "+b)});
   [0,1].forEach(function(i){
     L.push("",T[i].toUpperCase());
     var P=imp?g.pl[i]:Object.keys(r.pl[i]).map(function(n){var x=r.pl[i][n];return{n:x.d+" "+n,t2:x.c2,t3:x.c3,tl:tlTxt(x,r.noMk),tot:x.t2+x.t3+x.tl,f:x.f,mn:x.mn}});
     P=P.slice().sort(function(a,b){return(b.tot||0)-(a.tot||0)});
+    if(!imp&&r.una&&r.una[i])P.push({n:r.una[i]>0?"Sin atribuir a ningún jugador":"Ajuste oficial de la web",t2:null,t3:null,tl:null,tot:r.una[i],f:null});
     P.forEach(function(x){L.push(x.n+": "+(!imp&&r.hasMin?"Min "+fm(x.mn)+", ":"")+"T2 "+v(x.t2)+", T3 "+v(x.t3)+", TL "+v(x.tl)+", Total "+v(x.tot)+", "+TS("Faltas")+" "+v(x.f))})
   });
   L.push("",TS("T2, T3 y TL: ")+TS(imp?(g.parcial?"puntos identificados solo en parte de las jugadas":"canastas, según el resumen"):(r.noMk?"canastas anotadas. Total: puntos":"canastas anotadas (TL: anotados/tirados). Total: puntos"))+". "+TS("«—» = dato no disponible, no cero."));
@@ -813,6 +888,7 @@ function paste(rep){
 function pasteText(v,rep,url){
   var g=games.find(function(x){return x.id===cur});if(!g)return;
   v=fixMobile(v);var o=parse(v);
+  if(!o.parsed){var R0=parseResum(v);if(R0){applyResum(g,R0,url);return}}
   if(!o.parsed){msg=url?"No he encontrado jugadas en la página capturada. Abre la pestaña «Jugada a jugada» en la web y vuelve a pulsar «Actualizar».":"No he encontrado jugadas en el texto. Copia la página completa del partido, con la pestaña «Jugada a jugada».";render();return}
   var ed=g.ed||[],gm=g.tmiss||/^[-–—·\s]*$/.test((g.teams&&g.teams[1])||"");
   var diff0=!ed[0]&&g.teams&&nz(o.teams[0])!==nz(g.teams[0]),diff1=!ed[1]&&!gm&&!o.tmiss&&g.teams&&nz(o.teams[1])!==nz(g.teams[1]);
@@ -888,6 +964,12 @@ function injPage(){
     for(var i=0;i<els.length;i++){var e=els[i];
       if(e.id==="__fcbq_bar"||e.id==="__fcbq_msg"||e.children.length>2||!visible(e))continue;
       if(rx.test(nz(e.textContent))){e.click();return true}}
+    return false}
+  function hasText(rx){
+    var els=document.querySelectorAll("a,button,[role=tab],[role=button],li,span,div,p,h2,h3");
+    for(var i=0;i<els.length;i++){var e=els[i];
+      if(e.id==="__fcbq_bar"||e.id==="__fcbq_msg"||e.children.length>2||!visible(e))continue;
+      if(rx.test(nz(e.textContent)))return true}
     return false}
   function selText(){
     try{
@@ -1004,18 +1086,21 @@ function injPage(){
   F.cap=async function(){
     if(F.st==="run"||F.st==="needtab")return;
     F.st="run";F.msg="";F.txt="";F.iw=0;F.tab=null;F.cr="";
+    var want=F.want||"";F.want="";
     try{
       if(bar)bar.style.display="none";
       setMsg("Capturando… no toques la pantalla");
       desktop(true);await wait(700);await waitList(1300);try{await getCrests()}catch(e){}
-      if(!hasList()){
+      var JJ=/^(jugada a jugada|jugades|jugadas|jugada|play by play|play-by-play)$/,RS=/^(resum|resumen|summary)$/,rsm=(want==="resum"),rd,t;
+      if(!rsm&&!hasList()){
         if(clickSaved())await waitList(1800);
-        if(!hasList()&&clickByText(/^(jugada a jugada|jugades|jugada|play by play)$/))await waitList(1800);
-        if(!hasList()){await askTab();await wait(1200)}
+        if(!hasList()&&clickByText(JJ))await waitList(1800);
+        if(!hasList()){
+          if(hasText(JJ)){await askTab();await wait(1200)}
+          else rsm=true}
       }
-      await scrollAll();
-      setMsg("");
-      var rd=await readText(),t=rd.t;F.how=rd.h;
+      if(rsm){clickByText(RS);await wait(900);setMsg("");rd=await readText();t=rd.t;F.how=rd.h}
+      else{await scrollAll();setMsg("");rd=await readText();t=rd.t;F.how=rd.h}
       F.iw=window.innerWidth;
       desktop(false);
       if(bar)bar.style.display="flex";
@@ -1081,7 +1166,7 @@ function wTick(){
     var a=r&&r[0];if(!a)return;
     if(a==="back")wHide();
     else if(a==="fav")wFav();
-    else if(a==="cap")wCapture();
+    else if(a==="cap"){Wwant="";wCapture()}
   });
 }
 function wFav(){
@@ -1093,7 +1178,7 @@ function wFav(){
 }
 
 /* Captura: desplaza, lee el texto y lo guarda; la web se muestra unos segundos mientras tanto */
-var Wcap=0,capInfo="";
+var Wcap=0,capInfo="",Wwant="";
 function wExec(code,cb,ms){
   var ref=W,done=false;
   if(!ref){cb(null);return}
@@ -1106,8 +1191,8 @@ function wCapture(){
   if(!W||Wbusy)return;
   Wbusy=true;capInfo="";
   if(!Wshown)wShow();
-  var id=++Wcap;
-  wExec("window.__fcbqTab="+JSON.stringify(savedTab())+";if(window.__fcbq){window.__fcbq.cap();'ok'}else{'none'}",function(r){
+  var id=++Wcap,want=Wwant;Wwant="";
+  wExec("window.__fcbqTab="+JSON.stringify(savedTab())+";if(window.__fcbq){window.__fcbq.want="+JSON.stringify(want)+";window.__fcbq.cap();'ok'}else{'none'}",function(r){
     if(id!==Wcap)return;
     if(!r||r[0]!=="ok"){wFail("No he podido leer la página. Espera a que termine de cargar y vuelve a pulsar el botón.");return}
     wWait(id,Date.now(),0);
@@ -1208,7 +1293,9 @@ function verWeb(url){
   wInit(url,false);
 }
 function verWebGame(){var g=games.find(function(x){return x.id===cur});verWeb(g&&g.url)}
-function actualizar(){
+function actualizarResum(){actualizar("resum")}
+function actualizar(want){
+  Wwant=want||"";
   var g=games.find(function(x){return x.id===cur});if(!g)return;
   if(!iab()){noIab();return}
   var url=g.url||"";
