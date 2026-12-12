@@ -155,7 +155,7 @@ var D={
 "Pegar jugadas":["Paste plays", "Enganxa jugades"],
 "Pegar jugadas (si la web falla)":["Paste plays (if the web fails)", "Enganxa jugades (si el web falla)"],
 "Web":["Web", "Web"],
-"Actualizar desde Resum":["Update from Summary","Actualitza des de Resum"],"Sin atribuir a ningún jugador":["Not attributed to any player","Sense atribuir a cap jugador"],"Ajuste oficial de la web":["Official adjustment from the website","Ajust oficial del web"],
+"Sin atribuir a ningún jugador":["Not attributed to any player","Sense atribuir a cap jugador"],"Ajuste oficial de la web":["Official adjustment from the website","Ajust oficial del web"],
 "Crea uno en «Partido nuevo» para empezar.":["Create one in \"New game\" to get started.", "Crea'n un a «Partit nou» per començar."],
 "Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».":["This game has no link yet. Tap \"Web\", open the game and its \"Play by play\" tab, and tap \"Capture\".", "Aquest partit encara no té enllaç. Prem «Web», obre el partit i la pestanya «Jugada a jugada», i prem «Captura»."],
 "T2 y T3: canastas anotadas. TL: tiros libres anotados/tirados. Total: puntos. Las faltas cuentan las cometidas por el jugador, sin las recibidas.":["T2 and T3: baskets made. TL: free throws made/attempted. Total: points. Fouls are those committed by the player, not those received.", "T2 i T3: cistelles anotades. TL: tirs lliures anotats/tirats. Total: punts. Les faltes són les comeses pel jugador, sense les rebudes."],
@@ -447,7 +447,7 @@ function cmpBlock(g,r,T){
   if(d0||d1){
     h+="<div class='wa'>⚠ <b>Marcador oficial de la web: "+r.off[0]+" – "+r.off[1]+".</b> Las jugadas registradas suman "+r.tot[0]+" – "+r.tot[1]+" ("+esc(T[0])+" "+sg(d0)+", "+esc(T[1])+" "+sg(d1)+").";
     if(r.pd.length)h+="<br>Por período: "+r.pd.map(function(x){return esc(String(x.l))+": web "+x.m[0]+"–"+x.m[1]+", jugadas "+x.a+"–"+x.b}).join(" · ")+".";
-    h+="<br>Si faltan jugadas, pulsa «Actualizar». Si la web ya no las ofrece, usa «Actualizar desde Resum».</div>"}
+    h+="<br>Si faltan jugadas, pulsa «Actualizar»..</div>"}
   return h+nt}
 function merge(g,o,replace){
   var gbad=g.teams&&g.teams.length===2&&(g.tmiss||/^[-–—·\s]*$/.test(g.teams[0])||/^[-–—·\s]*$/.test(g.teams[1]));
@@ -668,7 +668,7 @@ function game(g){LAB=g.labels||null;
   var gets=[0,1].map(function(i){return function(p){if(r.per.indexOf(p)<0)return undefined;var hh=g.hdr&&g.hdr[p];return hh?hh[i]:(r.pp[i][p]||0)}});
   var h="<div class='pr'>"+ball(28)+" Partidos FCBQ</div>";
   if(rep)h+=topbar();
-  else h+="<div class='row np' style='justify-content:space-between'><button onclick='goHome()'>← Partidos</button><button onclick='openFav()'>★ Favoritos</button></div><div class='row np'><button onclick='verWebGame()'>Web</button><button class='p' onclick='actualizar()'>Actualizar</button><button onclick='actualizarResum()'>Actualizar desde Resum</button></div>"+(g.url?"":"<div class='mu np'>Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».</div>");
+  else h+="<div class='row np' style='justify-content:space-between'><button onclick='goHome()'>← Partidos</button><button onclick='openFav()'>★ Favoritos</button></div><div class='row np'><button onclick='verWebGame()'>Web</button><button class='p' onclick='actualizar()'>Actualizar</button></div>"+(g.url?"":"<div class='mu np'>Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».</div>");
   h+=board(T,r.shown,N,gets,cp,g.date)+won(gets,N,cp)+(g.comp?"<div class='mu' style='text-align:center'>"+esc(g.comp)+"</div>":"");
   h+="<div class='mu'>Última actualización: "+fmt(g.updated)+(g.claimed!=null?" · jugadas leídas "+g.parsed+" de "+g.claimed:"")+"</div></div>";
   h+=cmpBlock(g,r,T);
@@ -894,7 +894,7 @@ function pasteText(v,rep,url){
   var g=games.find(function(x){return x.id===cur});if(!g)return;
   v=fixMobile(v);var o=parse(v);
   if(!o.parsed){var R0=parseResum(v);if(R0){applyResum(g,R0,url);return}}
-  if(!o.parsed){msg=url?"No he encontrado jugadas en la página capturada. Abre la pestaña «Jugada a jugada» y vuelve a pulsar «Actualizar», o usa «Actualizar desde Resum». Si sigue fallando, en Herramientas pulsa «Copiar texto capturado» y pégalo en el chat.":"No he encontrado jugadas en el texto. Copia la página completa del partido, con la pestaña «Jugada a jugada».";render();return}
+  if(!o.parsed){msg=url?"No he encontrado jugadas en la página capturada. Abre la pestaña «Jugada a jugada» y vuelve a pulsar «Actualizar». Si sigue fallando, en Herramientas pulsa «Copiar texto capturado» y pégalo en el chat.":"No he encontrado jugadas en el texto. Copia la página completa del partido, con la pestaña «Jugada a jugada».";render();return}
   var ed=g.ed||[],gm=g.tmiss||/^[-–—·\s]*$/.test((g.teams&&g.teams[1])||"");
   var diff0=!ed[0]&&g.teams&&nz(o.teams[0])!==nz(g.teams[0]),diff1=!ed[1]&&!gm&&!o.tmiss&&g.teams&&nz(o.teams[1])!==nz(g.teams[1]);
   if(g.teams&&g.teams.length===2&&o.teams.length===2&&(diff0||diff1)){
@@ -999,10 +999,6 @@ function injPage(){
     if(hasList())return true;
     if(clickSaved("p")){await waitList(1800);if(hasList())return true}
     return await tryTab(JJ,async function(){await waitList(1500);return hasList()})}
-  async function toResum(){
-    if(resumOk())return true;
-    if(clickSaved("r")){await wait(900);if(resumOk())return true}
-    return await tryTab(RS,async function(){await wait(900);return resumOk()})}
   var JJ=/^(jugada a jugada|jugades|jugadas|jugada|play by play|play-by-play)$/,RS=/^(resum|resumen|summary)$/;
   function selText(){
     try{
@@ -1125,16 +1121,11 @@ function injPage(){
       if(bar)bar.style.display="none";
       setMsg("Capturando… no toques la pantalla");
       desktop(true);await wait(700);await waitList(1300);try{await getCrests()}catch(e){}
-      var rsm=(want==="resum"),rd,t;
-      if(!rsm&&!(await toPlays())){
-        if(!hasText(JJ)&&resumOk())rsm=true;
-        else{
-          var a1=await askTab("p","No encuentro la pestaña «Jugada a jugada». Púlsala y luego «Continuar». Si el partido ya terminó, pulsa «Usar Resum».",true);
-          if(a1==="use")rsm=true;else await wait(1200)}}
-      if(rsm){
-        if(!(await toResum())&&hasText(RS)){
-          await askTab("r","No consigo abrir la pestaña «Resum». Púlsala y luego «Continuar».",false);await wait(900)}
-        setMsg("");rd=await readText();t=rd.t;F.how=rd.h}
+      var rsm=false,rd,t;
+      if(!(await toPlays())){
+        if(hasText(JJ)){await askTab("p","No consigo abrir la pestaña «Jugada a jugada». Púlsala y luego «Continuar».",false);await wait(1200)}
+        else rsm=true}
+      if(rsm){setMsg("");rd=await readText();t=rd.t;F.how=rd.h}
       else{await scrollAll();setMsg("");rd=await readText();t=rd.t;F.how=rd.h}
       F.iw=window.innerWidth;
       desktop(false);
@@ -1328,7 +1319,6 @@ function verWeb(url){
   wInit(url,false);
 }
 function verWebGame(){var g=games.find(function(x){return x.id===cur});verWeb(g&&g.url)}
-function actualizarResum(){actualizar("resum")}
 function actualizar(want){
   Wwant=want||"";
   var g=games.find(function(x){return x.id===cur});if(!g)return;
