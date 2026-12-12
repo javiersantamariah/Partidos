@@ -1127,13 +1127,13 @@ function injPage(){
       desktop(true);await wait(700);await waitList(1300);try{await getCrests()}catch(e){}
       var rsm=(want==="resum"),rd,t;
       if(!rsm&&!(await toPlays())){
-        if(!hasText(JJ)&&hasText(RS))rsm=true;
+        if(!hasText(JJ)&&resumOk())rsm=true;
         else{
           var a1=await askTab("p","No encuentro la pestaña «Jugada a jugada». Púlsala y luego «Continuar». Si el partido ya terminó, pulsa «Usar Resum».",true);
           if(a1==="use")rsm=true;else await wait(1200)}}
       if(rsm){
-        if(!(await toResum())){
-          await askTab("r","No encuentro la pestaña «Resum». Púlsala y luego «Continuar».",false);await wait(900)}
+        if(!(await toResum())&&hasText(RS)){
+          await askTab("r","No consigo abrir la pestaña «Resum». Púlsala y luego «Continuar».",false);await wait(900)}
         setMsg("");rd=await readText();t=rd.t;F.how=rd.h}
       else{await scrollAll();setMsg("");rd=await readText();t=rd.t;F.how=rd.h}
       F.iw=window.innerWidth;
