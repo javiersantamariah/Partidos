@@ -381,14 +381,17 @@ function parse(text){
 /* ===== Pestaña Resum de la web: marcador oficial y parciales por período ===== */
 function parseResum(text){
   var DT=/(\d{2}\/\d{2}\/\d{4})\s*·\s*(\d{1,2}:\d{2})/,PL=/^(P|PR)\d+$/i,t=[];
+  var seen=false;
   String(text||"").split(/\r?\n|\t/).forEach(function(s){
     s=s.replace(/[\u00a0\u2007\u202f\u200b\ufeff]/g," ").replace(/\s+/g," ").trim();if(!s)return;
     var m;
+    if(!seen){if(DT.test(s))seen=true;t.push(s);return}
     if(DT.test(s)){t.push(s);return}
     if(/^(P|PR)\d+(\s(P|PR)\d+)+$/i.test(s)||/^\d+(\s\d+)+$/.test(s)){s.split(" ").forEach(function(x){t.push(x)});return}
     if((m=s.match(/^(.*\D)\s(\d+(?:\s\d+)+)$/))||(m=s.match(/^(.*[^\d\s].*?)\s(\d{1,3})$/))){t.push(m[1]);m[2].split(" ").forEach(function(x){t.push(x)});return}
     t.push(s)});
   var di=t.findIndex(function(s){return DT.test(s)});if(di<0)return null;
+  var inl=resumInline(t,di,DT,PL);if(inl)return inl;
   var li=-1;for(var i=di+1;i<t.length;i++){if(PL.test(t[i])){li=i;break}}
   if(li<0)return null;
   var dm=t[di].match(DT),o={date:dm[1]+" · "+dm[2],teams:[],tot:[],labels:[],per:{},abbr:[],sum:[0,0]};
@@ -412,6 +415,32 @@ function parseResum(text){
     rows.push(a)}
   for(var k=0;k<NN;k++){o.per[k+1]=[rows[0][k],rows[1][k]];o.sum[0]+=rows[0][k];o.sum[1]+=rows[1][k]}
   if(o.tot.length!==2)o.tot=[];
+  return o}
+function resumInline(t,di,DT,PL){
+  var N=/^\d+$/,D=/^[–—-]$/,s=-1;
+  function grp(i){return i+3<t.length&&N.test(t[i])&&D.test(t[i+1])&&N.test(t[i+2])&&PL.test(t[i+3])}
+  for(var i=di+1;i<t.length;i++){if(grp(i)){s=i;break}}
+  if(s<0)return null;
+  var dm=t[di].match(DT),o={date:dm[1]+" · "+dm[2],teams:[],tot:[],labels:[],per:{},abbr:[],sum:[0,0]};
+  var e=s;while(grp(e)){var a=+t[e],b=+t[e+2];o.labels.push(t[e+3].toUpperCase());o.per[o.labels.length]=[a,b];o.sum[0]+=a;o.sum[1]+=b;e+=4}
+  if(o.labels.length<2)return null;
+  var NOT=/^(en directe|directe|en joc|finalitzat|final|suspes|suspès|aplaçat|filtres|connecta|toggle navigation)$/i,nums=[],SEP=/^[\/·:%\s–—-]+$/;
+  for(var i=di+1;i<s;i++){
+    if(NOT.test(t[i])||SEP.test(t[i]))continue;
+    if(N.test(t[i])){nums.push(+t[i]);continue}
+    o.teams.push(t[i])}
+  if(o.teams.length<2){
+    for(var j=e;j<t.length;j++){
+      if(/^(distribuci|resum|rambla)/i.test(t[j]))break;
+      if(!N.test(t[j])&&!SEP.test(t[j])&&!NOT.test(t[j])){o.teams.push(t[j]);break}}}
+  o.teams=o.teams.slice(0,2);
+  if(nums.length>=2)o.tot=nums.slice(0,2);
+  for(var k=e;k<t.length&&o.abbr.length<2;k++){if(/^[A-ZÀ-Ý0-9.]{2,6}$/.test(t[k])&&!/^(TIPUS|TOTAL|DIST\.?|PTS)$/.test(t[k]))o.abbr.push(t[k])}
+  if(o.abbr.length<2)o.abbr=[];
+  var c=-1;for(var q=di-1;q>=0;q--){if(/^connecta$/i.test(t[q])){c=q;break}}
+  var cl=[];for(var q=c+1;q<di;q++){if(c>=0&&!SEP.test(t[q]))cl.push(t[q])}
+  if(!cl.length&&di>0&&!SEP.test(t[di-1])&&!NOT.test(t[di-1]))cl.push(t[di-1]);
+  if(cl.length)o.comp=cl.join(" · ");
   return o}
 function applyResum(g,R,url,isNew){
   var ed=g.ed||[],gm=g.tmiss||/^[-–—·\s]*$/.test((g.teams&&g.teams[1])||"");
@@ -989,12 +1018,6 @@ function injPage(){
       for(var k=0;k<3&&p.parentElement&&p.parentElement!==document.body;k++){p=p.parentElement;if(nz(p.textContent)===tx)ts.push(p)}
       for(var j=0;j<ts.length;j++){fire(ts[j]);if(await verify())return true}}
     return false}
-  function partialsOk(t){
-    var tk=String(t||"").split(/\s+/).filter(Boolean),i=tk.indexOf("P1");if(i<0)return false;
-    var n=0;while(/^(P|PR)\d+$/i.test(tk[i+n]||""))n++;if(n<2)return false;
-    var j=i+n;for(var r=0;r<2;r++){if(/^\d+$/.test(tk[j]||""))return false;j++;var c=0;while(c<n&&/^\d+$/.test(tk[j]||"")){c++;j++}if(c!==n)return false}
-    return true}
-  function resumOk(){return!hasList()&&partialsOk(document.body.innerText||"")}
   async function toPlays(){
     if(hasList())return true;
     if(clickSaved("p")){await waitList(1800);if(hasList())return true}
@@ -1013,7 +1036,7 @@ function injPage(){
     var no=/^(en directe|directe|en joc|finalitzat|final|suspes|suspès|aplaçat|filtres|connecta|toggle navigation)$/i,names=0;
     for(var j=di+1;j<L.length&&!/^(P|PR)\d+$/i.test(L[j])&&j-di<30;j++){
       if(/^[\d\s\-–—·:]+$/.test(L[j])||no.test(L[j]))continue;names++}
-    return names>=2}
+    return names>=2||(names>=1&&/\d+\s*[–-]\s*\d+\s*(P|PR)\d+/i.test(L.join(" ")))}
   async function toTop(){
     var els=scrollers();
     els.forEach(function(e,q){if(q===0)window.scrollTo(0,0);else e.scrollTop=0});
