@@ -23,7 +23,8 @@ textarea{width:100%;min-height:120px;box-sizing:border-box;background:var(--card
 .bs{display:grid;grid-template-columns:1fr auto 1fr;gap:2px 6px;text-align:center;align-items:center}.big{font-size:3.4rem;line-height:1.1}.dash{font-size:2rem;color:var(--mu)}
 .tn{font-weight:700;text-transform:uppercase;font-size:.88rem;line-height:1.2;overflow-wrap:anywhere}.td{font-size:.78rem;color:var(--mu)}
 .pgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 0;text-align:center}
-.pc span{display:block;font-size:.78rem;color:var(--mu)}.pc b{font-size:1.25rem}.pc.cur b{color:var(--ac)}.pc i{color:var(--mu);font-style:normal;font-weight:400}
+.pc span{display:block;font-size:.78rem;color:var(--mu)}.pc b{font-size:1.25rem}.pc.cur b{color:var(--ac)}
+.clk{text-align:center;margin-top:10px;font-size:.95rem}.pc i{color:var(--mu);font-style:normal;font-weight:400}
 .cr,.cri{width:var(--z);height:var(--z);border-radius:22%;margin:0 auto 4px;display:block;flex:none;box-sizing:border-box}.cr{object-fit:contain;background:#fff;border:1px solid var(--bd)}.cri{display:grid;place-items:center;background:var(--ac);color:var(--acx,#fff);font-weight:800}.cr.in,.cri.in{display:inline-block;vertical-align:middle;margin:0 6px 0 0}.cri.in{text-align:center;line-height:var(--z)}.pk{cursor:pointer}
 .sw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem}
 th,td{padding:5px 7px;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}th:first-child,td:first-child{text-align:left}
@@ -455,7 +456,7 @@ function applyResum(g,R,url,isNew){
   if(R.abbr.length===2&&!(g.abbr&&g.abbr.length))g.abbr=R.abbr.slice();
   g.labels=R.labels;g.nper=R.labels.length;g.hdr=R.per;
   g.webTot=(R.tot.length===2&&Math.abs(R.tot[0]-R.tot[1])===50&&Math.abs(R.sum[0]-R.sum[1])>50)?R.tot:null;
-  g.offAt=Date.now();g.updated=Date.now();
+  g.fin=true;g.offAt=Date.now();g.updated=Date.now();
   if(url)g.url=url;
   save();
   var r=calc(g),m=(isNew?"Partido guardado desde Resum. ":"Marcador actualizado desde Resum. ")+"Oficial: "+r.off[0]+" – "+r.off[1]+".";
@@ -499,7 +500,7 @@ function merge(g,o,replace){
   for(var p in (o.clk||{})){var a=o.clk[p],b=g.clk[p];if(!b)g.clk[p]=[a[0],a[1]];else{if(a[0]<b[0])b[0]=a[0];if(a[1]>b[1])b[1]=a[1]}}
   if(o.cd!==null&&o.cd!==undefined)g.cd=o.cd;
   g.subNoClk=o.subNoClk||0;
-  g.claimed=o.claimed;g.parsed=o.parsed;g.updated=Date.now();
+  g.claimed=o.claimed;g.parsed=o.parsed;g.updated=Date.now();g.fin=false;
 }
 function fm(sec){if(sec===undefined||sec===null)return"—";sec=Math.round(sec);var m=Math.floor(sec/60),s2=sec%60;return m+":"+(s2<10?"0":"")+s2}
 function plenOf(g,p){if(g.labels&&/^PR/i.test(g.labels[p-1]||""))return 300;
@@ -652,8 +653,14 @@ function board(T,tot,N,gets,cp,sub){T=fixT(T);CT=T;
   if(T[1]==="Visitante"||T[0]==="Local")h+="<div class='mu np' style='text-align:center;margin-top:6px'>No se ha leído el nombre de algún equipo. Toca el nombre para escribirlo.</div>";
   return h+((CR[nz(T[0])]&&CR[nz(T[1])])?"":"<div class='mu np' style='text-align:center;margin-top:6px'>Toca el círculo de cada equipo para añadir su escudo.</div>")+"<div class='pgs'>"+pcells(gets[0],N,cp)+pcells(gets[1],N,cp)+"</div>";
 }
-function won(gets,N,cp){if(N!==8)return"";var a=0,b=0,n=0;for(var p=1;p<=N;p++){if(p===cp)continue;var x=gets[0](p),y=gets[1](p);if(x===undefined||y===undefined)continue;n++;if(x>y)a++;else if(y>x)b++}
-  return n>=2?"<div class='mu'>Períodos ganados (cuenta propia, no oficial): "+a+" – "+b+"</div>":""}
+function clockLine(g,mx,fin){
+  if(fin)return"<div class='clk'>⏱ <b>Finalizado</b></div>";
+  var p=0;for(var k in (g.clk||{}))if(+k>p)p=+k;
+  if(!p)p=mx;if(!p)return"";
+  if(g.markers&&g.markers[p])return"<div class='clk'>⏱ <b>"+lb(p)+" finalizado</b></div>";
+  var c=g.clk&&g.clk[p];if(!c)return"";
+  var rem=g.cd===false?Math.max(0,plenOf(g,p)-c[1]):c[0];
+  return"<div class='clk'>⏱ Reloj en la última captura: <b>"+lb(p)+" · "+fm(rem)+"</b> por jugar</div>"}
 var scr="menu",hp=0,ign=0,lkey="";
 function lastG(){var a=games.slice().sort(function(a,b){return(b.updated||0)-(a.updated||0)});return a[0]||null}
 function gname(g){var T=g.kind==="resumen"?g.teams:fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"]);return T[0]+" – "+T[1]}
@@ -693,12 +700,12 @@ window.addEventListener("popstate",function(){
   render()});
 function game(g){LAB=g.labels||null;
   var r=calc(g),T=fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"]);
-  var N=nper(g,r.per),mx=r.per.length?r.per[r.per.length-1]:0,cp=(mx&&!g.markers[mx])?mx:0;
+  var N=nper(g,r.per),mx=r.per.length?r.per[r.per.length-1]:0,cp=(mx&&!g.markers[mx])?mx:0,fin=!!(g.fin||(N&&mx>=N&&g.markers[mx]));if(fin)cp=0;
   var gets=[0,1].map(function(i){return function(p){if(r.per.indexOf(p)<0)return undefined;var hh=g.hdr&&g.hdr[p];return hh?hh[i]:(r.pp[i][p]||0)}});
   var h="<div class='pr'>"+ball(28)+" Partidos FCBQ</div>";
   if(rep)h+=topbar();
   else h+="<div class='row np' style='justify-content:space-between'><button onclick='goHome()'>← Partidos</button><button onclick='openFav()'>★ Favoritos</button></div><div class='row np'><button onclick='verWebGame()'>Web</button><button class='p' onclick='actualizar()'>Actualizar</button></div>"+(g.url?"":"<div class='mu np'>Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».</div>");
-  h+=board(T,r.shown,N,gets,cp,g.date)+won(gets,N,cp)+(g.comp?"<div class='mu' style='text-align:center'>"+esc(g.comp)+"</div>":"");
+  h+=board(T,r.shown,N,gets,cp,g.date)+clockLine(g,mx,fin)+(g.comp?"<div class='mu' style='text-align:center'>"+esc(g.comp)+"</div>":"");
   h+="<div class='mu'>Última actualización: "+fmt(g.updated)+(g.claimed!=null?" · jugadas leídas "+g.parsed+" de "+g.claimed:"")+"</div></div>";
   h+=cmpBlock(g,r,T);
   [0,1].forEach(function(i){h+="<h2>"+crest(T[i],24,undefined,1)+esc(T[i])+"</h2>"+tbl(r.pl[i],r.hasMin,r.noMk,r.una[i])});
@@ -967,9 +974,9 @@ function injPage(){
     if(bar&&document.documentElement.contains(bar))return;
     bar=document.createElement("div");bar.id="__fcbq_bar";
     bar.style.cssText="position:fixed;left:8px;right:8px;bottom:12px;z-index:2147483647;display:flex;gap:8px;font:600 15px system-ui,sans-serif";
-    [["← App","back","#fff","#17202b"],["★ Favorito","fav","#fff","#17202b"],["Capturar","cap","#e25a12","#fff"]].forEach(function(b){
+    [["← App","back","#fff","#17202b"],["★ Favorito","fav","#fff","#17202b"],["Capturar","cap","#e25a12","#fff"],["↻","reload","#fff","#17202b"]].forEach(function(b){
       var e=document.createElement("button");e.textContent=b[0];
-      e.style.cssText="flex:1;padding:13px 8px;border-radius:14px;border:1px solid rgba(0,0,0,.25);background:"+b[2]+";color:"+b[3]+";font:inherit;box-shadow:0 2px 8px rgba(0,0,0,.3)";
+      e.style.cssText=(b[1]==="reload"?"flex:0 0 52px;":"flex:1;")+"padding:13px 8px;border-radius:14px;border:1px solid rgba(0,0,0,.25);background:"+b[2]+";color:"+b[3]+";font:inherit;box-shadow:0 2px 8px rgba(0,0,0,.3)";
       e.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();F.act=b[1]});
       bar.appendChild(e)});
     document.documentElement.appendChild(bar)};
@@ -1114,7 +1121,7 @@ function injPage(){
       setMsg("Capturando… (paso "+n+")");
       await walk(n>1);
       clickByText(/^(ver|veure|cargar|carregar|mostrar|load) (mas|mes|more)/);
-      await wait(450);
+      var s0=sig(),tw=Date.now();while(Date.now()-tw<450){await wait(60);if(sig()!==s0)break}
       var s=sig();if(s===last)same++;else{same=0;last=s}
       var c=cnt();
       if(c.t>0&&c.l>=c.t&&same>=1)break;
@@ -1143,7 +1150,7 @@ function injPage(){
     try{
       if(bar)bar.style.display="none";
       setMsg("Capturando… no toques la pantalla");
-      desktop(true);await wait(700);await waitList(1300);try{await getCrests()}catch(e){}
+      desktop(true);await wait(700);await waitList(1300);if(!window.__fcbqNoCr){try{await getCrests()}catch(e){}}
       var rsm=false,rd,t;
       if(!(await toPlays())){
         if(hasText(JJ)){await askTab("p","No consigo abrir la pestaña «Jugada a jugada». Púlsala y luego «Continuar».",false);await wait(1200)}
@@ -1153,7 +1160,7 @@ function injPage(){
       F.iw=window.innerWidth;
       desktop(false);
       if(bar)bar.style.display="flex";
-      try{if(!F.cr||F.cr.indexOf('"s"')<0)await getCrests()}catch(e){}
+      try{if(!window.__fcbqNoCr&&(!F.cr||F.cr.indexOf('"s"')<0))await getCrests()}catch(e){}
       F.txt=t;F.url=location.href;F.title=document.title;F.st="done";
     }catch(e){
       F.st="err";F.msg=String(e&&e.message||e);setMsg("");ask(false);desktop(false);if(bar)bar.style.display="flex"}
@@ -1216,6 +1223,7 @@ function wTick(){
     if(a==="back")wHide();
     else if(a==="fav")wFav();
     else if(a==="cap"){Wwant="";wCapture()}
+    else if(a==="reload"){try{ref.executeScript({code:"location.reload()"})}catch(e){}}
   });
 }
 function wFav(){
@@ -1241,7 +1249,8 @@ function wCapture(){
   Wbusy=true;capInfo="";
   if(!Wshown)wShow();
   var id=++Wcap,want=Wwant;Wwant="";
-  wExec("window.__fcbqTab="+JSON.stringify(savedTab())+";window.__fcbqTabR="+JSON.stringify(savedTab("r"))+";if(window.__fcbq){window.__fcbq.want="+JSON.stringify(want)+";window.__fcbq.cap();'ok'}else{'none'}",function(r){
+  var g0=games.find(function(x){return x.id===cur}),noCr=!!(g0&&g0.teams&&g0.teams.length===2&&CR[nz(g0.teams[0])]&&CR[nz(g0.teams[1])]);
+  wExec("window.__fcbqNoCr="+(noCr?1:0)+";window.__fcbqTab="+JSON.stringify(savedTab())+";window.__fcbqTabR="+JSON.stringify(savedTab("r"))+";if(window.__fcbq){window.__fcbq.want="+JSON.stringify(want)+";window.__fcbq.cap();'ok'}else{'none'}",function(r){
     if(id!==Wcap)return;
     if(!r||r[0]!=="ok"){wFail("No he podido leer la página. Espera a que termine de cargar y vuelve a pulsar el botón.");return}
     wWait(id,Date.now(),0);
@@ -1258,7 +1267,7 @@ function wWait(id,t0,fails){
       setTimeout(function(){wWait(id,t0,fails+1)},800);return}
     var st=r[0];
     if(st==="needtab"){setTimeout(function(){wWait(id,Date.now(),0)},700);return}
-    if(st==="run"||st==="idle"){setTimeout(function(){wWait(id,t0,0)},700);return}
+    if(st==="run"||st==="idle"){setTimeout(function(){wWait(id,t0,0)},350);return}
     if(st==="done"){wRead(id);return}
     if(st==="err"){
       wExec("window.__fcbq.msg",function(r3){
