@@ -30,6 +30,16 @@ textarea{width:100%;min-height:120px;box-sizing:border-box;background:var(--card
 th,td{padding:5px 7px;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}th:first-child,td:first-child{text-align:left}
 tfoot td{font-weight:700}.it{display:flex;justify-content:space-between;gap:8px;align-items:center}
 summary{font-weight:700;cursor:pointer}.pr{display:none}
+.lpw{margin:12px 0}.lp{background:#024c79;color:#fff;border-radius:20px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}.lpw.op .lp{border-radius:20px 20px 0 0;padding-bottom:6px}
+.lp .lh{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;font-weight:700;color:#ffc334}.lp .lh i{font-style:normal;display:inline-block;width:1em}
+.lp .lb{margin-top:6px;display:flex;flex-direction:column;gap:2px;line-height:1.3}.lp .lb.r{text-align:right;align-items:flex-end}.lp .lb.c{text-align:center;align-items:center}
+.tn2{font-size:.74rem;opacity:.8;text-transform:uppercase;font-weight:700;letter-spacing:.02em}.sa{opacity:.92}
+.sp{display:inline-block;background:#ffc334;color:#024c79;font-weight:800;border-radius:8px;padding:0 7px;font-size:.85rem;margin-left:4px}
+.sti{display:inline-block;background:#ffc334;color:#024c79;font-weight:800;border-radius:6px;padding:0 6px;font-size:.8rem;font-variant-numeric:tabular-nums}
+.hs{background:var(--card);border:1px solid #024c79;border-top:0;border-radius:0 0 20px 20px;overflow:hidden}
+.hh{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;background:#024c79;color:#fff;font-weight:700;font-size:.78rem;text-transform:uppercase;padding:0 14px 8px}.hh span:last-child{text-align:right}
+.hp{background:#ffc334;color:#024c79;font-weight:800;text-align:center;font-size:.85rem;padding:2px 0}
+.hr{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:7px 14px;border-bottom:1px solid var(--bd);font-size:.88rem;line-height:1.3}.hr>div{grid-column:1}.hr>div.rt{grid-column:2;text-align:right}.hr>div.ct{grid-column:1/-1;text-align:center;color:var(--mu)}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--soft:#fff;--tx:#000;--mu:#444;--bd:#999;--wa:#7a3b00;--ac:#d9531e;color-scheme:light}body{background:#fff}button,textarea,details,.np{display:none!important}.card{break-inside:avoid;background:#fff}main{padding:0}.pr{display:flex;align-items:center;gap:8px;background:#d9531e;color:#fff;padding:8px 12px;border-radius:8px;font-weight:700;font-size:1.1rem;margin-bottom:8px}th{background:#fde7dd}}
 .ed{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}\n</style>
 <script>(function(){try{var c=JSON.parse(localStorage.getItem("fcbq_partidos_v1_cfg")||"null")||{},r=document.documentElement,m=c.mode||"auto";
@@ -193,7 +203,7 @@ var D={
 "Normal":["Normal","Normal"],"Grande":["Large","Gran"],"Muy grande":["Extra large","Molt gran"],"Vista previa":["Preview","Previsualització"],"Equipo A":["Team A","Equip A"],"Equipo B":["Team B","Equip B"],"Restaurar valores originales":["Restore defaults","Restaura els valors originals"],
 "Aviso":["Warning","Avís"],
 "Desde la web":["From the website","Des del web"],"Abrir la web":["Open the website","Obre el web"],"★ Favoritos":["★ Favourites","★ Preferits"],"Favoritos":["Favourites","Preferits"],
-"Actualizar desde la web":["Update from the website","Actualitza des del web"],"Actualizar":["Update","Actualitza"],"Novedades":["Latest","Novetats"],"Falta":["Foul","Falta"],"Canasta de 2":["2-pt basket","Cistella de 2"],"Triple":["3-pointer","Triple"],"Tiro libre":["Free throw","Tir lliure"],"Tiro fallado":["Missed shot","Tir fallat"],"Actualización automática activada: cada 10 s tras terminar cada captura, sin mostrar la web.":["Auto-update on: every 10 s after each capture finishes, without showing the website.","Actualització automàtica activada: cada 10 s en acabar cada captura, sense mostrar el web."],"Actualización automática desactivada.":["Auto-update off.","Actualització automàtica desactivada."],"Actualización automática detenida tras tres fallos seguidos. Si tu móvil no deja capturar con la web oculta, usa «Actualizar».":["Auto-update stopped after three failures in a row. If your phone can't capture with the website hidden, use Update.","Actualització automàtica aturada després de tres errors seguits. Si el teu mòbil no deixa capturar amb el web amagat, fes servir Actualitza."],"Partido finalizado: actualización automática detenida.":["Game finished: auto-update stopped.","Partit finalitzat: actualització automàtica aturada."],"Ver web":["View website","Veure el web"],
+"Última jugada":["Last play","Última jugada"],"Pulsa «Actualizar» para ver aquí la última jugada y el histórico.":["Tap “Update” to see the last play and the play history here.","Prem «Actualitza» per veure aquí l’última jugada i l’històric."],"Actualizar desde la web":["Update from the website","Actualitza des del web"],"Actualizar":["Update","Actualitza"],"Novedades":["Latest","Novetats"],"Falta":["Foul","Falta"],"Canasta de 2":["2-pt basket","Cistella de 2"],"Triple":["3-pointer","Triple"],"Tiro libre":["Free throw","Tir lliure"],"Tiro fallado":["Missed shot","Tir fallat"],"Actualización automática activada: cada 10 s tras terminar cada captura, sin mostrar la web.":["Auto-update on: every 10 s after each capture finishes, without showing the website.","Actualització automàtica activada: cada 10 s en acabar cada captura, sense mostrar el web."],"Actualización automática desactivada.":["Auto-update off.","Actualització automàtica desactivada."],"Actualización automática detenida tras tres fallos seguidos. Si tu móvil no deja capturar con la web oculta, usa «Actualizar».":["Auto-update stopped after three failures in a row. If your phone can't capture with the website hidden, use Update.","Actualització automàtica aturada després de tres errors seguits. Si el teu mòbil no deixa capturar amb el web amagat, fes servir Actualitza."],"Partido finalizado: actualización automática detenida.":["Game finished: auto-update stopped.","Partit finalitzat: actualització automàtica aturada."],"Ver web":["View website","Veure el web"],
 "Copiar texto capturado":["Copy captured text","Copia el text capturat"],"Guardar en favoritos":["Save to favourites","Desa als preferits"],"Guardar":["Save","Desa"],"Cancelar":["Cancel","Cancel·la"],"Sin favoritos":["No favourites","Cap preferit"],
 "Abrir la web de Bàsquet Català":["Open the Bàsquet Català website","Obre el web de Bàsquet Català"],
 "No hay texto que importar.":["There is no text to import.","No hi ha text per importar."],"No hay texto que guardar.":["There is no text to save.","No hi ha text per desar."],"No se pudo guardar en este navegador.":["Could not save in this browser.","No s'ha pogut desar en aquest navegador."],
@@ -309,7 +319,7 @@ function parse(text){
   var per=first===null?null:first+1;
   var known={};Object.keys(o.roster).concat(o.teams,o.abbr).forEach(function(n){known[kx(n)]=1});
   var seen={},NOR=o.abbr.length===0,SC=[],EV=[];
-  o.sub=[];o.clk={};o.cd=null;o.subNoClk=0;
+  o.sub=[];o.clk={};o.cd=null;o.subNoClk=0;o.seq=[];o.seqNoClk=0;
   var CLK=/^(p|pr)(\d+)\s*·\s*(\d+):(\d{2})$/i,PLB=/^(p|pr)(\d+)$/i,TIME=/^(\d+):(\d{2})$/,TK={},TE={},CL=[];
   function pOf(m){return /^pr$/i.test(m[1])?RG+ +m[2]:+m[2]}
   for(var i=st;i<end;i++){var m=t[i].match(CLK),tk=null;
@@ -350,6 +360,11 @@ function parse(text){
     o.parsed++;
     var act=t[i],ka=kx(act),name=t[i-1],base=act.replace(/ \(.*\)$/,""),kind=PTS[kx(base)],pm=null,mp=act.match(/\((\d+)\s*pts/i);
     if(!/^(entra|surt)\b/.test(ka)){var ck0=clkOf(i);if(ck0)lastCk={p:ck0.p,c:ck0.c,s:ck0.s,at:i}}
+    var isSb=/^(entra|surt)\b/.test(ka);
+    if(!/^temps mort/.test(ka)&&name&&!BADN.test(name)&&!isAct(name)){
+      var cq=isSb?clkOf(i):ck0;
+      if(isSb&&!cq&&lastCk&&lastCk.at>=i-8)cq={p:lastCk.p,c:lastCk.c,s:lastCk.s,d:null};
+      if(cq)o.seq.push({p:cq.p,c:cq.c,n:name,a:act,t:NOR?sideOf(i):null,d:cq.d||null});else o.seqNoClk++}
     if(/^(entra|surt)\b/.test(ka)){
       if(name&&!BADN.test(name)){var ck=clkOf(i);
         if(!ck&&lastCk&&lastCk.at>=i-8)ck={p:lastCk.p,c:lastCk.c,s:lastCk.s,d:null};
@@ -374,11 +389,12 @@ function parse(text){
     if(pm!==null&&(o.ev[sig].pm===null||pm>o.ev[sig].pm))o.ev[sig].pm=pm;
     o.ev[sig].n++;
   }
+  var gq={};o.seq.forEach(function(e){var k=e.p+"|"+e.c;e.q=gq[k]||0;gq[k]=e.q+1});
   if(NOR&&EV.length&&SC.length===EV.length){
     var ag=0,dg=0,tmm=[];
     EV.forEach(function(e,k){var pv=SC[k+1]||[0,0],da=SC[k][0]-pv[0],db=SC[k][1]-pv[1],q=da===e.pts?0:(db===e.pts?1:null);tmm.push(q);
       if(q!==null&&e.side!==null){if(q===e.side)ag++;else dg++}});
-    if(dg>ag)for(var sg in o.ev)if(o.ev[sg].tm===0||o.ev[sg].tm===1)o.ev[sg].tm=1-o.ev[sg].tm;
+    if(dg>ag){for(var sg in o.ev)if(o.ev[sg].tm===0||o.ev[sg].tm===1)o.ev[sg].tm=1-o.ev[sg].tm;o.seq.forEach(function(s){if(s.t===0||s.t===1)s.t=1-s.t})}
     EV.forEach(function(e,k){if(tmm[k]!==null)o.ev[e.sig].tm=tmm[k]});
   }
   o.unk=o.unk.slice(0,5);
@@ -499,6 +515,10 @@ function merge(g,o,replace){
   for(var k in o.markers)g.markers[k]=o.markers[k];
   if(replace)g.ev={};
   for(var s in o.ev){var e=o.ev[s];if(!g.ev[s])g.ev[s]={per:e.per,name:e.name,kind:e.kind,n:e.n,fc:e.fc,pm:e.pm==null?null:e.pm,tm:e.tm==null?null:e.tm,d:e.d||null,mk:e.mk==null?null:e.mk};else{if(g.ev[s].mk==null&&e.mk!=null)g.ev[s].mk=e.mk;if(!g.ev[s].d&&e.d)g.ev[s].d=e.d;if(g.ev[s].tm==null)g.ev[s].tm=e.tm==null?null:e.tm;g.ev[s].n=Math.max(g.ev[s].n,e.n);if(e.pm!=null&&(g.ev[s].pm==null||e.pm>g.ev[s].pm))g.ev[s].pm=e.pm}}
+  if(replace||!g.seq)g.seq=[];
+  var sq0={};g.seq.forEach(function(e){var b=e.p+"|"+e.c+"|"+e.n+"|"+e.a;sq0[b]=(sq0[b]||0)+1});
+  var sq1={};(o.seq||[]).forEach(function(e){var b=e.p+"|"+e.c+"|"+e.n+"|"+e.a;sq1[b]=(sq1[b]||0)+1;if(sq1[b]>(sq0[b]||0)){sq0[b]=sq1[b];g.seq.push(e)}});
+  g.seqNoClk=o.seqNoClk||0;
   if(replace||!g.sub)g.sub=[];
   var sg2={};g.sub.forEach(function(e){sg2[e.p+"|"+e.n+"|"+e.k+"|"+e.c]=1});
   (o.sub||[]).forEach(function(e){var q=e.p+"|"+e.n+"|"+e.k+"|"+e.c;if(!sg2[q]){sg2[q]=1;g.sub.push(e)}});
@@ -712,6 +732,31 @@ function evNews(g,b){var out=[];for(var k in g.ev){var e=g.ev[k],a=e.n-(b[k]||0)
 function agoTxt(ts){if(!ts)return"";var s=Math.max(0,Math.round((Date.now()-ts)/1000)),v=s<60?s+" s":s<3600?Math.floor(s/60)+" min":Math.floor(s/3600)+" h";return cfg.lang==="en"?v+" ago":cfg.lang==="ca"?"fa "+v:"hace "+v}
 function agoCol(ts,g){var s=(Date.now()-ts)/1000;return!(g&&autoOn&&autoGid===g.id)?"#9aa3ad":s<45?"#1a9c63":s<120?"#e0a21b":"#d1443a"}
 function agoHtml(g){if(!g.updated)return"";return" · <span id='agodot' style='display:inline-block;width:8px;height:8px;border-radius:50%;background:"+agoCol(g.updated,g)+";vertical-align:1px'></span> <span id='ago' data-t='"+g.updated+"'>"+agoTxt(g.updated)+"</span>"}
+/* Última jugada bajo el marcador + histórico desplegable (local a la izquierda, visitante a la derecha) */
+var hOpen=0;
+function togHist(){var g=games.find(function(x){return x.id===cur});if(!g)return;hOpen=hOpen===g.id?0:g.id;render()}
+function cl2(c){c=Math.max(0,Math.round(c));return("0"+Math.floor(c/60)).slice(-2)+":"+("0"+c%60).slice(-2)}
+function seqSorted(g){var cd=g.cd!==false;return(g.seq||[]).slice().sort(function(a,b){return b.p-a.p||(cd?a.c-b.c:b.c-a.c)||(a.q||0)-(b.q||0)})}
+function seqTeam(g,e){var ro=g.roster&&g.roster[e.n],tm=ro&&ro.team!=null?ro.team:(e.t==null?2:e.t);return tm>1?2:tm}
+function seqPts(a){var b=PTS[kx(a.replace(/ \(.*\)$/,""))],gm=kx(a).match(GEN);if(!b&&gm&&gm[1]==="anotat")b={"1":"tl","2":"t2","3":"t3"}[gm[2]];return b?NP[b]:0}
+function seqWho(g,e){var ro=g.roster&&g.roster[e.n],dz=(ro&&ro.dorsal)||e.d;return"<b>"+(dz?"#"+esc(dz)+" ":"")+esc(e.n)+"</b>"}
+function seqAct(e){var pt=seqPts(e.a);return"<span class='sa'>"+esc(e.a)+"</span>"+(pt?"<span class='sp'>+"+pt+"</span>":"")}
+function lastPlay(g,T){
+  if(g.kind==="resumen")return"";
+  var S=seqSorted(g);
+  if(!S.length)return Object.keys(g.ev||{}).length?"<div class='mu np' style='text-align:center'>Pulsa «Actualizar» para ver aquí la última jugada y el histórico.</div>":"";
+  var e=S[0],tm=seqTeam(g,e),open=hOpen===g.id;
+  var h="<div class='lpw np"+(open?" op":"")+"'><div class='lp' onclick='togHist()'><div class='lh'><span><i>"+(open?"▾":"▸")+"</i> Última jugada</span><span>"+lb(e.p)+" · "+cl2(e.c)+"</span></div>"
+    +"<div class='lb"+(tm===1?" r":(tm===0?"":" c"))+"'>"+(tm<2?"<span class='tn2'>"+esc(T[tm])+"</span>":"")+"<span>"+seqWho(g,e)+"</span><span>"+seqAct(e)+"</span></div></div>";
+  if(open){
+    h+="<div class='hs'><div class='hh'><span>"+esc(T[0])+"</span><span>"+esc(T[1])+"</span></div>";
+    var pp=null;
+    S.forEach(function(x){
+      if(x.p!==pp){pp=x.p;h+="<div class='hp'>"+lb(x.p)+"</div>"}
+      var t=seqTeam(g,x);
+      h+="<div class='hr'><div class='"+(t===1?"rt":(t===0?"":"ct"))+"'><span class='sti'>"+cl2(x.c)+"</span> "+seqWho(g,x)+"<br>"+seqAct(x)+"</div></div>"});
+    h+="<div class='mu' style='padding:8px 14px'>"+S.length+" jugadas guardadas"+(g.seqNoClk?" · "+g.seqNoClk+" sin minuto en la última captura (no se muestran)":"")+"</div></div>"}
+  return h+"</div>"}
 function newsBand(g,T){
   var N=g.news;if(!N||!N.l||!N.l.length)return"";
   var l=N.l.slice(-4).reverse(),h="<div class='card np' style='padding:10px 14px'><b>Novedades</b> <span class='mu' id='nwago' data-t='"+N.at+"'>"+agoTxt(N.at)+"</span>";
@@ -734,6 +779,7 @@ function game(g){LAB=g.labels||null;
   else h+="<div class='row np' style='justify-content:space-between'><button onclick='goHome()'>← Partidos</button><button onclick='openFav()'>★ Favoritos</button></div><div class='row np'><button onclick='verWebGame()'>Web</button><button class='p' onclick='actualizar()'>Actualizar</button><button"+(autoOn&&autoGid===g.id?" class='p'":"")+" onclick='autoToggle()'>Auto 10 s"+(autoOn&&autoGid===g.id?": sí":"")+"</button></div>"+(g.url?"":"<div class='mu np'>Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».</div>");
   h+=board(T,r.shown,N,gets,cp,g.date)+clockLine(g,mx,fin)+(g.comp?"<div class='mu' style='text-align:center'>"+esc(g.comp)+"</div>":"");
   h+="<div class='mu'>Última actualización: "+fmt(g.updated)+(g.claimed!=null?" · jugadas leídas "+g.parsed+" de "+g.claimed:"")+agoHtml(g)+"</div></div>";
+  if(!rep)h+=lastPlay(g,T);
   h+=newsBand(g,T);
   h+=cmpBlock(g,r,T);
   [0,1].forEach(function(i){h+="<h2>"+crest(T[i],24,undefined,1)+esc(T[i])+"</h2>"+tbl(r.pl[i],r.hasMin,r.noMk,r.una[i])});
