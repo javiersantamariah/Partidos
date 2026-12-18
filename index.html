@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Partidos FCBQ</title>
 <style>
-:root{--bg:#f4f5f8;--card:#fff;--soft:#fff4ee;--tx:#17202b;--mu:#667284;--ac:#e25a12;--bd:#f0d9cc;--wa:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13171d;--card:#1d232c;--soft:#2a211c;--tx:#e8ecf1;--mu:#98a3b3;--ac:#ff8a5c;--bd:#3a3029;--wa:#f5b04c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#13171d;--card:#1d232c;--soft:#2a211c;--tx:#e8ecf1;--mu:#98a3b3;--ac:#ff8a5c;--bd:#3a3029;--wa:#f5b04c;color-scheme:dark}
+:root{--bg:#f4f5f8;--card:#fff;--soft:#eaf1f6;--tx:#17202b;--mu:#667284;--ac:#024c79;--bd:#c9d9e5;--ax:#ffc334;--axt:#024c79;--nv:#024c79;--nvx:#fff;--hl:#d3faf5;--hlb:#72efdd;--wa:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13171d;--card:#1d232c;--soft:#1f2a36;--tx:#e8ecf1;--mu:#98a3b3;--ac:#6fb1dc;--bd:#31475a;--ax:#ffc334;--axt:#024c79;--nv:#024c79;--nvx:#fff;--hl:rgba(114,239,221,.16);--hlb:#72efdd;--wa:#f5b04c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13171d;--card:#1d232c;--soft:#1f2a36;--tx:#e8ecf1;--mu:#98a3b3;--ac:#6fb1dc;--bd:#31475a;--ax:#ffc334;--axt:#024c79;--nv:#024c79;--nvx:#fff;--hl:rgba(114,239,221,.16);--hlb:#72efdd;--wa:#f5b04c;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:640px;margin:0 auto;padding:14px}
 h2{font-size:1.05rem;margin:1.2rem 0 .4rem}
-.hd{display:flex;align-items:center;gap:14px;margin:8px 0 14px}.ic{width:60px;height:60px;border-radius:18px;background:var(--ac);color:var(--acx,#fff);display:grid;place-items:center;box-shadow:0 6px 16px rgba(226,90,18,.3)}.tt{font-size:1.9rem;font-weight:800;line-height:1.1}
+.hd{display:flex;align-items:center;gap:14px;margin:8px 0 14px}.ic{width:60px;height:60px;border-radius:18px;background:var(--ac);color:var(--acx,#fff);display:grid;place-items:center;box-shadow:0 6px 16px rgba(2,76,121,.3)}.tt{font-size:1.9rem;font-weight:800;line-height:1.1}
 .card{background:linear-gradient(180deg,var(--card),var(--soft));border:1px solid var(--bd);border-radius:20px;padding:14px;margin:12px 0}
 button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:11px 18px;cursor:pointer}
 button.p{background:var(--ac);border-color:var(--ac);color:var(--acx,#fff);font-weight:700}
@@ -30,22 +30,24 @@ textarea{width:100%;min-height:120px;box-sizing:border-box;background:var(--card
 th,td{padding:5px 7px;text-align:right;border-bottom:1px solid var(--bd);white-space:nowrap}th:first-child,td:first-child{text-align:left}
 tfoot td{font-weight:700}.it{display:flex;justify-content:space-between;gap:8px;align-items:center}
 summary{font-weight:700;cursor:pointer}.pr{display:none}
-.lpw{margin:12px 0}.lp{background:#024c79;color:#fff;border-radius:20px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}.lpw.op .lp{border-radius:20px 20px 0 0;padding-bottom:6px}
-.lp .lh{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;font-weight:700;color:#ffc334}.lp .lh i{font-style:normal;display:inline-block;width:1em}
+.lpw{margin:12px 0}.lp{background:var(--nv);color:var(--nvx);border-radius:20px;padding:12px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}.lpw.op .lp{border-radius:20px 20px 0 0;padding-bottom:6px}
+.lp .lh{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;font-weight:700;color:var(--ax)}.lp .lh i{font-style:normal;display:inline-block;width:1em}
 .lp .lb{margin-top:6px;display:flex;flex-direction:column;gap:2px;line-height:1.3}.lp .lb.r{text-align:right;align-items:flex-end}.lp .lb.c{text-align:center;align-items:center}
 .tn2{font-size:.74rem;opacity:.8;text-transform:uppercase;font-weight:700;letter-spacing:.02em}.sa{opacity:.92}
-.sp{display:inline-block;background:#ffc334;color:#024c79;font-weight:800;border-radius:8px;padding:0 7px;font-size:.85rem;margin-left:4px}
-.sti{display:inline-block;background:#ffc334;color:#024c79;font-weight:800;border-radius:6px;padding:0 6px;font-size:.8rem;font-variant-numeric:tabular-nums}
-.hs{background:var(--card);border:1px solid #024c79;border-top:0;border-radius:0 0 20px 20px;overflow:hidden}
-.hh{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;background:#024c79;color:#fff;font-weight:700;font-size:.78rem;text-transform:uppercase;padding:0 14px 8px}.hh span:last-child{text-align:right}
-.hp{background:#ffc334;color:#024c79;font-weight:800;text-align:center;font-size:.85rem;padding:2px 0}
+.sp{display:inline-block;background:var(--ax);color:var(--axt);font-weight:800;border-radius:8px;padding:0 7px;font-size:.85rem;margin-left:4px}
+.sti{display:inline-block;background:var(--ax);color:var(--axt);font-weight:800;border-radius:6px;padding:0 6px;font-size:.8rem;font-variant-numeric:tabular-nums}
+.hs{background:var(--card);border:1px solid var(--nv);border-top:0;border-radius:0 0 20px 20px;overflow:hidden}
+.hh{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;background:var(--nv);color:var(--nvx);font-weight:700;font-size:.78rem;text-transform:uppercase;padding:0 14px 8px}.hh span:last-child{text-align:right}
+.hp{background:var(--ax);color:var(--axt);font-weight:800;text-align:center;font-size:.85rem;padding:2px 0}
 .hr{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:7px 14px;border-bottom:1px solid var(--bd);font-size:.88rem;line-height:1.3}.hr>div{grid-column:1}.hr>div.rt{grid-column:2;text-align:right}.hr>div.ct{grid-column:1/-1;text-align:center;color:var(--mu)}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--soft:#fff;--tx:#000;--mu:#444;--bd:#999;--wa:#7a3b00;--ac:#d9531e;color-scheme:light}body{background:#fff}button,textarea,details,.np{display:none!important}.card{break-inside:avoid;background:#fff}main{padding:0}.pr{display:flex;align-items:center;gap:8px;background:#d9531e;color:#fff;padding:8px 12px;border-radius:8px;font-weight:700;font-size:1.1rem;margin-bottom:8px}th{background:#fde7dd}}
+.lp.sc{background:var(--hl);color:var(--tx);box-shadow:inset 0 0 0 2px var(--hlb)}.lp.sc .lh{color:var(--ac)}.hr.sc{background:var(--hl);box-shadow:inset 0 0 0 1px var(--hlb)}th{border-bottom:2px solid var(--ax)}
+.pal{display:flex;align-items:center;gap:10px;border:2px solid var(--bd);border-radius:14px;padding:8px 10px;margin:8px 0;cursor:pointer}.pal.on{border-color:var(--ac)}.pal b{flex:1}.pw{display:flex}.pw i{display:block;width:22px;height:22px;border-radius:50%;border:2px solid var(--card);margin-left:-6px}.pw i:first-child{margin-left:0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--soft:#fff;--tx:#000;--mu:#444;--bd:#999;--wa:#7a3b00;color-scheme:light}body{background:#fff}button,textarea,details,.np{display:none!important}.card{break-inside:avoid;background:#fff}main{padding:0}.pr{display:flex;align-items:center;gap:8px;background:var(--nv);color:var(--nvx);padding:8px 12px;border-radius:8px;font-weight:700;font-size:1.1rem;margin-bottom:8px}th{background:#e9eff4}}
 .ed{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}\n</style>
 <script>(function(){try{var c=JSON.parse(localStorage.getItem("fcbq_partidos_v1_cfg")||"null")||{},r=document.documentElement,m=c.mode||"auto";
 if(m==="light"||m==="dark")r.setAttribute("data-theme",m);
 var d=m==="dark"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
-var a=c.ac||"#e25a12";
+var a=c.pal?(c.ac||"#024c79"):"#024c79";
 if(d&&/^#[0-9a-f]{6}$/i.test(a)){var n=parseInt(a.slice(1),16),f=function(v){return Math.round(v+(255-v)*.25)};a="rgb("+f(n>>16&255)+","+f(n>>8&255)+","+f(n&255)+")"}
 r.style.setProperty("--spl",a);r.style.setProperty("--sps",d?"#fff":a)}catch(e){}})();</script>
 <style id="sp-css">
@@ -108,7 +110,7 @@ setTimeout(rm,6000)})();</script>
 <input type="file" id="cf" accept="image/*" style="display:none">
 <script>
 var KEY="fcbq_partidos_v1",games=load(),cur=null,msg="";
-var cfg={ac:"#e25a12",mode:"auto",logo:"ball",title:"",size:0,lang:"es",chk:false},setv=false;
+var cfg={ac:"#024c79",pal:"fcbq",mode:"auto",logo:"ball",title:"",size:0,lang:"es",chk:false},setv=false;
 var HID=/^(No se ha leído la plantilla|La web indicaba|Período \S+: las jugadas suman|Puntos distintos a los de la web)/;
 function vis(w){return cfg.chk?w:w.filter(function(x){return!HID.test(x)})}
 (function(){try{var c=JSON.parse(localStorage.getItem(KEY+"_cfg")||"null");if(c)for(var k in c)cfg[k]=c[k]}catch(e){}})();
@@ -117,13 +119,35 @@ var LOC={es:"es-ES",en:"en-GB",ca:"ca-ES"};
 function rgb(h){var n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]}
 function mixw(h,w){return"rgb("+rgb(h).map(function(v){return Math.round(v+(255-v)*w)})+")"}
 function lum(h){var c=rgb(h).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function mixc(a,b,t){var A=rgb(a),B=rgb(b);return"#"+A.map(function(v,i){var x=Math.round(v+(B[i]-v)*t);return("0"+x.toString(16)).slice(-2)}).join("")}
+var PALS=[
+ {id:"fcbq",n:"FCBQ",ac:"#024c79",ax:"#ffc334",axt:"#024c79",hl:"#d3faf5",hlb:"#72efdd"},
+ {id:"naranja",n:"Clásica naranja",ac:"#e25a12",ax:"#ffb454",axt:"#4a2200",hl:"#fff0e6",hlb:"#f2b48f"},
+ {id:"noche",n:"Noche",ac:"#1d6fa5",ax:"#ffc334",axt:"#0b2b44",hl:"#d3faf5",hlb:"#4fd8c4",mode:"dark"},
+ {id:"verde",n:"Verde cancha",ac:"#1e7a4a",ax:"#f2d98a",axt:"#14532d",hl:"#e3f6e9",hlb:"#8bd4a5"},
+ {id:"contraste",n:"Alto contraste",ac:"#111111",ax:"#ffd400",axt:"#111111",hl:"#fff3a0",hlb:"#111111"}];
+function palCur(){
+  if(cfg.pal==="custom"){var u=cfg.cu||{},ac=u.ac||"#024c79",ax=u.ax||"#ffc334",hl=u.hl||"#d3faf5";
+    return{id:"custom",ac:ac,ax:ax,axt:lum(ax)>.5?(lum(ac)<.35?ac:"#111111"):"#ffffff",hl:hl,hlb:mixc(hl,ac,.35)}}
+  for(var i=0;i<PALS.length;i++)if(PALS[i].id===cfg.pal)return PALS[i];
+  return PALS[0]}
+function setPal(id){
+  if(id==="custom"&&!cfg.cu){var P=palCur();cfg.cu={ac:P.ac,ax:P.ax,hl:P.hl}}
+  var q=null;for(var i=0;i<PALS.length;i++)if(PALS[i].id===id)q=PALS[i];
+  if(q&&q.mode){if(!cfg.pm)cfg.pm=cfg.mode;cfg.mode=q.mode}else if(cfg.pm){cfg.mode=cfg.pm;cfg.pm=null}
+  cfg.pal=id;applyCfg();saveCfg();render()}
+function setCu(k,v){var P=palCur();if(cfg.pal!=="custom"){cfg.cu={ac:P.ac,ax:P.ax,hl:P.hl};cfg.pal="custom"}
+  cfg.cu[k]=v;applyCfg();saveCfg();render()}
 function applyCfg(){
+  var P=palCur();cfg.ac=P.ac;cfg.ax=P.ax;
   var r=document.documentElement,c=rgb(cfg.ac);
   var dark=cfg.mode==="dark"||(cfg.mode==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);
   if(cfg.mode==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",cfg.mode);
   var ac=dark?mixw(cfg.ac,.25):cfg.ac;
   r.style.setProperty("--ac",ac);r.style.setProperty("--acx",lum(cfg.ac)>.5&&!dark?"#111":(dark?"#111":"#fff"));
   r.style.setProperty("--soft","rgba("+c+",.10)");r.style.setProperty("--bd","rgba("+c+",.30)");
+  r.style.setProperty("--ax",P.ax);r.style.setProperty("--axt",P.axt);r.style.setProperty("--nv",P.ac);r.style.setProperty("--nvx",lum(P.ac)>.5?"#111":"#fff");
+  r.style.setProperty("--hl",dark?"rgba("+rgb(P.hlb)+",.16)":P.hl);r.style.setProperty("--hlb",P.hlb);
   r.style.fontSize=[16,18,20][cfg.size]+"px";r.lang=cfg.lang;
   var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=cfg.ac;
 }
@@ -135,8 +159,8 @@ jersey:'<path d="M11 4L4 8l3 6 3-2v16h12V12l3 2 3-6-7-4c-1 3-4 3-5 3s-4 0-5-3z"/
 function ic(n,z){return'<svg width="'+z+'" height="'+z+'" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle" aria-hidden="true">'+(LG[n]||LG.ball)+'</svg>'}
 var LGS="M550.1 961.3 C517.6 958.6 467.4 943.2 439.6 927.3 C378.8 892.7 331.3 852.5 279.3 791.5 C243.8 749.8 197.9 680.5 181.9 644.3 C178.6 636.9 177.9 637.2 173.5 648.7 C150.3 708.7 164.1 769.9 213.4 826.3 C228.3 843.3 227.8 845.0 211.6 832.9 C168.4 801.0 143.0 757.2 136.3 703.4 C132.3 670.7 142.8 627.2 160.1 605.3 L163.8 600.7 158.9 587.4 C148.4 559.1 138.8 525.2 135.8 506.2 C134.7 499.4 134.5 499.4 125.0 509.5 C104.9 530.8 88.1 563.3 85.3 586.2 C84.4 594.1 83.0 595.3 81.9 589.3 C75.7 554.2 89.7 516.9 121.5 483.4 L130.5 474.0 128.9 460.0 C128.0 451.8 127.3 433.1 127.4 413.9 C127.4 391.3 127.0 381.9 126.1 382.4 C125.4 382.9 122.2 385.0 119.1 387.3 C107.1 395.9 98.4 397.3 92.1 391.7 C87.4 387.4 83.6 372.9 87.2 372.9 C87.9 372.9 88.5 373.7 88.5 374.7 C88.5 375.7 89.7 377.6 91.2 379.0 C97.5 384.8 109.2 380.2 122.7 366.5 C130.4 358.6 130.4 358.6 133.4 340.8 C148.4 252.8 196.1 179.7 267.1 136.1 C282.8 126.5 303.7 116.1 304.9 117.3 C305.3 117.7 305.3 118.2 305.1 118.4 C304.8 118.6 299.9 122.1 294.2 126.0 C232.9 168.7 187.6 227.6 164.9 294.1 C161.2 304.8 155.0 329.4 155.0 333.3 C155.0 334.2 164.2 326.1 175.6 315.4 C288.4 208.3 372.6 149.9 470.8 110.4 C565.8 72.2 635.2 70.8 712.4 105.4 C723.2 110.2 729.6 114.6 722.8 112.6 C721.7 112.3 715.1 110.9 708.4 109.5 C649.6 97.8 592.6 100.5 534.8 117.5 C423.0 150.6 323.2 212.2 182.4 335.1 L150.3 363.2 149.3 376.3 C147.4 402.1 148.6 449.8 151.2 454.1 C152.0 455.3 154.4 453.9 160.7 448.9 C194.7 421.6 274.0 377.7 328.6 355.9 C471.1 299.0 603.3 288.5 740.4 323.2 C820.9 343.6 891.2 379.8 932.0 421.7 C946.0 436.1 958.8 455.9 956.0 458.7 C955.7 459.0 951.5 455.9 946.7 451.8 C894.3 406.7 784.8 361.9 691.1 347.2 C622.8 336.4 554.9 337.4 479.4 350.2 C380.2 367.0 248.3 419.3 171.0 472.4 C154.0 484.0 155.2 482.6 156.4 490.8 C159.6 511.4 178.1 576.1 182.0 580.1 C182.5 580.7 186.6 578.5 191.0 575.4 C216.7 557.5 251.7 549.6 305.2 549.6 C384.3 549.6 440.7 565.4 553.2 619.0 C661.4 670.5 714.4 690.7 767.5 700.8 C820.9 711.0 877.6 708.4 914.5 694.1 C925.1 690.1 926.4 690.3 920.7 695.1 C867.4 740.7 783.7 748.7 686.8 717.4 C662.3 709.4 609.6 689.0 587.8 678.9 C582.6 676.5 578.1 674.5 577.9 674.5 C577.5 674.5 536.6 655.7 516.3 646.2 C446.0 613.3 390.5 594.8 341.5 587.8 C280.1 579.0 227.0 587.6 201.7 610.3 L196.2 615.3 201.1 624.8 C254.4 728.2 348.8 833.7 436.3 887.9 C520.9 940.2 598.2 956.3 675.1 937.5 C694.9 932.7 693.0 934.9 670.2 943.4 C624.9 960.2 593.6 964.9 550.1 961.3 Z";
 function ball(z){var k=z<45?16:0;return'<svg width="'+z+'" height="'+z+'" viewBox="0 0 1024 1024" style="vertical-align:middle" aria-hidden="true"><ellipse cx="512" cy="512" rx="448" ry="458" fill="currentColor" opacity=".2"/><path d="'+LGS+'" fill="currentColor" stroke="currentColor" stroke-width="'+k+'" stroke-linejoin="round"/></svg>'}
-function setCfg(k,v){cfg[k]=k==="size"?+v:(k==="chk"?v==="1":v);saveCfg();applyCfg();render()}
-function resetCfg(){cfg={ac:"#e25a12",mode:"auto",logo:"ball",title:"",size:0,lang:cfg.lang,chk:false};saveCfg();applyCfg();render()}
+function setCfg(k,v){if(k==="mode")cfg.pm=null;cfg[k]=k==="size"?+v:(k==="chk"?v==="1":v);saveCfg();applyCfg();render()}
+function resetCfg(){cfg={ac:"#024c79",pal:"fcbq",mode:"auto",logo:"ball",title:"",size:0,lang:cfg.lang,chk:false};applyCfg();saveCfg();render()}
 function openSet(){setv=true;render()}
 function closeSet(){setv=false;render()}
 function cbtn(l,k,v,on){return"<button class='"+(on?"p":"")+"' onclick='setCfg(\""+k+"\",\""+v+"\")'>"+l+"</button>"}
@@ -145,11 +169,15 @@ function settings(){
   var h="<div class='row np'><button onclick='closeSet()'>← Menú</button></div><div class='tt' style='font-size:1.5rem'>Ajustes</div>";
   h+="<div class='card'><b>Idioma</b><div class='row'>"+cbtn("Castellano","lang","es",cfg.lang==="es")+cbtn("English","lang","en",cfg.lang==="en")+cbtn("Català","lang","ca",cfg.lang==="ca")+"</div></div>";
   h+="<div class='card'><b>Aspecto</b><div class='row'>"+cbtn("Automático","mode","auto",cfg.mode==="auto")+cbtn("Claro","mode","light",cfg.mode==="light")+cbtn("Oscuro","mode","dark",cfg.mode==="dark")+"</div></div>";
-  h+="<div class='card'><b>Color principal</b><div class='row'>"+["#e25a12","#1f6fd1","#2e9e5b","#d63a3a","#7b4fd1","#12a6a0","#3a4350"].map(function(c){return"<button class='sw2"+(cfg.ac===c?" on":"")+"' style='background:"+c+"' onclick='setCfg(\"ac\",\""+c+"\")'></button>"}).join("")+"<input type='color' value='"+cfg.ac+"' onchange='setCfg(\"ac\",this.value)' style='width:44px;height:44px;border:0;background:none;padding:0'></div></div>";
+  var Pc=palCur();
+  function pw(a,b,c,d){return"<span class='pw'><i style='background:"+a+"'></i><i style='background:"+b+"'></i><i style='background:"+c+"'></i><i style='background:"+d+"'></i></span>"}
+  h+="<div class='card'><b>Paleta de colores</b><div class='mu'>Elige una combinación o crea la tuya.</div>"+PALS.map(function(q){var on=cfg.pal===q.id;return"<div class='pal"+(on?" on":"")+"' onclick='setPal(\""+q.id+"\")'>"+pw(q.ac,q.ax,q.hl,q.hlb)+"<b>"+q.n+"</b>"+(on?"<span class='mu'>✓</span>":"")+"</div>"}).join("")
+   +"<div class='pal"+(cfg.pal==="custom"?" on":"")+"' onclick='setPal(\"custom\")'>"+pw(Pc.ac,Pc.ax,Pc.hl,Pc.hlb)+"<b>Personalizada</b>"+(cfg.pal==="custom"?"<span class='mu'>✓</span>":"")+"</div>"
+   +"<div class='row'>"+[["ac","Principal",Pc.ac],["ax","Acento",Pc.ax],["hl","Puntos",Pc.hl]].map(function(x){return"<label class='mu' style='display:flex;flex-direction:column;align-items:center;gap:4px'><input type='color' value='"+x[2]+"' onchange='setCu(\""+x[0]+"\",this.value)' style='width:52px;height:44px;border:0;background:none;padding:0'><span>"+x[1]+"</span></label>"}).join("")+"</div></div>";
   h+="<div class='card'><b>Nombre de la cabecera</b><input type='text' maxlength='24' value='"+esc(cfg.title)+"' placeholder='Partidos' onchange='setCfg(\"title\",this.value)'></div>";
   h+="<div class='card'><b>Tamaño del texto</b><div class='row'>"+cbtn("Normal","size",0,cfg.size===0)+cbtn("Grande","size",1,cfg.size===1)+cbtn("Muy grande","size",2,cfg.size===2)+"</div></div>";
   h+="<div class='card'><b>Avisos de comprobación</b><div class='mu'>Avisos sobre jugadas que faltan o puntos que no cuadran con la web.</div><div class='row'>"+cbtn("Ocultar","chk","0",!cfg.chk)+cbtn("Mostrar","chk","1",cfg.chk)+"</div></div>";
-  h+="<div class='card'><b>Vista previa</b><div class='bs' style='margin-top:8px'><b class='big' style='color:var(--ac)'>74</b><span class='dash'>–</span><b class='big'>5</b><div class='tn'>Equipo A</div><div class='td'></div><div class='tn'>Equipo B</div></div></div>";
+  h+="<div class='card'><b>Vista previa</b><div class='bs' style='margin-top:8px'><b class='big' style='color:var(--ac)'>74</b><span class='dash'>–</span><b class='big'>5</b><div class='tn'>Equipo A</div><div class='td'></div><div class='tn'>Equipo B</div></div><div class='lp' style='margin-top:10px;cursor:default'><div class='lh'><span>Última jugada</span><span>P1 · 08:41</span></div><div class='lb'><span class='tn2'>Equipo A</span><span><b>#7 JUGADOR UNO</b></span><span><span class='sa'>Falta personal</span></span></div></div><div class='lp sc' style='margin-top:8px;cursor:default'><div class='lh'><span>Última jugada</span><span>P1 · 08:30</span></div><div class='lb r'><span class='tn2'>Equipo B</span><span><b>#10 JUGADOR DOS</b></span><span><span class='sa'>Tir de 3 anotat</span><span class='sp'>+3</span></span></div></div></div>";
   h+="<details class='card'><summary>Importar resumen de IA y copia de seguridad</summary><div style='margin-top:10px'><b>Importar resumen de una IA</b><div class='mu'>Pega el resumen completo (con tablas). Se guarda como «resumen importado».</div><textarea id='rs' placeholder='Pega aquí el resumen'></textarea><div class='row'><button onclick='impSum()'>Importar resumen</button></div></div>";
   h+="<div style='margin-top:10px'><b>Copia de seguridad</b><div class='mu'>Guarda este texto en Notas o envíatelo. Para recuperar, pégalo y pulsa Restaurar.</div><textarea id='bk' placeholder='Aquí aparece la copia, o pega una para restaurar'></textarea><div class='row'><button class='p' onclick='expAll()'>Copiar copia de seguridad</button><button onclick='impAll()'>Restaurar desde texto</button></div><div class='mu' id='bkm'></div></div></details>";
   h+="<p class='mu' style='text-align:center'>Los partidos se guardan en este navegador o app, en este dispositivo. Se pierden si borras los datos. "+esc(lastBk())+"</p>";
@@ -203,7 +231,7 @@ var D={
 "Normal":["Normal","Normal"],"Grande":["Large","Gran"],"Muy grande":["Extra large","Molt gran"],"Vista previa":["Preview","Previsualització"],"Equipo A":["Team A","Equip A"],"Equipo B":["Team B","Equip B"],"Restaurar valores originales":["Restore defaults","Restaura els valors originals"],
 "Aviso":["Warning","Avís"],
 "Desde la web":["From the website","Des del web"],"Abrir la web":["Open the website","Obre el web"],"★ Favoritos":["★ Favourites","★ Preferits"],"Favoritos":["Favourites","Preferits"],
-"Última jugada":["Last play","Última jugada"],"Pulsa «Actualizar» para ver aquí la última jugada y el histórico.":["Tap “Update” to see the last play and the play history here.","Prem «Actualitza» per veure aquí l’última jugada i l’històric."],"Actualizar desde la web":["Update from the website","Actualitza des del web"],"Actualizar":["Update","Actualitza"],"Novedades":["Latest","Novetats"],"Falta":["Foul","Falta"],"Canasta de 2":["2-pt basket","Cistella de 2"],"Triple":["3-pointer","Triple"],"Tiro libre":["Free throw","Tir lliure"],"Tiro fallado":["Missed shot","Tir fallat"],"Actualización automática activada: cada 10 s tras terminar cada captura, sin mostrar la web.":["Auto-update on: every 10 s after each capture finishes, without showing the website.","Actualització automàtica activada: cada 10 s en acabar cada captura, sense mostrar el web."],"Actualización automática desactivada.":["Auto-update off.","Actualització automàtica desactivada."],"Actualización automática detenida tras tres fallos seguidos. Si tu móvil no deja capturar con la web oculta, usa «Actualizar».":["Auto-update stopped after three failures in a row. If your phone can't capture with the website hidden, use Update.","Actualització automàtica aturada després de tres errors seguits. Si el teu mòbil no deixa capturar amb el web amagat, fes servir Actualitza."],"Partido finalizado: actualización automática detenida.":["Game finished: auto-update stopped.","Partit finalitzat: actualització automàtica aturada."],"Ver web":["View website","Veure el web"],
+"Última jugada":["Last play","Última jugada"],"Paleta de colores":["Colour palette","Paleta de colors"],"Elige una combinación o crea la tuya.":["Pick a combination or create your own.","Tria una combinació o crea la teva."],"Clásica naranja":["Classic orange","Clàssica taronja"],"Noche":["Night","Nit"],"Verde cancha":["Court green","Verd pista"],"Alto contraste":["High contrast","Alt contrast"],"Personalizada":["Custom","Personalitzada"],"Principal":["Main","Principal"],"Acento":["Accent","Accent"],"Puntos":["Points","Punts"],"Pulsa «Actualizar» para ver aquí la última jugada y el histórico.":["Tap “Update” to see the last play and the play history here.","Prem «Actualitza» per veure aquí l’última jugada i l’històric."],"Actualizar desde la web":["Update from the website","Actualitza des del web"],"Actualizar":["Update","Actualitza"],"Novedades":["Latest","Novetats"],"Falta":["Foul","Falta"],"Canasta de 2":["2-pt basket","Cistella de 2"],"Triple":["3-pointer","Triple"],"Tiro libre":["Free throw","Tir lliure"],"Tiro fallado":["Missed shot","Tir fallat"],"Actualización automática activada: cada 10 s tras terminar cada captura, sin mostrar la web.":["Auto-update on: every 10 s after each capture finishes, without showing the website.","Actualització automàtica activada: cada 10 s en acabar cada captura, sense mostrar el web."],"Actualización automática desactivada.":["Auto-update off.","Actualització automàtica desactivada."],"Actualización automática detenida tras tres fallos seguidos. Si tu móvil no deja capturar con la web oculta, usa «Actualizar».":["Auto-update stopped after three failures in a row. If your phone can't capture with the website hidden, use Update.","Actualització automàtica aturada després de tres errors seguits. Si el teu mòbil no deixa capturar amb el web amagat, fes servir Actualitza."],"Partido finalizado: actualización automática detenida.":["Game finished: auto-update stopped.","Partit finalitzat: actualització automàtica aturada."],"Ver web":["View website","Veure el web"],
 "Copiar texto capturado":["Copy captured text","Copia el text capturat"],"Guardar en favoritos":["Save to favourites","Desa als preferits"],"Guardar":["Save","Desa"],"Cancelar":["Cancel","Cancel·la"],"Sin favoritos":["No favourites","Cap preferit"],
 "Abrir la web de Bàsquet Català":["Open the Bàsquet Català website","Obre el web de Bàsquet Català"],
 "No hay texto que importar.":["There is no text to import.","No hi ha text per importar."],"No hay texto que guardar.":["There is no text to save.","No hi ha text per desar."],"No se pudo guardar en este navegador.":["Could not save in this browser.","No s'ha pogut desar en aquest navegador."],
@@ -700,7 +728,7 @@ function menu(){
   return h}
 function newScr(){
   var h="<div class='row np'><button onclick='toMenu()'>← Menú</button></div><div class='tt' style='font-size:1.5rem'>Partido nuevo</div>";
-  h+="<div class='card'><b>Desde la web</b><div class='mu'>Abre Bàsquet Català dentro de la app, ve a la pestaña «Jugada a jugada» del partido y pulsa «Capturar» (botón naranja): la app lee la página y guarda el partido.</div><div class='row'><button class='p' onclick='verWeb()'>Abrir la web</button><button onclick='openFav()'>★ Favoritos</button></div></div>";
+  h+="<div class='card'><b>Desde la web</b><div class='mu'>Abre Bàsquet Català dentro de la app, ve a la pestaña «Jugada a jugada» del partido y pulsa «Capturar» (botón amarillo): la app lee la página y guarda el partido.</div><div class='row'><button class='p' onclick='verWeb()'>Abrir la web</button><button onclick='openFav()'>★ Favoritos</button></div></div>";
   h+="<details class='card'><summary>Herramientas</summary><div class='row'><button onclick='copiarCap()'>Copiar texto capturado</button></div></details>";
   h+="<details class='card'><summary>Pegar jugadas (si la web falla)</summary><div class='mu' style='margin-top:8px'>Copia la página del partido (pestaña «Jugada a jugada», seleccionar todo, copiar) y pulsa el botón: la app lee el portapapeles. Si no puede, pega el texto en el cuadro.</div><textarea id='nt' placeholder='Pega aquí el texto'></textarea><div class='row'><button class='p' onclick='saveNew()'>Pegar y guardar partido</button></div></details>";
   return h}
@@ -746,7 +774,7 @@ function lastPlay(g,T){
   var S=seqSorted(g);
   if(!S.length)return Object.keys(g.ev||{}).length?"<div class='mu np' style='text-align:center'>Pulsa «Actualizar» para ver aquí la última jugada y el histórico.</div>":"";
   var e=S[0],tm=seqTeam(g,e),open=hOpen===g.id;
-  var h="<div class='lpw np"+(open?" op":"")+"'><div class='lp' onclick='togHist()'><div class='lh'><span><i>"+(open?"▾":"▸")+"</i> Última jugada</span><span>"+lb(e.p)+" · "+cl2(e.c)+"</span></div>"
+  var h="<div class='lpw np"+(open?" op":"")+"'><div class='lp"+(seqPts(e.a)?" sc":"")+"' onclick='togHist()'><div class='lh'><span><i>"+(open?"▾":"▸")+"</i> Última jugada</span><span>"+lb(e.p)+" · "+cl2(e.c)+"</span></div>"
     +"<div class='lb"+(tm===1?" r":(tm===0?"":" c"))+"'>"+(tm<2?"<span class='tn2'>"+esc(T[tm])+"</span>":"")+"<span>"+seqWho(g,e)+"</span><span>"+seqAct(e)+"</span></div></div>";
   if(open){
     h+="<div class='hs'><div class='hh'><span>"+esc(T[0])+"</span><span>"+esc(T[1])+"</span></div>";
@@ -754,7 +782,7 @@ function lastPlay(g,T){
     S.forEach(function(x){
       if(x.p!==pp){pp=x.p;h+="<div class='hp'>"+lb(x.p)+"</div>"}
       var t=seqTeam(g,x);
-      h+="<div class='hr'><div class='"+(t===1?"rt":(t===0?"":"ct"))+"'><span class='sti'>"+cl2(x.c)+"</span> "+seqWho(g,x)+"<br>"+seqAct(x)+"</div></div>"});
+      h+="<div class='hr"+(seqPts(x.a)?" sc":"")+"'><div class='"+(t===1?"rt":(t===0?"":"ct"))+"'><span class='sti'>"+lb(x.p)+" · "+cl2(x.c)+"</span> "+seqWho(g,x)+"<br>"+seqAct(x)+"</div></div>"});
     h+="<div class='mu' style='padding:8px 14px'>"+S.length+" jugadas guardadas"+(g.seqNoClk?" · "+g.seqNoClk+" sin minuto en la última captura (no se muestran)":"")+"</div></div>"}
   return h+"</div>"}
 function newsBand(g,T){
@@ -819,7 +847,7 @@ function pdfBuild(g){
   function rc(x,yy,w,h,rgb){cs.push(rgb+" rg "+x+" "+yy+" "+w+" "+h+" re f")}
   function wr(s,n){var o=[],l="";String(s).split(" ").forEach(function(w){if((l+" "+w).trim().length>n){o.push(l);l=w}else l=(l+" "+w).trim()});if(l)o.push(l);return o}
   function chk(h){if(y-h<45)np()}
-  np();rc(40,y-22,515,30,OR);tx(50,y-14,"Partidos FCBQ · Informe del partido",13,1,"1 1 1");y-=50;
+  np();rc(40,y-22,515,30,OR);rc(40,y-25,515,3,rgb(cfg.ax||"#ffc334").map(function(v){return(v/255).toFixed(3)}).join(" "));tx(50,y-14,"Partidos FCBQ · Informe del partido",13,1,"1 1 1");y-=50;
   var IM=[],ix=[-1,-1];[0,1].forEach(function(i){var s=CR[nz(T[i])];if(s&&s.indexOf("data:image/jpeg;base64,")===0){try{ix[i]=IM.length;IM.push(atob(s.split(",")[1]))}catch(e){ix[i]=-1}}});
   if(IM.length){[0,1].forEach(function(i){if(ix[i]>=0)cs.push("q 40 0 0 40 "+[40,310][i]+" "+(y-40)+" cm /Im"+ix[i]+" Do Q")});y-=46}
   [0,1].forEach(function(i){var x=[40,310][i];tx(x,y-30,String(v(tot[i])),40,1,OR);
@@ -1048,7 +1076,7 @@ function injPage(){
     if(bar&&document.documentElement.contains(bar))return;
     bar=document.createElement("div");bar.id="__fcbq_bar";
     bar.style.cssText="position:fixed;left:8px;right:8px;bottom:12px;z-index:2147483647;display:flex;gap:8px;font:600 15px system-ui,sans-serif";
-    [["← App","back","#fff","#17202b"],["★ Favorito","fav","#fff","#17202b"],["Capturar","cap","#e25a12","#fff"],["↻","reload","#fff","#17202b"]].forEach(function(b){
+    [["← App","back","#fff","#17202b"],["★ Favorito","fav","#fff","#17202b"],["Capturar","cap","#ffc334","#024c79"],["↻","reload","#fff","#17202b"]].forEach(function(b){
       var e=document.createElement("button");e.textContent=b[0];
       e.style.cssText=(b[1]==="reload"?"flex:0 0 52px;":"flex:1;")+"padding:13px 8px;border-radius:14px;border:1px solid rgba(0,0,0,.25);background:"+b[2]+";color:"+b[3]+";font:inherit;box-shadow:0 2px 8px rgba(0,0,0,.3)";
       e.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();F.act=b[1]});
@@ -1482,7 +1510,7 @@ function autoTick(){
 
 /* Tarjetas de la interfaz */
 function webHome(){
-  return"<div class='card'><b>Desde la web</b><div class='mu'>Abre Bàsquet Català dentro de la app, ve a la pestaña «Jugada a jugada» del partido y pulsa «Capturar» (botón naranja): la app lee la página y guarda el partido.</div><div class='row'><button class='p' onclick='verWeb()'>Abrir la web</button><button onclick='openFav()'>★ Favoritos</button><button onclick='copiarCap()'>Copiar texto capturado</button></div></div>";
+  return"<div class='card'><b>Desde la web</b><div class='mu'>Abre Bàsquet Català dentro de la app, ve a la pestaña «Jugada a jugada» del partido y pulsa «Capturar» (botón amarillo): la app lee la página y guarda el partido.</div><div class='row'><button class='p' onclick='verWeb()'>Abrir la web</button><button onclick='openFav()'>★ Favoritos</button><button onclick='copiarCap()'>Copiar texto capturado</button></div></div>";
 }
 function webCard(g){
   return"<div class='card np'><b>Actualizar desde la web</b><div class='mu'>"+(g.url?"Lee de nuevo la página del partido y añade las jugadas nuevas, sin borrar lo guardado.":"Este partido aún no tiene enlace. Pulsa «Ver web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».")+"</div><div class='row'><button class='p' onclick='actualizar()'>Actualizar</button><button onclick='verWebGame()'>Ver web</button><button onclick='openFav()'>★ Favoritos</button><button onclick='copiarCap()'>Copiar texto capturado</button>"+(hasDiag()?"<button onclick='copiarDiag()'>Copiar diagnóstico</button>":"")+"</div></div>";
