@@ -453,7 +453,7 @@ function parse(text,hint){
     for(var i=st;i+2<end;i++){
       if(!/^\d+$/.test(t[i])||!/^\d+$/.test(t[i+1]))continue;
       var mm=t[i+2].match(/^(p|pr)(\d+)$/i),ok=false;
-      if(mm&&/^\d+:\d{2}$/.test(t[i+3]||""))ok=true;
+      if(mm)ok=true; /* la hora puede venir vacía (jugada al final del periodo): no se exige */
       else{mm=t[i+2].match(reCk);if(mm)ok=true}
       if(ok){CD.push({a:+t[i],b:+t[i+1],p:pOf(mm)});i+=2}
     }
