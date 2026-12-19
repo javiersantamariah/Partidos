@@ -515,7 +515,7 @@ function applyResum(g,R,url,isNew){
   g.tmiss=false;
   g.date=R.date;if(R.comp)g.comp=R.comp;
   if(R.abbr.length===2&&!(g.abbr&&g.abbr.length))g.abbr=R.abbr.slice();
-  g.labels=R.labels;g.nper=R.labels.length;g.hdr=R.per;
+  g.labels=R.labels;g.nper=R.labels.length;g.hdr=R.per;g.hdrSource="resum";
   g.webTot=(R.tot.length===2&&Math.abs(R.tot[0]-R.tot[1])===50&&Math.abs(R.sum[0]-R.sum[1])>50)?R.tot:null;
   g.fin=true;g.offAt=Date.now();g.updated=Date.now();
   if(url)g.url=url;
@@ -540,6 +540,18 @@ function cmpBlock(g,r,T){
     if(r.pd.length)h+="<br>Por período: "+r.pd.map(function(x){return esc(String(x.l))+": web "+x.m[0]+"–"+x.m[1]+", jugadas "+x.a+"–"+x.b}).join(" · ")+".";
     h+="<br>Si faltan jugadas, pulsa «Actualizar»..</div>"}
   return h+nt}
+function acceptPlayHeader(g,hdr){
+  if(!hdr||g.hdrSource==="resum"||g.offAt)return false;
+  var old=[0,0],incoming=[0,0];
+  Object.keys(g.hdr||{}).forEach(function(p){old[0]+=+(g.hdr[p][0]||0);old[1]+=+(g.hdr[p][1]||0)});
+  Object.keys(hdr).forEach(function(p){incoming[0]+=+(hdr[p][0]||0);incoming[1]+=+(hdr[p][1]||0)});
+  return !g.hdr||!((incoming[0]===0&&incoming[1]===0)&&(old[0]!==0||old[1]!==0));
+}
+function periodScore(g,r,i,p){
+  if(r.per.indexOf(p)<0)return undefined;
+  if(!r.noPlays)return r.pp[i][p]||0;
+  var hh=g.hdr&&g.hdr[p];return hh?hh[i]:undefined;
+}
 function merge(g,o,replace){
   var gbad=g.teams&&g.teams.length===2&&(g.tmiss||/^[-–—·\s]*$/.test(g.teams[0])||/^[-–—·\s]*$/.test(g.teams[1]));
   if(o.teams.length===2&&(!g.teams||g.teams.length<2||(gbad&&!(g.ed&&(g.ed[0]||g.ed[1]))))){g.teams=o.teams;g.tmiss=!!o.tmiss}
@@ -547,7 +559,9 @@ function merge(g,o,replace){
   if(o.nper)g.nper=o.nper;
   if(o.comp)g.comp=o.comp;
   if(o.labels)g.labels=o.labels;
-  if(o.hdr)g.hdr=o.hdr;
+  /* El encabezado de «Jugada a jugada» puede traer parciales vacíos (0-0).
+     Nunca debe sustituir un Resum oficial ya capturado. */
+  if(acceptPlayHeader(g,o.hdr)){g.hdr=o.hdr;g.hdrSource="plays"}
   g.unk=o.unk||[];g.dupN=o.dupN||[];
   if(o.abbr.length)g.abbr=o.abbr;
   for(var k in o.roster)g.roster[k]=o.roster[k];
@@ -638,7 +652,10 @@ function calc(g,pf,rfx){
     else if(g.markers[p]){m=g.markers[p];ok=(a===m[0]&&b===m[1])||(ca===m[0]&&cb===m[1])}
     else return;
     if(!ok&&!noPl)r.pd.push({l:lab,a:a,b:b,m:m});if(!ok&&!noPl)r.warn.push("Período "+lab+": las jugadas suman "+a+"-"+b+" pero la web indica "+m[0]+"-"+m[1]+". Faltan o sobran jugadas.")});
-  (function(){var N=g.nper||0,ks=g.hdr?Object.keys(g.hdr):[];if(!N||ks.length!==N)return;var a=0,b=0;for(var k in g.hdr){a+=g.hdr[k][0]||0;b+=g.hdr[k][1]||0}r.off=[a,b];r.una=[a-r.tot[0],b-r.tot[1]]})();
+  (function(){var N=g.nper||0,ks=g.hdr?Object.keys(g.hdr):[];if(!N||ks.length!==N)return;var a=0,b=0;for(var k in g.hdr){a+=g.hdr[k][0]||0;b+=g.hdr[k][1]||0}
+    /* Un 0-0 global no puede ser el marcador oficial si ya hay canastas registradas. */
+    if(!noPl&&a===0&&b===0&&(r.tot[0]!==0||r.tot[1]!==0)){r.warn.push("Los parciales capturados indican 0-0, pero las jugadas registradas suman "+r.tot[0]+"-"+r.tot[1]+". Se muestra el marcador calculado a partir de las jugadas; vuelve a capturar la pestaña Resum para verificar el oficial.");return}
+    r.off=[a,b];r.una=[a-r.tot[0],b-r.tot[1]]})();
   r.shown=r.off||r.tot;
   if(g.sub&&g.sub.length){
     var tmap={},sv={},ag=0,dg=0;
@@ -858,7 +875,7 @@ setInterval(function(){
 function game(g){LAB=g.labels||null;
   var r=CURR=calc(g),T=fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"]);
   var N=nper(g,r.per),mx=r.per.length?r.per[r.per.length-1]:0,cp=(mx&&!g.markers[mx])?mx:0,fin=!!(g.fin||(N&&mx>=N&&g.markers[mx]));if(fin)cp=0;
-  var gets=[0,1].map(function(i){return function(p){if(r.per.indexOf(p)<0)return undefined;var hh=g.hdr&&g.hdr[p];return hh?hh[i]:(r.pp[i][p]||0)}});
+  var gets=[0,1].map(function(i){return function(p){return periodScore(g,r,i,p)}});
   var h="<div class='pr'>"+ball(28)+" Partidos FCBQ</div>";
   if(rep)h+=topbar();
   else h+="<div class='row np' style='justify-content:space-between'><button onclick='goHome()'>← Partidos</button><button onclick='openFav()'>★ Favoritos</button></div><div class='row np'><button onclick='verWebGame()'>Web</button><button class='p' onclick='actualizar()'>Actualizar</button><button"+(autoOn&&autoGid===g.id?" class='p'":"")+" onclick='autoToggle()'>Auto 10 s"+(autoOn&&autoGid===g.id?": sí":"")+"</button></div>"+(g.url?"":"<div class='mu np'>Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».</div>");
@@ -900,7 +917,7 @@ function pe(s){var m={"–":150,"—":151,"’":146,"“":147,"”":148,"…":13
 function pdfBuild(g){
   var imp=g.kind==="resumen",T=imp?g.teams:(fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"])),r=imp?null:calc(g),tot=imp?g.tot:r.shown;
   var ps=imp?Object.keys(g.per).map(Number):r.per,N=nper(g,ps);
-  function get(i,p){if(imp)return g.per[p]?g.per[p][i]:undefined;if(r.per.indexOf(p)<0)return undefined;var hh=g.hdr&&g.hdr[p];return hh?hh[i]:(r.pp[i][p]||0)}
+  function get(i,p){if(imp)return g.per[p]?g.per[p][i]:undefined;return periodScore(g,r,i,p)}
   var pages=[],cs,y,OR=rgb(cfg.ac).map(function(v){return(v/255).toFixed(3)}).join(" "),GR="0.4 0.4 0.4";
   function np(){cs=[];pages.push(cs);y=800}
   function tx(x,yy,s,sz,b,col){cs.push((col||"0 0 0")+" rg BT /"+(b?"F2":"F1")+" "+sz+" Tf "+x+" "+yy+" Td ("+pe(TS(s))+") Tj ET")}
@@ -970,7 +987,7 @@ function repText(g){
   if(g.date)L.push(g.date+(g.comp?" · "+g.comp:""));
   if(imp)L.push(TS("(Resumen importado: no se puede verificar con jugadas)"));
   L.push("",TS("PARCIALES"));
-  ps.forEach(function(p){var a=imp?g.per[p][0]:(g.hdr&&g.hdr[p]?g.hdr[p][0]:(r.pp[0][p]||0)),b=imp?g.per[p][1]:(g.hdr&&g.hdr[p]?g.hdr[p][1]:(r.pp[1][p]||0));L.push((g.labels&&g.labels[p-1]||"P"+p)+": "+a+" - "+b)});
+  ps.forEach(function(p){var a=imp?g.per[p][0]:periodScore(g,r,0,p),b=imp?g.per[p][1]:periodScore(g,r,1,p);L.push((g.labels&&g.labels[p-1]||"P"+p)+": "+a+" - "+b)});
   [0,1].forEach(function(i){
     L.push("",T[i].toUpperCase());
     var P=imp?g.pl[i]:Object.keys(r.pl[i]).map(function(n){var x=r.pl[i][n];return{n:x.d+" "+n,t2:x.c2,t3:x.c3,tl:tlTxt(x,r.noMk),tot:x.t2+x.t3+x.tl,f:x.f,mn:x.mn}});
