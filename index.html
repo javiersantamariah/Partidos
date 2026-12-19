@@ -242,7 +242,7 @@ var D={
 "Informe copiado. Pégalo en Notas o WhatsApp.":["Report copied. Paste it in Notes or WhatsApp.","Informe copiat. Enganxa'l a Notes o WhatsApp."],
 "No se pudo copiar solo: selecciona el texto de abajo y cópialo.":["Could not copy automatically: select the text below and copy it.","No s'ha pogut copiar automàticament: selecciona el text de sota i copia'l."],
 "Este navegador no permite descargar el PDF. Usa «Copiar informe».":["This browser does not allow downloading the PDF. Use \"Copy report\".","Aquest navegador no permet descarregar el PDF. Fes servir «Copia l'informe»."],
-"Jugadas sustituidas.":["Plays replaced.","Jugades substituïdes."],"Sin cambios: no hay jugadas nuevas respecto a lo guardado.":["No changes: there are no new plays compared to what is saved.","Sense canvis: no hi ha jugades noves respecte al que està desat."],
+"Lee de nuevo la página del partido, añade las jugadas nuevas y aplica las correcciones que haga la web. Si la lectura sale incompleta, no borra nada.":["Reads the match page again, adds the new plays and applies any corrections made on the website. If the reading is incomplete, nothing is deleted.","Llegeix de nou la pàgina del partit, afegeix les jugades noves i aplica les correccions que faci el web. Si la lectura surt incompleta, no s'esborra res."],"Jugadas sustituidas.":["Plays replaced.","Jugades substituïdes."],"Sin cambios: no hay jugadas nuevas respecto a lo guardado.":["No changes: there are no new plays compared to what is saved.","Sense canvis: no hi ha jugades noves respecte al que està desat."],
 "El portapapeles está vacío. Copia primero la página de la FCBQ.":["The clipboard is empty. Copy the FCBQ page first.","El porta-retalls és buit. Copia primer la pàgina de la FCBQ."],
 "No he podido leer el portapapeles (este móvil puede no permitirlo aquí). Pega el texto en el cuadro y vuelve a pulsar el botón.":["I could not read the clipboard (this phone may not allow it here). Paste the text into the box and press the button again.","No he pogut llegir el porta-retalls (aquest mòbil potser no ho permet aquí). Enganxa el text al quadre i torna a prémer el botó."],
 "No he encontrado jugadas en el texto. Copia la página completa del partido, con la pestaña «Jugada a jugada».":["I found no plays in the text. Copy the full match page, with the \"Jugada a jugada\" tab open.","No he trobat jugades al text. Copia la pàgina completa del partit, amb la pestanya «Jugada a jugada»."],
@@ -272,6 +272,8 @@ var P=[
 [/ La web oficial limita a 50 puntos la diferencia que muestra\./g," The official website limits the displayed difference to 50 points."," La web oficial limita a 50 punts la diferència que mostra."],
 [/(.+?): los puntos individuales suman (\d+) y el total del equipo es (\d+) \(diferencia (-?\d+)\)\. No se han corregido\./g,"$1: individual points add up to $2 and the team total is $3 (difference $4). Not corrected.","$1: els punts individuals sumen $2 i el total de l'equip és $3 (diferència $4). No s'han corregit."],
 [/(.+?): (\d+) jugadores sin total de puntos\./g,"$1: $2 players without a points total.","$1: $2 jugadors sense total de punts."],[/(.+?): (\d+) jugadores sin faltas verificadas\./g,"$1: $2 players without verified fouls.","$1: $2 jugadors sense faltes verificades."],
+[/La web corrigió (\d+) jugadas? y se han aplicado\./g,"The website corrected $1 plays and they were applied.","El web ha corregit $1 jugades i s'han aplicat."],
+[/La captura rápida no cuadra con los parciales de la web: repito la captura completa\./g,"The quick capture does not match the website's period scores: repeating the full capture.","La captura ràpida no quadra amb els parcials del web: repeteixo la captura completa."],
 [/Actualizado: (\d+) jugadas? nuevas? \(canastas y faltas\)\./g,"Updated: $1 new plays (baskets and fouls).","Actualitzat: $1 jugades noves (cistelles i faltes)."],
 [/Restaurados o actualizados: (\d+) partidos\./g,"Restored or updated: $1 games.","Restaurats o actualitzats: $1 partits."],[/Copiado \((\d+) partidos\)\. Pégalo en un sitio seguro\./g,"Copied ($1 games). Paste it somewhere safe.","Copiat ($1 partits). Enganxa'l en un lloc segur."],
 [/El texto copiado es de otro partido \((.*)\)\. No se ha añadido nada a este\./g,"The copied text is from another game ($1). Nothing was added to this one.","El text copiat és d'un altre partit ($1). No s'ha afegit res a aquest."],
@@ -696,6 +698,10 @@ function calc(g,pf,rfx){
   if(r.pl[2]&&Object.keys(r.pl[2]).length)r.warn.push("Hay jugadores sin equipo asignado: no se ha leído bien la plantilla de uno de los equipos. Los totales por equipo no son fiables.");
   return r;
 }
+/* Diferencia total entre los parciales calculados con las jugadas y los de la web (0 = cuadra todo) */
+function pdDiff(g){try{var r=calc(g),s=0;(r.pd||[]).forEach(function(x){s+=Math.abs(x.a-x.m[0])+Math.abs(x.b-x.m[1])});return s}catch(e){return 0}}
+/* Deja el objeto g como estaba en una copia JSON (mantiene la referencia, que usa el resto de la app) */
+function restoreG(g,o){Object.keys(g).forEach(function(k){delete g[k]});Object.keys(o).forEach(function(k){g[k]=o[k]})}
 var CRK=KEY+"_crests",CR={},CT=["",""];
 try{CR=JSON.parse(localStorage.getItem(CRK)||"{}")||{}}catch(e){CR={}}
 try{if(CR.visitante||CR.local){delete CR.visitante;delete CR.local;localStorage.setItem(CRK,JSON.stringify(CR))}}catch(e){}
@@ -1123,9 +1129,24 @@ function pasteText(v,rep,url){
   var diff0=!ed[0]&&g.teams&&nz(o.teams[0])!==nz(g.teams[0]),diff1=!ed[1]&&!gm&&!o.tmiss&&g.teams&&nz(o.teams[1])!==nz(g.teams[1]);
   if(g.teams&&g.teams.length===2&&o.teams.length===2&&(diff0||diff1)){
     msg="El texto copiado es de otro partido ("+o.teams[0]+" - "+o.teams[1]+"). No se ha añadido nada a este.";render();return}
-  var antes=nEv(g),bf=evCounts(g);merge(g,o,rep);if(rep)g.news=null;else if(antes>0){var nl=evNews(g,bf);if(nl.length)g.news={at:Date.now(),l:nl.slice(-8)}}if(url)g.url=url;save();var d=nEv(g)-antes;
+  var antes=nEv(g),bf=evCounts(g),cor=0;
+  /* Lectura completa (jugadas leídas = jugadas que indica la web) y sin menos jugadas que la última vez:
+     lo que muestra la web manda. Se sustituye en vez de acumular para recoger las correcciones del anotador.
+     Solo se aplica si los parciales cuadran igual o mejor con la web que sumando a lo guardado. */
+  var full=!rep&&g.kind!=="resumen"&&antes>0&&o.claimed!=null&&o.parsed===o.claimed&&o.claimed>=(g.claimed||0),did=false;
+  if(full){
+    var snap0=JSON.stringify(g);merge(g,o,false);var dA=pdDiff(g),stA=JSON.stringify(g);
+    restoreG(g,JSON.parse(snap0));merge(g,o,true);
+    if(pdDiff(g)>dA)restoreG(g,JSON.parse(stA));else did=true;
+  }else merge(g,o,rep);
+  if(did){for(var kc in bf){var nc=g.ev[kc]?g.ev[kc].n:0;if(nc<bf[kc])cor+=bf[kc]-nc}}
+  if(rep)g.news=null;else if(antes>0){var nl=evNews(g,bf);if(nl.length)g.news={at:Date.now(),l:nl.slice(-8)}}
+  /* Si aun así algún parcial no cuadra con la web, nada de captura rápida: se vuelve a leer todo cada vez. */
+  if(!rep&&g.kind!=="resumen"&&pdDiff(g)>0)g.capOk=0;
+  if(url)g.url=url;save();var d=nEv(g)-antes;
   var info=(url&&o.claimed)?" Leídas "+o.parsed+" de "+o.claimed+" jugadas"+(o.parsed<o.claimed&&capInfo?" ("+capInfo+")":"")+".":"";
-  msg=(rep?"Jugadas sustituidas.":(d>0?"Actualizado: "+d+(d===1?" jugada nueva":" jugadas nuevas")+" (canastas y faltas).":"Sin cambios: no hay jugadas nuevas respecto a lo guardado."))+info;render();
+  var corM=cor>0?"La web corrigió "+cor+(cor===1?" jugada":" jugadas")+" y se han aplicado.":"";
+  msg=(rep?"Jugadas sustituidas.":(d>0?"Actualizado: "+d+(d===1?" jugada nueva":" jugadas nuevas")+" (canastas y faltas)."+(corM?" "+corM:""):(corM||"Sin cambios: no hay jugadas nuevas respecto a lo guardado.")))+info;render();
 }
 /* ===== Navegador integrado: abrir web, capturar y actualizar ===== */
 var FKEY=KEY+"_fav",UKEY=KEY+"_lasturl",HOME_URL="https://www.basquetcatala.cat/",favs=[],fsave=null,favv=false;
@@ -1555,8 +1576,9 @@ function incGot(v,url){
   var g=games.find(function(x){return x.id===cur});
   var cv=(g&&CAPANC&&v)?cutAtAnchor(fixMobile(v),CAPANC):null;
   if(cv===null){if(g){g.capOk=0;save()}msg="La captura rápida no ha encontrado las jugadas ya guardadas: repito la captura completa.";render();setTimeout(function(){actualizar("",Wquiet)},400);return false}
-  var o=parse(cv,scHint(g)),antes=nEv(g),bf=evCounts(g);
+  var o=parse(cv,scHint(g)),antes=nEv(g),bf=evCounts(g),snapI=JSON.stringify(g),dI=pdDiff(g);
   CAPINC=true;try{merge(g,o,false)}finally{CAPINC=false}
+  if(pdDiff(g)>dI){restoreG(g,JSON.parse(snapI));g.capOk=0;save();msg="La captura rápida no cuadra con los parciales de la web: repito la captura completa.";render();setTimeout(function(){actualizar("",Wquiet)},400);return false}
   var nl=evNews(g,bf);if(nl.length)g.news={at:Date.now(),l:nl.slice(-8)};
   if(url)g.url=url;save();var d=nEv(g)-antes;
   msg=d>0?"Actualizado (captura rápida): "+d+(d===1?" jugada nueva":" jugadas nuevas")+" (canastas y faltas).":"Sin cambios: no hay jugadas nuevas respecto a lo guardado.";
@@ -1640,7 +1662,7 @@ function webHome(){
   return"<div class='card'><b>Desde la web</b><div class='mu'>Abre Bàsquet Català dentro de la app, ve a la pestaña «Jugada a jugada» del partido y pulsa «Capturar» (botón amarillo): la app lee la página y guarda el partido.</div><div class='row'><button class='p' onclick='verWeb()'>Abrir la web</button><button onclick='openFav()'>★ Favoritos</button><button onclick='copiarCap()'>Copiar texto capturado</button></div></div>";
 }
 function webCard(g){
-  return"<div class='card np'><b>Actualizar desde la web</b><div class='mu'>"+(g.url?"Lee de nuevo la página del partido y añade las jugadas nuevas, sin borrar lo guardado.":"Este partido aún no tiene enlace. Pulsa «Ver web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».")+"</div><div class='row'><button class='p' onclick='actualizar()'>Actualizar</button><button onclick='verWebGame()'>Ver web</button><button onclick='openFav()'>★ Favoritos</button><button onclick='copiarCap()'>Copiar texto capturado</button>"+(hasDiag()?"<button onclick='copiarDiag()'>Copiar diagnóstico</button>":"")+"</div></div>";
+  return"<div class='card np'><b>Actualizar desde la web</b><div class='mu'>"+(g.url?"Lee de nuevo la página del partido, añade las jugadas nuevas y aplica las correcciones que haga la web. Si la lectura sale incompleta, no borra nada.":"Este partido aún no tiene enlace. Pulsa «Ver web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».")+"</div><div class='row'><button class='p' onclick='actualizar()'>Actualizar</button><button onclick='verWebGame()'>Ver web</button><button onclick='openFav()'>★ Favoritos</button><button onclick='copiarCap()'>Copiar texto capturado</button>"+(hasDiag()?"<button onclick='copiarDiag()'>Copiar diagnóstico</button>":"")+"</div></div>";
 }
 
 /* Favoritos */
