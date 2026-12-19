@@ -332,7 +332,12 @@ function parse(text,hint){
       while(HA.length<NN&&/^\d+$/.test(t[jj]||"")){HA.push(+t[jj]);jj++}
       jj++;
       while(HB.length<NN&&/^\d+$/.test(t[jj]||"")){HB.push(+t[jj]);jj++}
-      if(HA.length===NN&&HB.length===NN){o.hdr={};for(var kk=0;kk<NN;kk++)o.hdr[kk+1]=[HA[kk],HB[kk]]}}}
+      if(HA.length===NN&&HB.length===NN){o.hdr={};for(var kk=0;kk<NN;kk++)o.hdr[kk+1]=[HA[kk],HB[kk]]}
+      /* Formato en línea de la web: «26 – 13 P1», «17 – 20 P2»... */
+      if(!o.hdr){var IA=[],IB=[],ok2=true;
+        for(var q=di+1;q+3<he;q++){if(/^\d+$/.test(t[q])&&/^[–—-]$/.test(t[q+1])&&/^\d+$/.test(t[q+2])&&PL.test(t[q+3])){IA.push(+t[q]);IB.push(+t[q+2]);q+=3}}
+        if(IA.length===NN){o.hdr={};for(var k3=0;k3<NN;k3++)o.hdr[k3+1]=[IA[k3],IB[k3]];
+          if(o.tmiss&&t[li+1]&&!/^\d+$/.test(t[li+1])&&kx(t[li+2]||"")!=="tots"&&t[li+1]!==o.teams[0]){o.teams[1]=t[li+1];o.tmiss=false}}}}}
   var RG=o.labels?o.labels.filter(function(x){return/^P\d+$/.test(x)}).length:4;
   function mapp(m){var n=+m[2];return m[1]==="quart"?n:RG+n}
   var ab=false,lim=mi>=0?mi:t.length;
@@ -676,10 +681,12 @@ function calc(g,pf,rfx){
   if(g.unk&&g.unk.length)r.warn.push("Textos que no he reconocido (pueden ser acciones nuevas): "+g.unk.map(function(x){return"«"+x+"»"}).join(", ")+".");
   if(!Object.keys(g.roster||{}).length&&Object.keys(g.ev).length)r.warn.push("No se ha leído la plantilla de jugadores: los equipos se han deducido por la posición de cada jugada. Para asegurar las faltas por equipo, abre «Filtres» antes de copiar.");
   var aux=g.aux||[],timeouts=aux.filter(function(a){return a.type==="timeout"}),coachTech=aux.filter(function(a){return a.type==="coach_technical"});
-  if(timeouts.length)r.warn.push("Tiempos muertos detectados: "+timeouts.length+" ("+timeouts.map(function(a){return (a.team||"equipo no identificado")+(a.p?", P"+a.p:"")+(a.c!=null?" · "+fm(a.c):"")}).join("; ")+").");
-  if(coachTech.length)r.warn.push("Técnicas de entrenador detectadas: "+coachTech.length+" ("+coachTech.map(function(a){return a.team||"equipo no identificado"}).join("; ")+"). No se han sumado como faltas de jugador.");
-  var playerTech=0;for(var es in g.ev)if(g.ev[es].ftype==="technical")playerTech+=g.ev[es].n;
-  if(playerTech)r.warn.push("Faltas técnicas de jugador identificadas: "+playerTech+". Se mantienen incluidas en la columna de faltas.");
+  r.info=[];
+  var TN=function(a){var tn=g.teams||[];return a.team?(nz(a.team)===nz(tn[0]||"")?tn[0]:(nz(a.team)===nz(tn[1]||"")?tn[1]:a.team)):"equipo no identificado"};
+  if(timeouts.length)r.info.push("Tiempos muertos: "+timeouts.length+" ("+timeouts.map(function(a){return TN(a)+(a.p?", P"+a.p:"")+(a.c!=null?" · "+fm(a.c):"")}).join("; ")+").");
+  if(coachTech.length)r.info.push("Técnicas de entrenador: "+coachTech.length+" ("+coachTech.map(function(a){return TN(a)+(a.p?", P"+a.p:"")+(a.c!=null?" · "+fm(a.c):"")}).join("; ")+"). No cuentan como faltas de jugador.");
+  var playerTech=0,techList=[];for(var es in g.ev)if(g.ev[es].ftype==="technical"){playerTech+=g.ev[es].n;techList.push(g.ev[es].name+(g.ev[es].per?" (P"+g.ev[es].per+")":""))}
+  if(playerTech)r.info.push("Faltas técnicas de jugador: "+playerTech+" ("+techList.join("; ")+"). Están incluidas en la columna de faltas.");
   /* Señala, pero no elimina, posible doble registro de pérdida y falta en ataque en el mismo instante. */
   var suspect=[],qseq=g.seq||[];for(var qi=0;qi<qseq.length;qi++)for(var qj=qi+1;qj<qseq.length;qj++){var qa=qseq[qi],qb=qseq[qj];if(qa.p!==qb.p||qa.c!==qb.c)continue;if(qa.n!==qb.n)continue;var pair=[kx(qa.a),kx(qb.a)].sort().join("|");if(/falta en atac\|perdua|perdua\|falta en atac/.test(pair)){var label=qa.n+" · P"+qa.p+" · "+fm(qa.c);if(suspect.indexOf(label)<0)suspect.push(label)}}
   if(suspect.length)r.warn.push("Posible duplicidad pérdida/falta en ataque (no se ha eliminado ninguna jugada): "+suspect.join("; ")+".");
@@ -892,6 +899,7 @@ function game(g){LAB=g.labels||null;
   h+="<p class='mu'>"+(r.noMk?"T2 y T3: canastas anotadas. TL: tiros libres anotados (en este partido no están guardados los fallados; captúralo de nuevo con «Sustituir jugadas» para ver los tirados). Total: puntos. Las faltas cuentan las cometidas por el jugador, sin las recibidas.":"T2 y T3: canastas anotadas. TL: tiros libres anotados/tirados. Total: puntos. Las faltas cuentan las cometidas por el jugador, sin las recibidas.")+"</p>";
   if(r.hasMin)h+="<p class='mu'>Min: tiempo en pista (mm:ss), calculado con las entradas y salidas de cada jugador. «—» = no se ha podido calcular.</p><div class='mu np'>Duración del período: <select onchange='setPlen(this.value)'>"+[[0,"Automática"],[5,"5 min"],[6,"6 min"],[7,"7 min"],[8,"8 min"],[10,"10 min"],[12,"12 min"]].map(function(o){return"<option value='"+o[0]+"'"+((g.plen||0)===o[0]?" selected":"")+">"+o[1]+"</option>"}).join("")+"</select></div>";
   vis(r.warn).forEach(function(w){h+="<div class='wa'>⚠ "+esc(w)+"</div>"});
+  (r.info||[]).forEach(function(w){h+="<div class='mu np'>ℹ "+esc(w)+"</div>"});
   if(!rep){
     h+=actRow();
     h+="<details class='card np'><summary>Herramientas</summary><div class='row'><button onclick='copiarCap()'>Copiar texto capturado</button>"+(hasDiag()?"<button onclick='copiarDiag()'>Copiar diagnóstico</button>":"")+"</div></details>";
@@ -997,6 +1005,7 @@ function repText(g){
   });
   L.push("",TS("T2, T3 y TL: ")+TS(imp?(g.parcial?"puntos identificados solo en parte de las jugadas":"canastas, según el resumen"):(r.noMk?"canastas anotadas. Total: puntos":"canastas anotadas (TL: anotados/tirados). Total: puntos"))+". "+TS("«—» = dato no disponible, no cero."));
   var w=vis(imp?g.warn:r.warn);if(w.length){L.push("",TS("AVISOS"));w.forEach(function(x){L.push("- "+TS(x))})}
+  if(!imp&&r.info&&r.info.length){L.push("",TS("INFORMACIÓN"));r.info.forEach(function(x){L.push("- "+TS(x))})}
   return L.join("\n");
 }
 function copyRep(){
