@@ -294,7 +294,7 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){
 function save(){try{localStorage.setItem(KEY,JSON.stringify(games));return true}catch(e){msg="No se pudo guardar en este navegador.";return false}}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function kx(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
-var ACT=/^(tir de [23] (anotat|fallat)|tir lliure (anotat|fallat)|mat (anotat|fallat)|desqualificaci\w*|rebot\b|assist\w*|perdua\b|recuperacio\b|tap\b|falta\b|entra\b|surt\b|temps mort\b).*$/;
+var ACT=/^(tir de [23] (anotat|fallat)|tir lliure (anotat|fallat)|mat (anotat|fallat)|desqualificaci\w*|rebot\b|assist\w*|perdua\b|recuperacio\b|tap\b|falta\b|entra\b|surt\b|temps mort\b|tecnica d.entrenador\b).*$/;
 var PTS={"tir de 2 anotat":"t2","tir de 3 anotat":"t3","tir lliure anotat":"tl","mat anotat":"t2"};
 /* Respaldo: cualquier jugada de tiro nueva que la web escriba como «<tipo> anotat/fallat (N PTS, a/b T1|T2|T3)» se interpreta por el sufijo T1/T2/T3 */
 var GEN=/^[^(]+? (anotat|fallat) \(\d+ pts, \d+\/\d+ t([123])\)/;
@@ -304,7 +304,7 @@ var GENF=/\(\d+\s*fc\)\s*$/;
 function isAct(l){var k=kx(l);return(ACT.test(k)||GEN.test(k)||GENF.test(k))&&l!==l.toUpperCase()}
 function parse(text,hint){
   var t=text.split(/\r?\n/).map(function(s){return s.replace(/[\u00a0\u2007\u202f\u200b\ufeff]/g," ").replace(/[’‘´`]/g,"'").replace(/[•∙⋅]/g,"·").replace(/\s+/g," ").trim()}).filter(Boolean);
-  var o={teams:[],roster:{},markers:{},ev:{},claimed:null,parsed:0,date:null,abbr:[],unk:[]};
+  var o={teams:[],roster:{},markers:{},ev:{},aux:[],claimed:null,parsed:0,date:null,abbr:[],unk:[]};
   var PL=/^(P|PR)\d+$/i;
   var DT=/(\d{2}\/\d{2}\/\d{4})\s*·\s*(\d{1,2}:\d{2})/;
   var di=t.findIndex(function(s){return DT.test(s)});
@@ -320,7 +320,7 @@ function parse(text,hint){
   var mi=t.findIndex(function(s){return/^mostrant\s+\d+/i.test(s)});
   if(mi>=0)o.claimed=+t[mi].match(/\d+/)[0];
   if(o.teams.length<2){
-    t.forEach(function(s){var mm=s.match(/^(?:temps mort|tècnica d'entrenador)\s·\s(.+)$/i);
+    t.forEach(function(s){var mm=s.match(/^(?:temps mort|tecnica d.entrenador)\s·\s(.+)$/i);
       if(mm&&o.teams.length<2&&o.teams.indexOf(mm[1])<0)o.teams.push(mm[1])})}
   if(o.teams.length===1){o.teams.push("Visitante");o.tmiss=true}
   function isTots(i){return t[i+1]&&kx(t[i+1])==="tots"&&t[i+2]==="·"}
@@ -385,11 +385,17 @@ function parse(text,hint){
   function noise(l){var k=kx(l);return known[k]||l.length<=3||/^[+\-]?\d+$/.test(l)||/^\d+:\d+$/.test(l)||PL.test(l)||/^(p|pr)nan$/i.test(l)||/^(p|pr)\d+\s*·\s*\d+:\d+$/.test(k)||/^\d+\s*[·\-–—]\s*\d+$/.test(l)||/^final /.test(k)||/^\(\d+\s*(per|fc|pts)/.test(k)}
   for(var i=st;i<end;i++){
     var m=kx(t[i]).match(FIN);if(m){per=mapp(m);continue}
-    if(/^.+ · .+$/.test(t[i])&&!CLK.test(t[i])&&t[i+1]&&/^(p|pr)(\d+|nan) · \d+:\d+$/i.test(t[i+1])){o.parsed++;continue}
+    if(/^.+ · .+$/.test(t[i])&&!/^(temps mort|t[eè]cnica d.entrenador)\s·/i.test(t[i])&&!CLK.test(t[i])&&t[i+1]&&/^(p|pr)(\d+|nan) · \d+:\d+$/i.test(t[i+1])){o.parsed++;continue}
     var sm=t[i].match(/^(\d+)-(\d+)$/);if(sm)SC.push([+sm[1],+sm[2]]);
     if(!isAct(t[i])){if(!noise(t[i])&&!seen[kx(t[i])]&&!(NOR&&t[i+1]&&isAct(t[i+1]))){seen[kx(t[i])]=1;o.unk.push(t[i])}continue}
     o.parsed++;
     var act=t[i],ka=kx(act),name=t[i-1],base=act.replace(/ \(.*\)$/,""),kind=PTS[kx(base)],pm=null,mp=act.match(/\((\d+)\s*pts/i);
+    /* Eventos de equipo: se guardan aparte y nunca se convierten en faltas de jugador. */
+    if(/^(temps mort|t[eè]cnica d.entrenador)\b/.test(ka)){
+      var am=act.match(/^[^·]+\s*·\s*(.+)$/),cqAux=clkOf(i),ap=cqAux?cqAux.p:per,ac=cqAux?cqAux.c:null;
+      o.aux.push({type:/^temps mort/.test(ka)?"timeout":"coach_technical",team:am?am[1].trim():"",p:ap,c:ac});
+      continue;
+    }
     if(!/^(entra|surt)\b/.test(ka)){var ck0=clkOf(i);if(ck0)lastCk={p:ck0.p,c:ck0.c,s:ck0.s,at:i}}
     var isSb=/^(entra|surt)\b/.test(ka);
     if(!/^temps mort/.test(ka)&&name&&!BADN.test(name)&&!isAct(name)){
@@ -413,7 +419,7 @@ function parse(text,hint){
     var ly=NOR?sideOf(i):null,dr=null;
     if(NOR&&ly===0){var a1=t[i-2],a2=t[i-3];if(/^\d+$/.test(a1||""))dr=a1;else if(/^\+\d+$/.test(a1||"")&&/^\d+$/.test(a2||""))dr=a2}
     else if(NOR&&ly===1){for(var j2=i+1;j2<=i+4&&j2<end;j2++){if(/^\d+$/.test(t[j2])){dr=t[j2];break}}}
-    if(!o.ev[sig])o.ev[sig]={per:p,name:name,kind:kind,n:0,fc:fc,pm:null,tm:ly,d:dr};
+    if(!o.ev[sig])o.ev[sig]={per:p,name:name,kind:kind,n:0,fc:fc,ftype:(/t[eè]cnica/.test(ka)?"technical":null),pm:null,tm:ly,d:dr};
     else if(!o.ev[sig].d&&dr)o.ev[sig].d=dr;
     if(kind==="m"&&o.ev[sig].mk==null)o.ev[sig].mk=gm?+gm[2]:(/^tir lliure/.test(ka)?1:(/^tir de 3/.test(ka)?3:(/^(tir de 2|mat)/.test(ka)?2:0)));
     if(NOR&&(kind==="t2"||kind==="t3"||kind==="tl"))EV.push({sig:sig,pts:{t2:2,t3:3,tl:1}[kind],side:o.ev[sig].tm});
@@ -547,7 +553,11 @@ function merge(g,o,replace){
   for(var k in o.roster)g.roster[k]=o.roster[k];
   for(var k in o.markers)g.markers[k]=o.markers[k];
   if(replace)g.ev={};
-  for(var s in o.ev){var e=o.ev[s];if(!g.ev[s])g.ev[s]={per:e.per,name:e.name,kind:e.kind,n:e.n,fc:e.fc,pm:e.pm==null?null:e.pm,tm:e.tm==null?null:e.tm,d:e.d||null,mk:e.mk==null?null:e.mk};else{if(g.ev[s].mk==null&&e.mk!=null)g.ev[s].mk=e.mk;if(!g.ev[s].d&&e.d)g.ev[s].d=e.d;if(g.ev[s].tm==null)g.ev[s].tm=e.tm==null?null:e.tm;g.ev[s].n=CAPINC?g.ev[s].n+e.n:Math.max(g.ev[s].n,e.n);if(e.pm!=null&&(g.ev[s].pm==null||e.pm>g.ev[s].pm))g.ev[s].pm=e.pm}}
+  for(var s in o.ev){var e=o.ev[s];if(!g.ev[s])g.ev[s]={per:e.per,name:e.name,kind:e.kind,n:e.n,fc:e.fc,ftype:e.ftype||null,pm:e.pm==null?null:e.pm,tm:e.tm==null?null:e.tm,d:e.d||null,mk:e.mk==null?null:e.mk};else{if(!g.ev[s].ftype&&e.ftype)g.ev[s].ftype=e.ftype;if(g.ev[s].mk==null&&e.mk!=null)g.ev[s].mk=e.mk;if(!g.ev[s].d&&e.d)g.ev[s].d=e.d;if(g.ev[s].tm==null)g.ev[s].tm=e.tm==null?null:e.tm;g.ev[s].n=CAPINC?g.ev[s].n+e.n:Math.max(g.ev[s].n,e.n);if(e.pm!=null&&(g.ev[s].pm==null||e.pm>g.ev[s].pm))g.ev[s].pm=e.pm}}
+  /* Merge idempotente: la misma captura no duplica tiempos muertos ni técnicas de entrenador. */
+  if(replace||!g.aux)g.aux=[];
+  var axSeen={};g.aux.forEach(function(a){axSeen[a.type+"|"+a.team+"|"+a.p+"|"+a.c]=1});
+  (o.aux||[]).forEach(function(a){var k=a.type+"|"+a.team+"|"+a.p+"|"+a.c;if(!axSeen[k]){axSeen[k]=1;g.aux.push(a)}});
   if(replace||!g.seq)g.seq=[];
   var sqm={},sqn={};g.seq.forEach(function(e){var b=e.p+"|"+e.c+"|"+e.n+"|"+e.a,c=sqn[b]=(sqn[b]||0)+1;sqm[b+"#"+c]=e});
   var sqc={};(o.seq||[]).forEach(function(e){var b=e.p+"|"+e.c+"|"+e.n+"|"+e.a,c=sqc[b]=(sqc[b]||0)+1,x=sqm[b+"#"+c];
@@ -648,6 +658,14 @@ function calc(g,pf,rfx){
   if(g.dupN&&g.dupN.length)r.warn.push("Hay jugadores con el mismo nombre en los dos equipos ("+g.dupN.join(", ")+"): la app los identifica por nombre y sus jugadas pueden estar mezcladas. Revisa sus puntos a mano.");
   if(g.unk&&g.unk.length)r.warn.push("Textos que no he reconocido (pueden ser acciones nuevas): "+g.unk.map(function(x){return"«"+x+"»"}).join(", ")+".");
   if(!Object.keys(g.roster||{}).length&&Object.keys(g.ev).length)r.warn.push("No se ha leído la plantilla de jugadores: los equipos se han deducido por la posición de cada jugada. Para asegurar las faltas por equipo, abre «Filtres» antes de copiar.");
+  var aux=g.aux||[],timeouts=aux.filter(function(a){return a.type==="timeout"}),coachTech=aux.filter(function(a){return a.type==="coach_technical"});
+  if(timeouts.length)r.warn.push("Tiempos muertos detectados: "+timeouts.length+" ("+timeouts.map(function(a){return (a.team||"equipo no identificado")+(a.p?", P"+a.p:"")+(a.c!=null?" · "+fm(a.c):"")}).join("; ")+").");
+  if(coachTech.length)r.warn.push("Técnicas de entrenador detectadas: "+coachTech.length+" ("+coachTech.map(function(a){return a.team||"equipo no identificado"}).join("; ")+"). No se han sumado como faltas de jugador.");
+  var playerTech=0;for(var es in g.ev)if(g.ev[es].ftype==="technical")playerTech+=g.ev[es].n;
+  if(playerTech)r.warn.push("Faltas técnicas de jugador identificadas: "+playerTech+". Se mantienen incluidas en la columna de faltas.");
+  /* Señala, pero no elimina, posible doble registro de pérdida y falta en ataque en el mismo instante. */
+  var suspect=[],qseq=g.seq||[];for(var qi=0;qi<qseq.length;qi++)for(var qj=qi+1;qj<qseq.length;qj++){var qa=qseq[qi],qb=qseq[qj];if(qa.p!==qb.p||qa.c!==qb.c)continue;if(qa.n!==qb.n)continue;var pair=[kx(qa.a),kx(qb.a)].sort().join("|");if(/falta en atac\|perdua|perdua\|falta en atac/.test(pair)){var label=qa.n+" · P"+qa.p+" · "+fm(qa.c);if(suspect.indexOf(label)<0)suspect.push(label)}}
+  if(suspect.length)r.warn.push("Posible duplicidad pérdida/falta en ataque (no se ha eliminado ninguna jugada): "+suspect.join("; ")+".");
   var mm=[];r.pl.forEach(function(P){for(var n in P){var x=P[n],c=x.t2+x.t3+x.tl;if(x.pm&&c!==x.pm)mm.push(n+" ("+c+"/"+x.pm+")")}});
   if(mm.length)r.warn.push("Puntos distintos a los de la web (calculados / web): "+mm.join(", ")+".");
   if(g.claimed!=null&&g.parsed!==g.claimed)r.warn.push("La web indicaba "+g.claimed+" jugadas y he leído "+g.parsed+" en la última pegada."+(g.parsed<g.claimed*0.9?" Es posible que la página no haya cargado todas: desplázala hasta el final de la lista y vuelve a copiar.":""));
