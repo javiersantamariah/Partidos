@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Partidos FCBQ</title>
 <style>
-:root{--bg:#f4f5f8;--card:#fff;--soft:#eaf1f6;--tx:#17202b;--mu:#667284;--ac:#024c79;--bd:#c9d9e5;--ax:#ffc334;--axt:#024c79;--nv:#024c79;--nvx:#fff;--hl:#d3faf5;--hlb:#72efdd;--wa:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13171d;--card:#1d232c;--soft:#1f2a36;--tx:#e8ecf1;--mu:#98a3b3;--ac:#6fb1dc;--bd:#31475a;--ax:#ffc334;--axt:#024c79;--nv:#024c79;--nvx:#fff;--hl:rgba(114,239,221,.16);--hlb:#72efdd;--wa:#f5b04c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#13171d;--card:#1d232c;--soft:#1f2a36;--tx:#e8ecf1;--mu:#98a3b3;--ac:#6fb1dc;--bd:#31475a;--ax:#ffc334;--axt:#024c79;--nv:#024c79;--nvx:#fff;--hl:rgba(114,239,221,.16);--hlb:#72efdd;--wa:#f5b04c;color-scheme:dark}
+:root{--bg:#f4f5f8;--card:#fff;--soft:#eaf1f6;--tx:#17202b;--mu:#667284;--ac:#024c79;--bd:#c9d9e5;--ax:#ffc334;--axt:#024c79;--nv:#024c79;--nvx:#fff;--hl:#d3faf5;--hlb:#72efdd;--wa:#b45309;--hc:#0b8f80;--vc:#024c79;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13171d;--card:#1d232c;--soft:#1f2a36;--tx:#e8ecf1;--mu:#98a3b3;--ac:#6fb1dc;--bd:#31475a;--ax:#ffc334;--axt:#024c79;--nv:#024c79;--nvx:#fff;--hl:rgba(114,239,221,.16);--hlb:#72efdd;--wa:#f5b04c;--hc:#72efdd;--vc:#5aa8e6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#13171d;--card:#1d232c;--soft:#1f2a36;--tx:#e8ecf1;--mu:#98a3b3;--ac:#6fb1dc;--bd:#31475a;--ax:#ffc334;--axt:#024c79;--nv:#024c79;--nvx:#fff;--hl:rgba(114,239,221,.16);--hlb:#72efdd;--wa:#f5b04c;--hc:#72efdd;--vc:#5aa8e6;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:640px;margin:0 auto;padding:14px}
@@ -20,10 +20,18 @@ select{font:inherit;background:var(--card);color:var(--tx);border:1px solid var(
 textarea{width:100%;min-height:120px;box-sizing:border-box;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:10px;font:14px/1.3 monospace;margin-top:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.mu{color:var(--mu);font-size:.88rem}.wa{color:var(--wa);font-size:.9rem;margin:.3rem 0}
 .em{text-align:center;padding:26px 10px;color:var(--ac)}.em b,.em div{color:var(--tx)}.em div.mu{color:var(--mu)}input[type=text]{width:100%;box-sizing:border-box;font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:10px}.sw2{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid transparent}.sw2.on{border-color:var(--tx)}.lg{padding:8px 10px}.em b{display:block;font-size:1.2rem;margin-top:8px}
-.bs{display:grid;grid-template-columns:1fr auto 1fr;gap:2px 6px;text-align:center;align-items:center}.big{font-size:3.4rem;line-height:1.1}.dash{font-size:2rem;color:var(--mu)}
+.bs{display:grid;grid-template-columns:1fr auto 1fr;gap:2px 6px;text-align:center;align-items:center}.big{font-size:3.4rem;line-height:1.1;display:inline-block}.big.hc{color:var(--hc)}.big.vc{color:var(--vc)}.dash{font-size:2rem;color:var(--mu)}
 .tn{font-weight:700;text-transform:uppercase;font-size:.88rem;line-height:1.2;overflow-wrap:anywhere}.td{font-size:.78rem;color:var(--mu)}
 .pgs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 0;text-align:center}
 .pc span{display:block;font-size:.78rem;color:var(--mu)}.pc b{font-size:1.25rem}.pc.cur b{color:var(--ac)}
+.cmp{text-align:center;font-size:.78rem;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.02em;line-height:1.25;margin:0 0 10px}
+.pt{display:grid;grid-template-columns:minmax(2.6em,auto) repeat(var(--n),minmax(0,1fr));gap:6px 2px;align-items:center;text-align:center;margin-top:14px;padding:10px 8px 8px;border-radius:14px 14px 4px 4px;background:var(--hl);border-bottom:3px solid var(--nv)}
+.pt .ph{font-size:.74rem;font-weight:600;color:var(--mu)}.pt .pa{font-size:.85rem;font-weight:800;text-align:left;padding-left:2px}.pt .pa.hc{color:var(--hc)}.pt .pa.vc{color:var(--vc)}
+.pt .pv{font-size:1.05rem;font-weight:700;font-variant-numeric:tabular-nums}.pt .pv.cur{color:var(--ac)}.pt .pv.em2{color:var(--mu);font-weight:400}
+@keyframes beat{0%{transform:scale(1)}14%{transform:scale(1.3)}28%{transform:scale(1)}42%{transform:scale(1.18)}70%,100%{transform:scale(1)}}
+.big.beat{animation:beat .9s ease-in-out}
+@media (prefers-reduced-motion:reduce){.big.beat{animation:none}}
+.ai{font-style:normal}.hr.gp .sa{font-style:italic}
 .clk{text-align:center;margin-top:10px;font-size:.95rem}.pc i{color:var(--mu);font-style:normal;font-weight:400}
 .cr,.cri{width:var(--z);height:var(--z);border-radius:22%;margin:0 auto 4px;display:block;flex:none;box-sizing:border-box}.cr{object-fit:contain;background:#fff;border:1px solid var(--bd)}.cri{display:grid;place-items:center;background:var(--ac);color:var(--acx,#fff);font-weight:800}.cr.in,.cri.in{display:inline-block;vertical-align:middle;margin:0 6px 0 0}.cri.in{text-align:center;line-height:var(--z)}.pk{cursor:pointer}
 .sw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem}
@@ -45,7 +53,7 @@ summary{font-weight:700;cursor:pointer}.pr{display:none}
 .pf{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.pf button{min-width:52px}
 tr.ck{cursor:pointer}tr.ck:active{background:var(--soft)}.pcd>td{padding:0!important;border:0!important}.pcard{background:var(--soft);border-left:4px solid var(--ax);border-radius:10px;padding:8px 10px;margin:4px 0 8px;text-align:left}.pcard table{margin:0 0 8px}.pcard tr.tt2 td{font-weight:800}.pl{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--bd);font-size:.85rem}
 .sg{margin-left:6px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.sg .sx{background:var(--ax);color:var(--axt);border-radius:6px;padding:0 5px}
-@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--soft:#fff;--tx:#000;--mu:#444;--bd:#999;--wa:#7a3b00;color-scheme:light}body{background:#fff}button,textarea,details,.np{display:none!important}.card{break-inside:avoid;background:#fff}main{padding:0}.pr{display:flex;align-items:center;gap:8px;background:var(--nv);color:var(--nvx);padding:8px 12px;border-radius:8px;font-weight:700;font-size:1.1rem;margin-bottom:8px}th{background:#e9eff4}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--soft:#fff;--tx:#000;--mu:#444;--bd:#999;--wa:#7a3b00;--hc:#0b6e63;--vc:#024c79;color-scheme:light}body{background:#fff}button,textarea,details,.np{display:none!important}.card{break-inside:avoid;background:#fff}main{padding:0}.pr{display:flex;align-items:center;gap:8px;background:var(--nv);color:var(--nvx);padding:8px 12px;border-radius:8px;font-weight:700;font-size:1.1rem;margin-bottom:8px}th{background:#e9eff4}}
 .ed{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}\n</style>
 <script>(function(){try{var c=JSON.parse(localStorage.getItem("fcbq_partidos_v1_cfg")||"null")||{},r=document.documentElement,m=c.mode||"auto";
 if(m==="light"||m==="dark")r.setAttribute("data-theme",m);
@@ -197,6 +205,7 @@ var D={
 "Pegar jugadas":["Paste plays", "Enganxa jugades"],
 "Pegar jugadas (si la web falla)":["Paste plays (if the web fails)", "Enganxa jugades (si el web falla)"],
 "Web":["Web", "Web"],
+"Tiempo muerto":["Timeout","Temps mort"],"Técnica de entrenador":["Coach technical","Tècnica d'entrenador"],"Sin detalle":["No detail","Sense detall"],"puntos sin atribuir":["unattributed points","punts sense atribuir"],"Sin detalle de jugadas":["No play-by-play detail","Sense detall de jugades"],"Jugadas":["Plays","Jugades"],
 "Sin atribuir a ningún jugador":["Not attributed to any player","Sense atribuir a cap jugador"],"Ajuste oficial de la web":["Official adjustment from the website","Ajust oficial del web"],
 "Crea uno en «Partido nuevo» para empezar.":["Create one in \"New game\" to get started.", "Crea'n un a «Partit nou» per començar."],
 "Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».":["This game has no link yet. Tap \"Web\", open the game and its \"Play by play\" tab, and tap \"Capture\".", "Aquest partit encara no té enllaç. Prem «Web», obre el partit i la pestanya «Jugada a jugada», i prem «Captura»."],
@@ -269,6 +278,7 @@ var P=[
 [/Hay jugadores sin equipo asignado: no se ha leído bien la plantilla de uno de los equipos\. Los totales por equipo no son fiables\./g,"Some players have no team assigned: one team's roster was not read properly. Team totals are not reliable.","Hi ha jugadors sense equip assignat: no s'ha llegit bé la plantilla d'un dels equips. Els totals per equip no són fiables."],
 [/P(\d+) figura como «(.+?)»: el marcador puede no ser definitivo\./g,"P$1 is listed as «$2»: the score may not be final.","P$1 figura com a «$2»: el marcador pot no ser definitiu."],
 [/El total indicado en el resumen era (\S+) y los parciales suman (\S+)\. Se muestra la suma de parciales \(marcador real\)\./g,"The total stated in the summary was $1 and the period scores add up to $2. The sum of the periods is shown (real score).","El total indicat al resum era $1 i els parcials sumen $2. Es mostra la suma dels parcials (marcador real)."],
+[/La cabecera de la web indica (\d+) – (\d+) porque limita a 50 puntos la diferencia que muestra\. Se usa la suma de parciales: (\d+) – (\d+)\./g,"The website header shows $1 – $2 because it limits the displayed difference to 50 points. The sum of the periods is used: $3 – $4.","La capçalera del web indica $1 – $2 perquè limita a 50 punts la diferència que mostra. S'utilitza la suma de parcials: $3 – $4."],
 [/ La web oficial limita a 50 puntos la diferencia que muestra\./g," The official website limits the displayed difference to 50 points."," La web oficial limita a 50 punts la diferència que mostra."],
 [/(.+?): los puntos individuales suman (\d+) y el total del equipo es (\d+) \(diferencia (-?\d+)\)\. No se han corregido\./g,"$1: individual points add up to $2 and the team total is $3 (difference $4). Not corrected.","$1: els punts individuals sumen $2 i el total de l'equip és $3 (diferència $4). No s'han corregit."],
 [/(.+?): (\d+) jugadores sin total de puntos\./g,"$1: $2 players without a points total.","$1: $2 jugadors sense total de punts."],[/(.+?): (\d+) jugadores sin faltas verificadas\./g,"$1: $2 players without verified fouls.","$1: $2 jugadors sense faltes verificades."],
@@ -314,6 +324,11 @@ function parse(text,hint){
   if(di>=0){var dm=t[di].match(DT);o.date=dm[1]+" · "+dm[2];
     var pre=t[di].slice(0,dm.index).replace(/[·\s]+$/,"").trim();
     if(pre)o.comp=[(t[di-1]&&!/^(en directe|connecta)$/i.test(t[di-1]))?t[di-1]:"",pre].filter(Boolean).join(" · ");
+    if(!o.comp){var NOH=/^(en directe|directe|en joc|finalitzat|final|suspes|suspès|aplaçat|filtres|connecta|toggle navigation)$/i,SPH=/^[\/·:%\s–—-]+$/,c0=-1,cl0=[];
+      for(var q0=di-1;q0>=0;q0--){if(/^connecta$/i.test(t[q0])){c0=q0;break}}
+      if(c0>=0)for(var q1=c0+1;q1<di;q1++){if(!SPH.test(t[q1])&&!NOH.test(t[q1]))cl0.push(t[q1])}
+      if(!cl0.length&&di>0&&!SPH.test(t[di-1])&&!NOH.test(t[di-1]))cl0.push(t[di-1]);
+      if(cl0.length)o.comp=cl0.join(" · ")}
     var cand=[],NOTEAM=/^(en directe|directe|en joc|finalitzat|final|suspes|suspès|aplaçat|filtres|connecta|toggle navigation)$/i;
     for(var i=di+1;i<t.length&&!PL.test(t[i])&&i-di<30;i++){
       if(/^[\d\s\-–—·:]+$/.test(t[i])||NOTEAM.test(t[i]))continue;
@@ -568,7 +583,6 @@ function sg(n){return(n>0?"+":"")+n}
 function cmpBlock(g,r,T){
   if(!r.off)return"";
   var nt="";
-  if(g.webTot)nt="<div class='mu'>La cabecera de la web indica "+g.webTot[0]+" – "+g.webTot[1]+" porque limita a 50 puntos la diferencia que muestra. Se usa la suma de parciales: "+r.off[0]+" – "+r.off[1]+".</div>";
   if(r.noPlays)return"<div class='mu np' style='text-align:center'>Marcador leído de la pestaña Resum de la web"+(g.offAt?" ("+fmt(g.offAt)+")":"")+". Este partido no tiene jugadas guardadas.</div>"+nt;
   var h="",d0=r.tot[0]-r.off[0],d1=r.tot[1]-r.off[1];
   if(d0||d1){
@@ -585,8 +599,12 @@ function acceptPlayHeader(g,hdr){
 }
 function periodScore(g,r,i,p){
   if(r.per.indexOf(p)<0)return undefined;
-  if(!r.noPlays)return (r.pp[i][p]||0)+((r.ppU&&r.ppU[i][p])||0);
-  var hh=g.hdr&&g.hdr[p];return hh?hh[i]:undefined;
+  var hh=g.hdr&&g.hdr[p];
+  if(r.noPlays)return hh?hh[i]:undefined;
+  var pv=(r.pp[i][p]||0)+((r.ppU&&r.ppU[i][p])||0);
+  /* Con Resum (partido acabado) manda el parcial oficial; en directo, si las jugadas leídas no llegan al parcial de la web, se muestra el de la web. */
+  if(hh&&(g.hdrSource==="resum"||(hh[i]||0)>pv))return hh[i];
+  return pv;
 }
 function merge(g,o,replace){
   var gbad=g.teams&&g.teams.length===2&&(g.tmiss||/^[-–—·\s]*$/.test(g.teams[0])||/^[-–—·\s]*$/.test(g.teams[1]));
@@ -719,14 +737,12 @@ function calc(g,pf,rfx){
   if(!Object.keys(g.roster||{}).length&&Object.keys(g.ev).length)r.warn.push("No se ha leído la plantilla de jugadores: los equipos se han deducido por la posición de cada jugada. Para asegurar las faltas por equipo, abre «Filtres» antes de copiar.");
   var aux=g.aux||[],timeouts=aux.filter(function(a){return a.type==="timeout"}),coachTech=aux.filter(function(a){return a.type==="coach_technical"});
   r.info=[];
+  if(g.webTot&&r.off)r.info.push("La cabecera de la web indica "+g.webTot[0]+" – "+g.webTot[1]+" porque limita a 50 puntos la diferencia que muestra. Se usa la suma de parciales: "+r.off[0]+" – "+r.off[1]+".");
   var orL=[];if(g.orph)Object.keys(g.orph).sort(function(x,y){return x-y}).forEach(function(p){var u=g.orph[p],tn=g.teams||[];
     [0,1].forEach(function(i){if(u[i]>0)orL.push((g.labels&&g.labels[p-1]||"P"+p)+" +"+u[i]+" "+(tn[i]||(i?"Visitante":"Local")))})});
   if(orL.length)r.info.push("Canastas sin jugador en la web (puntos de equipo sin atribuir): "+orL.join("; ")+".");
   var TN=function(a){var tn=g.teams||[];return a.team?(nz(a.team)===nz(tn[0]||"")?tn[0]:(nz(a.team)===nz(tn[1]||"")?tn[1]:a.team)):"equipo no identificado"};
-  if(timeouts.length)r.info.push("Tiempos muertos: "+timeouts.length+" ("+timeouts.map(function(a){return TN(a)+(a.p?", P"+a.p:"")+(a.c!=null?" · "+fm(a.c):"")}).join("; ")+").");
-  if(coachTech.length)r.info.push("Técnicas de entrenador: "+coachTech.length+" ("+coachTech.map(function(a){return TN(a)+(a.p?", P"+a.p:"")+(a.c!=null?" · "+fm(a.c):"")}).join("; ")+"). No cuentan como faltas de jugador.");
-  var playerTech=0,techList=[];for(var es in g.ev)if(g.ev[es].ftype==="technical"){playerTech+=g.ev[es].n;techList.push(g.ev[es].name+(g.ev[es].per?" (P"+g.ev[es].per+")":""))}
-  if(playerTech)r.info.push("Faltas técnicas de jugador: "+playerTech+" ("+techList.join("; ")+"). Están incluidas en la columna de faltas.");
+  /* Tiempos muertos y técnicas (de entrenador y de jugador) ya salen como jugadas en la lista de jugadas. */
   /* Señala, pero no elimina, posible doble registro de pérdida y falta en ataque en el mismo instante. */
   var suspect=[],qseq=g.seq||[];for(var qi=0;qi<qseq.length;qi++)for(var qj=qi+1;qj<qseq.length;qj++){var qa=qseq[qi],qb=qseq[qj];if(qa.p!==qb.p||qa.c!==qb.c)continue;if(qa.n!==qb.n)continue;var pair=[kx(qa.a),kx(qb.a)].sort().join("|");if(/falta en atac\|perdua|perdua\|falta en atac/.test(pair)){var label=qa.n+" · P"+qa.p+" · "+fm(qa.c);if(suspect.indexOf(label)<0)suspect.push(label)}}
   if(suspect.length)r.warn.push("Posible duplicidad pérdida/falta en ataque (no se ha eliminado ninguna jugada): "+suspect.join("; ")+".");
@@ -780,6 +796,8 @@ function crestsFrom(o){
     var ph=function(x){return !x||/^(local|visitante)$/i.test(x)||/^[-–—·\s]*$/.test(x)};
     if(g.tmiss||ph(g.teams[0])||ph(g.teams[1])){g.teams=[NM[0],NM[1]];g.tmiss=false;save()}}
   var L=(o&&o.l)||[],T=fixT(g.teams);
+  /* Si ya están guardados los dos escudos (o no se intentó leerlos), no hay nada que avisar. */
+  if((CR[nz(T[0])]&&CR[nz(T[1])])||!o){render();return}
   function diag(){try{localStorage.setItem(DKEY,JSON.stringify({escudos:o}))}catch(e){}}
   if(L.length<2){msg="No he encontrado los dos escudos en la cabecera del partido. Pulsa «Copiar diagnóstico» y pégalo en el chat.";diag();render();return}
   var pend=0,bad=0;
@@ -801,13 +819,22 @@ function tbl(P,hm,nm,un){
   return h+"</tbody><tfoot><tr><td>Equipo</td>"+(hm?"<td></td>":"")+"<td>"+s[0]+"</td><td>"+s[1]+"</td><td>"+(nm?s[2]:s[2]+"/"+(s[2]+s[5]))+"</td><td>"+s[3]+"</td><td>"+s[4]+"</td></tr></tfoot></table></div>"}
 function lastBk(){try{var t=+localStorage.getItem(KEY+"_bk");if(!t)return"Todavía no has hecho ninguna copia de seguridad.";var d=Math.floor((Date.now()-t)/864e5);return"Última copia de seguridad: "+(d<1?"hoy":"hace "+d+" días")+"."}catch(e){return""}}
 function nper(g,ps){return g.nper||(Math.max.apply(null,ps.concat([0]))>4?8:4)}
-var LAB=null;function lb(p){return LAB&&LAB[p-1]||"P"+p}
+var BID=0,ABB=[],beatMem={},beatT={},beatG='';var LAB=null;function lb(p){return LAB&&LAB[p-1]||"P"+p}
 function pcells(get,N,cp){var c=N<=5?N:4,h="<div class='pg' style='grid-template-columns:repeat("+c+",1fr)'>";for(var p=1;p<=N;p++){var v=get(p);h+="<div class='pc"+(p===cp?" cur":"")+"'><span>"+lb(p)+"</span><b>"+(v===undefined?"<i>—</i>":v)+"</b></div>"}return h+"</div>"}
-function board(T,tot,N,gets,cp,sub){T=fixT(T);CT=T;
-  var h="<div class='card'><div class='bs'>"+crest(T[0],56,0)+"<div></div>"+crest(T[1],56,1)+"<b class='big'>"+cell(tot[0])+"</b><span class='dash'>–</span><b class='big'>"+cell(tot[1])+"</b>";
+function pgrid(T,N,gets,cp){
+  var ov=0;for(var q=1;q<=N;q++)if(/^PR/i.test(lb(q)))ov=1;
+  var C=N+(ov?0:1),h="<div class='pt' style='--n:"+C+"'><span></span>";
+  for(var p=1;p<=C;p++)h+="<span class='ph'>"+(p<=N?lb(p):"PR")+"</span>";
+  [0,1].forEach(function(i){var sg=(ABB[i]&&String(ABB[i]).length<=5)?ABB[i]:ini(T[i]);
+    h+="<span class='pa "+(i?"vc":"hc")+"'>"+esc(sg)+"</span>";
+    for(var p=1;p<=C;p++){var v=p<=N?gets[i](p):undefined;h+="<span class='pv"+(p===cp?" cur":"")+((v===undefined||v===null)?" em2":"")+"'>"+((v===undefined||v===null)?"—":v)+"</span>"}});
+  return h+"</div>"}
+function board(T,tot,N,gets,cp,sub,comp){T=fixT(T);CT=T;
+  function bk(i){return BID?" data-k='"+BID+"_"+i+"'":""}
+  var h="<div class='card'>"+(comp?"<div class='cmp'>"+esc(comp)+"</div>":"")+"<div class='bs'>"+crest(T[0],56,0)+"<div></div>"+crest(T[1],56,1)+"<b class='big hc'"+bk(0)+">"+cell(tot[0])+"</b><span class='dash'>–</span><b class='big vc'"+bk(1)+">"+cell(tot[1])+"</b>";
   h+="<div class='tn ed' onclick='editTeam(0)' title='Cambiar nombre'>"+esc(T[0])+"</div><div class='td'>"+esc(sub||"")+"</div><div class='tn ed' onclick='editTeam(1)' title='Cambiar nombre'>"+esc(T[1])+"</div></div>";
   if(T[1]==="Visitante"||T[0]==="Local")h+="<div class='mu np' style='text-align:center;margin-top:6px'>No se ha leído el nombre de algún equipo. Toca el nombre para escribirlo.</div>";
-  return h+((CR[nz(T[0])]&&CR[nz(T[1])])?"":"<div class='mu np' style='text-align:center;margin-top:6px'>Toca el círculo de cada equipo para añadir su escudo.</div>")+"<div class='pgs'>"+pcells(gets[0],N,cp)+pcells(gets[1],N,cp)+"</div>";
+  return h+((CR[nz(T[0])]&&CR[nz(T[1])])?"":"<div class='mu np' style='text-align:center;margin-top:6px'>Toca el círculo de cada equipo para añadir su escudo.</div>")+pgrid(T,N,gets,cp);
 }
 function clockLine(g,mx,fin){
   if(fin)return"<div class='clk'>⏱ <b>Finalizado</b></div>";
@@ -868,7 +895,7 @@ function cl2(c){c=Math.max(0,Math.round(c));return("0"+Math.floor(c/60)).slice(-
 function seqSorted(g){var cd=g.cd!==false;return(g.seq||[]).slice().sort(function(a,b){return b.p-a.p||(cd?a.c-b.c:b.c-a.c)||(a.q||0)-(b.q||0)})}
 function seqTeam(g,e){var ro=g.roster&&g.roster[e.n],tm=ro&&ro.team!=null?ro.team:(e.t==null?2:e.t);return tm>1?2:tm}
 function seqPts(a){var b=PTS[kx(a.replace(/ \(.*\)$/,""))],gm=kx(a).match(GEN);if(!b&&gm&&gm[1]==="anotat")b={"1":"tl","2":"t2","3":"t3"}[gm[2]];return b?NP[b]:0}
-function seqWho(g,e){var ro=g.roster&&g.roster[e.n],dz=(ro&&ro.dorsal)||e.d;return"<b>"+(dz?"#"+esc(dz)+" ":"")+esc(e.n)+"</b>"}
+function seqWho(g,e){if(e.aux)return"";var ro=g.roster&&g.roster[e.n],dz=(ro&&ro.dorsal)||e.d;return"<b>"+(dz?"#"+esc(dz)+" ":"")+esc(e.n)+"</b>"}
 
 /* Ficha de jugador: desglose por periodo y sus jugadas */
 var CURR=null,plN="",plG=0;
@@ -893,29 +920,46 @@ function perSel(g,r,rv){var h="<div class='pf np'><button"+(rv?"":" class='p'")+
   r.per.forEach(function(p){h+="<button"+(rv&&vP===p?" class='p'":"")+" onclick='setVP("+p+")'>"+lb(p)+"</button>"});
   return h+"</div>"}
 function seqScore(e){if(!e.s)return"";return"<span class='sg'><span"+(e.t===0?" class='sx'":"")+">"+e.s[0]+"</span> – <span"+(e.t===1?" class='sx'":"")+">"+e.s[1]+"</span></span>"}
-function seqAct(e){var pt=seqPts(e.a);return"<span class='sa'>"+esc(e.a)+"</span>"+(pt?"<span class='sp'>+"+pt+"</span>":"")+seqScore(e)}
+function seqAct(e){if(e.aux)return"<span class='sa'><i class='ai'>"+(e.k==="to"?"⏸":"⚑")+"</i> <span>"+esc(e.a)+"</span></span>";var pt=seqPts(e.a);return"<span class='sa'>"+esc(e.a)+"</span>"+(pt?"<span class='sp'>+"+pt+"</span>":"")+seqScore(e)}
+function auxTeam(g,a){var tn=g.teams||[];if(!a.team)return 2;var k=nz(a.team);return k===nz(tn[0]||"")?0:(k===nz(tn[1]||"")?1:2)}
+/* Jugadas con tiempos muertos y técnicas de entrenador, como en la web (solo para mostrar; no se usan en las anclas de captura rápida) */
+function seqAll(g){
+  var cd=g.cd!==false,out=seqSorted(g).slice();
+  (g.aux||[]).forEach(function(a,i){if(!a.p)return;
+    out.push({p:a.p,c:a.c,n:"",a:a.type==="timeout"?"Tiempo muerto":"Técnica de entrenador",aux:1,k:a.type==="timeout"?"to":"ct",t:auxTeam(g,a),q:1000+i})});
+  function ck(e){return e.c==null?(cd?1e9:-1):e.c}
+  return out.sort(function(a,b){return b.p-a.p||(cd?ck(a)-ck(b):ck(b)-ck(a))||(a.q||0)-(b.q||0)})}
+/* Puntos de cada periodo que la web da y que las jugadas guardadas no explican: «sin detalle» */
+function gapsOf(g,r){var o={};if(!g.hdr||!r||!r.pp)return o;
+  Object.keys(g.hdr).forEach(function(k){var p=+k,m=g.hdr[k];
+    var a=(r.pp[0][p]||0)+((r.ppU&&r.ppU[0][p])||0),b=(r.pp[1][p]||0)+((r.ppU&&r.ppU[1][p])||0);
+    var d0=(m[0]||0)-a,d1=(m[1]||0)-b;if(d0>0||d1>0)o[p]=[Math.max(0,d0),Math.max(0,d1)]});
+  return o}
 function lastPlay(g,T){
   if(g.kind==="resumen")return"";
-  var S=seqSorted(g);
-  if(!S.length)return Object.keys(g.ev||{}).length?"<div class='mu np' style='text-align:center'>Pulsa «Actualizar» para ver aquí la última jugada y el histórico.</div>":"";
-  var e=S[0],tm=seqTeam(g,e),open=hOpen===g.id;
-  var h="<div class='lpw np"+(open?" op":"")+"'><div class='lp"+(seqPts(e.a)?" sc":"")+"' onclick='togHist()'><div class='lh'><span><i>"+(open?"▾":"▸")+"</i> Última jugada</span><span>"+lb(e.p)+" · "+cl2(e.c)+"</span></div>"
-    +"<div class='lb"+(tm===1?" r":(tm===0?"":" c"))+"'>"+(tm<2?"<span class='tn2'>"+esc(T[tm])+"</span>":"")+"<span>"+seqWho(g,e)+"</span><span>"+seqAct(e)+"</span></div></div>";
+  var S=seqAll(g),G=gapsOf(g,CURR),gp=Object.keys(G).map(Number);
+  if(!S.length&&!gp.length)return Object.keys(g.ev||{}).length?"<div class='mu np' style='text-align:center'>Pulsa «Actualizar» para ver aquí la última jugada y el histórico.</div>":"";
+  var open=hOpen===g.id,h;
+  if(S.length){
+    var e=S[0],tm=seqTeam(g,e);
+    h="<div class='lpw np"+(open?" op":"")+"'><div class='lp"+(seqPts(e.a)?" sc":"")+"' onclick='togHist()'><div class='lh'><span><i>"+(open?"▾":"▸")+"</i> Última jugada</span><span>"+lb(e.p)+(e.c!=null?" · "+cl2(e.c):"")+"</span></div>"
+      +"<div class='lb"+(tm===1?" r":(tm===0?"":" c"))+"'>"+(tm<2?"<span class='tn2'>"+esc(T[tm])+"</span>":"")+(e.aux?"":"<span>"+seqWho(g,e)+"</span>")+"<span>"+seqAct(e)+"</span></div></div>";
+  }else{
+    h="<div class='lpw np"+(open?" op":"")+"'><div class='lp' onclick='togHist()'><div class='lh'><span><i>"+(open?"▾":"▸")+"</i> Jugadas</span><span></span></div><div class='lb c'><span class='sa'>Sin detalle de jugadas</span></div></div>";
+  }
   if(open){
     h+="<div class='hs'><div class='hh'><span>"+esc(T[0])+"</span><span>"+esc(T[1])+"</span></div>";
-    var pp=null;
-    S.forEach(function(x){
-      if(x.p!==pp){pp=x.p;h+="<div class='hp'>"+lb(x.p)+"</div>"}
-      var t=seqTeam(g,x);
-      h+="<div class='hr"+(seqPts(x.a)?" sc":"")+"'><div class='"+(t===1?"rt":(t===0?"":"ct"))+"'><span class='sti'>"+lb(x.p)+" · "+cl2(x.c)+"</span> "+seqWho(g,x)+"<br>"+seqAct(x)+"</div></div>"});
-    h+="<div class='mu' style='padding:8px 14px'>"+S.length+" jugadas guardadas"+(g.seqNoClk?" · "+g.seqNoClk+" sin minuto en la última captura (no se muestran)":"")+"</div></div>"}
-  return h+"</div>"}
-function newsBand(g,T){
-  var N=g.news;if(!N||!N.l||!N.l.length)return"";
-  var l=N.l.slice(-4).reverse(),h="<div class='card np' style='padding:10px 14px'><b>Novedades</b> <span class='mu' id='nwago' data-t='"+N.at+"'>"+agoTxt(N.at)+"</span>";
-  l.forEach(function(x){var tm=x.t<2?((g.abbr&&g.abbr[x.t])||T[x.t]):"";
-    h+="<div style='margin-top:6px'><b>"+esc(x.n)+"</b> <span>"+(NK[x.k]||"")+"</span>"+(x.a>1?" ×"+x.a:"")+(NP[x.k]?" <b style='color:var(--ac)'>+"+NP[x.k]*x.a+"</b>":"")+" <span class='mu'>P"+x.p+(tm?" · "+esc(tm):"")+"</span></div>"});
-  if(N.l.length>4)h+="<div class='mu' style='margin-top:6px'>⋯ +"+(N.l.length-4)+"</div>";
+    var by={};S.forEach(function(x){(by[x.p]=by[x.p]||[]).push(x)});
+    var ps=Object.keys(by).map(Number).concat(gp).filter(function(v,i,a){return a.indexOf(v)===i}).sort(function(a,b){return b-a});
+    ps.forEach(function(p){
+      h+="<div class='hp'>"+lb(p)+"</div>";
+      (by[p]||[]).forEach(function(x){
+        var t=seqTeam(g,x);
+        h+="<div class='hr"+(seqPts(x.a)?" sc":"")+"'><div class='"+(t===1?"rt":(t===0?"":"ct"))+"'><span class='sti'>"+lb(x.p)+(x.c!=null?" · "+cl2(x.c):"")+"</span> "+(x.aux?"":seqWho(g,x)+"<br>")+seqAct(x)+"</div></div>"});
+      var gg=G[p];
+      if(gg)[0,1].forEach(function(i){if(gg[i]>0)h+="<div class='hr gp'><div class='"+(i===1?"rt":"")+"'><span class='sti'>"+lb(p)+"</span> <span class='sa'>Sin detalle</span><span class='sp'>+"+gg[i]+"</span><br><span class='mu'>puntos sin atribuir</span></div></div>"})});
+    var nPl=S.filter(function(x){return!x.aux}).length;
+    h+="<div class='mu' style='padding:8px 14px'>"+nPl+" jugadas guardadas"+(g.seqNoClk?" · "+g.seqNoClk+" sin minuto en la última captura (no se muestran)":"")+"</div></div>"}
   return h+"</div>"}
 setInterval(function(){
   var a=document.getElementById("ago"),n=document.getElementById("nwago"),d=document.getElementById("agodot");
@@ -923,17 +967,16 @@ setInterval(function(){
     if(d)d.style.background=agoCol(t,games.find(function(x){return x.id===cur}))}
   if(n)n.textContent=agoTxt(+n.getAttribute("data-t"))},1000);
 
-function game(g){LAB=g.labels||null;
+function game(g){LAB=g.labels||null;BID=g.id;ABB=g.abbr||[];
   var r=CURR=calc(g),T=fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"]);
   var N=nper(g,r.per),mx=r.per.length?r.per[r.per.length-1]:0,cp=(mx&&!g.markers[mx])?mx:0,fin=!!(g.fin||(N&&mx>=N&&g.markers[mx]));if(fin)cp=0;
   var gets=[0,1].map(function(i){return function(p){return periodScore(g,r,i,p)}});
   var h="<div class='pr'>"+ball(28)+" Partidos FCBQ</div>";
   if(rep)h+=topbar();
   else h+="<div class='row np' style='justify-content:space-between'><button onclick='goHome()'>← Partidos</button><button onclick='openFav()'>★ Favoritos</button></div><div class='row np'><button onclick='verWebGame()'>Web</button><button class='p' onclick='actualizar()'>Actualizar</button><button"+(autoOn&&autoGid===g.id?" class='p'":"")+" onclick='autoToggle()'>Auto 10 s"+(autoOn&&autoGid===g.id?": sí":"")+"</button></div>"+(g.url?"":"<div class='mu np'>Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».</div>");
-  h+=board(T,r.shown,N,gets,cp,g.date)+clockLine(g,mx,fin)+(g.comp?"<div class='mu' style='text-align:center'>"+esc(g.comp)+"</div>":"");
+  h+=board(T,r.shown,N,gets,cp,g.date,g.comp)+clockLine(g,mx,fin);
   h+="<div class='mu'>Última actualización: "+fmt(g.updated)+(g.claimed!=null?" · jugadas leídas "+g.parsed+" de "+g.claimed:"")+agoHtml(g)+"</div></div>";
   if(!rep)h+=lastPlay(g,T);
-  h+=newsBand(g,T);
   h+=cmpBlock(g,r,T);
   var rv=(!r.noPlays&&vPg===g.id&&vP>0&&r.per.indexOf(vP)>=0)?calc(g,vP,r):null;
   if(!rep&&!r.noPlays&&r.per.length>1)h+=perSel(g,r,rv);
@@ -957,8 +1000,19 @@ function newFromText(v,url){
   if(!o.parsed){msg=url?"No he encontrado jugadas en la página capturada. Abre la pestaña «Jugada a jugada» (o «Resum» si el partido ya terminó) y vuelve a pulsar «Capturar». Si sigue fallando, en Herramientas pulsa «Copiar texto capturado» y pégalo en el chat.":((/\|/.test(v)&&/PUNTOS|PARCIALES/i.test(v))?"Parece un resumen de IA: impórtalo en la sección «Importar resumen de IA».":"No he encontrado jugadas en el texto. Copia la página completa, con la pestaña «Jugada a jugada» abierta.");render();return}
   var g={id:Date.now(),teams:[],abbr:[],roster:{},markers:{},ev:{},updated:null};merge(g,o,false);if(url)g.url=url;games.push(g);save();cur=g.id;if(url&&o.claimed)msg="Partido guardado. Leídas "+o.parsed+" de "+o.claimed+" jugadas"+(o.parsed<o.claimed&&capInfo?" ("+capInfo+")":"")+".";render();
 }
-function render(){var g=games.find(function(x){return x.id===cur});
-  var htm=setv?settings():(favv?favsView():(g?(g.kind==="resumen"?gameImp(g):game(g)):(scr==="new"?newScr():(scr==="list"?listScr():menu()))));htm+=(msg?"<div class='wa'>"+esc(msg)+"</div>":"");document.getElementById("app").innerHTML=tr(htm);msg="";navH()}
+function render(){BID=0;ABB=[];var g=games.find(function(x){return x.id===cur});
+  var htm=setv?settings():(favv?favsView():(g?(g.kind==="resumen"?gameImp(g):game(g)):(scr==="new"?newScr():(scr==="list"?listScr():menu()))));htm+=(msg?"<div class='wa'>"+esc(msg)+"</div>":"");document.getElementById("app").innerHTML=tr(htm);msg="";beatCheck();navH()}
+function beatCheck(){
+  try{var els=document.querySelectorAll("#app .big[data-k]");
+    var cg=els.length?String(els[0].getAttribute("data-k")).split("_")[0]:"";
+    if(cg!==beatG){beatG=cg;beatMem={};beatT={}}
+    var now=Date.now();
+    for(var q=0;q<els.length;q++){var el=els[q],k=el.getAttribute("data-k"),v=el.textContent;
+      if(beatMem[k]!==undefined&&beatMem[k]!==v)beatT[k]=now;
+      beatMem[k]=v;
+      if(beatT[k]&&now-beatT[k]<900){el.classList.add("beat");el.style.animationDelay="-"+(now-beatT[k])+"ms"}}
+  }catch(e){}
+}
 function newGame(){var g={id:Date.now(),teams:[],abbr:[],roster:{},markers:{},ev:{},updated:null};games.push(g);save();cur=g.id;render()}
 function setPlen(x){var g=games.find(function(y){return y.id===cur});if(!g)return;g.plen=+x||0;save();render()}
 function openGame(id){cur=id;render()}
@@ -1127,7 +1181,7 @@ function timp(P){
   P.slice().sort(function(a,b){return(b.tot||0)-(a.tot||0)}).forEach(function(x){h+="<tr><td>"+esc(x.n)+"</td><td>"+cell(x.t2)+"</td><td>"+cell(x.t3)+"</td><td>"+cell(x.tl)+"</td><td><b>"+cell(x.tot)+"</b></td><td>"+cell(x.f)+"</td></tr>"});
   return h+"</tbody></table></div>";
 }
-function gameImp(g){LAB=null;
+function gameImp(g){LAB=null;ABB=[];
   var T=g.teams,ps=Object.keys(g.per).map(Number),N=nper(g,ps);
   var gets=[0,1].map(function(i){return function(p){return g.per[p]?g.per[p][i]:undefined}});
   var h="<div class='pr'>"+ball(28)+" Partidos FCBQ</div>"+topbar()+"<div class='wa'>Resumen importado: no tiene jugadas y no se puede verificar con la cronología.</div>";
@@ -1307,6 +1361,11 @@ function injPage(){
       if(hdrOk(t2)){F.hdr="ok";return {t:t2,h:"innerText"}}
       await wait(1200)}
     F.hdr="falta";return {t:best,h:how}}
+  function isFinishedPage(){
+    var L=(document.body.innerText||"").split("\n").map(function(x){return x.replace(/\s+/g," ").trim()}).filter(Boolean).slice(0,60);
+    for(var i=0;i<L.length;i++){if(/^(finalitzat|finalizado|finished)$/i.test(L[i]))return true}
+    return false}
+  function crN(){try{return(JSON.parse(F.cr||"{}").l||[]).length}catch(e){return 0}}
   function hasList(){
     var t=document.body.innerText||"";
     return /(mostrant|mostrando|showing)\s+\d+\s+(jugad|play|action)/i.test(t)||(t.match(/\b(Entra|Surt|Sale)\b/g)||[]).length>3}
@@ -1409,15 +1468,20 @@ function injPage(){
       setMsg("Capturando… no toques la pantalla");
       desktop(true);await wait(700);await waitList(1300);if(!window.__fcbqNoCr){try{await getCrests()}catch(e){}}
       var rsm=false,rd,t;
-      if(!(await toPlays())){
-        if(hasText(JJ)){await askTab("p","No consigo abrir la pestaña «Jugada a jugada». Púlsala y luego «Continuar».",false);await wait(1200)}
+      var okp=await toPlays();
+      if(!okp&&hasText(JJ)&&isFinishedPage()){await wait(900);okp=await toPlays()}
+      if(!okp){
+        /* Partido acabado: la web ya no ofrece «Jugada a jugada»; se lee la pestaña Resum tal cual, sin pedir nada. */
+        if(hasText(JJ)&&!isFinishedPage()){await askTab("p","No consigo abrir la pestaña «Jugada a jugada». Púlsala y luego «Continuar».",false);await wait(1200)}
         else rsm=true}
-      if(rsm){setMsg("");rd=await readText();t=rd.t;F.how=rd.h}
+      if(rsm){
+        if(isFinishedPage()){try{await tryTab(RS,async function(){await wait(700);return true})}catch(e){}}
+        setMsg("");rd=await readText();t=rd.t;F.how=rd.h}
       else{await scrollAll();setMsg("");rd=await readText();t=rd.t;F.how=rd.h}
       F.iw=window.innerWidth;
       desktop(false);
       if(bar)bar.style.display="flex";
-      try{if(!window.__fcbqNoCr&&(!F.cr||F.cr.indexOf('"s"')<0))await getCrests()}catch(e){}
+      try{if(!window.__fcbqNoCr){for(var cr=0;cr<2&&crN()<2;cr++){await wait(1200);await getCrests()}}}catch(e){}
       F.txt=t;F.url=location.href;F.title=document.title;F.st="done";
     }catch(e){
       F.st="err";F.msg=String(e&&e.message||e);setMsg("");ask(false);desktop(false);if(bar)bar.style.display="flex"}
