@@ -121,7 +121,7 @@ setTimeout(rm,6000)})();</script>
 <input type="file" id="cf" accept="image/*" style="display:none">
 <script>
 var KEY="fcbq_partidos_v1",games=load(),cur=null,msg="";
-var cfg={ac:"#024c79",pal:"fcbq",mode:"auto",logo:"ball",title:"",size:0,lang:"es",chk:false},setv=false;
+var cfg={ac:"#024c79",pal:"fcbq",mode:"auto",logo:"ball",title:"",size:0,lang:"es",chk:false,auto:10,wake:1},setv=false;
 var HID=/^(No se ha leído la plantilla|La web indicaba|Período \S+: las jugadas suman|Puntos distintos a los de la web)/;
 function vis(w){return cfg.chk?w:w.filter(function(x){return!HID.test(x)})}
 (function(){try{var c=JSON.parse(localStorage.getItem(KEY+"_cfg")||"null");if(c)for(var k in c)cfg[k]=c[k]}catch(e){}})();
@@ -170,8 +170,8 @@ jersey:'<path d="M11 4L4 8l3 6 3-2v16h12V12l3 2 3-6-7-4c-1 3-4 3-5 3s-4 0-5-3z"/
 function ic(n,z){return'<svg width="'+z+'" height="'+z+'" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle" aria-hidden="true">'+(LG[n]||LG.ball)+'</svg>'}
 var LGS="M550.1 961.3 C517.6 958.6 467.4 943.2 439.6 927.3 C378.8 892.7 331.3 852.5 279.3 791.5 C243.8 749.8 197.9 680.5 181.9 644.3 C178.6 636.9 177.9 637.2 173.5 648.7 C150.3 708.7 164.1 769.9 213.4 826.3 C228.3 843.3 227.8 845.0 211.6 832.9 C168.4 801.0 143.0 757.2 136.3 703.4 C132.3 670.7 142.8 627.2 160.1 605.3 L163.8 600.7 158.9 587.4 C148.4 559.1 138.8 525.2 135.8 506.2 C134.7 499.4 134.5 499.4 125.0 509.5 C104.9 530.8 88.1 563.3 85.3 586.2 C84.4 594.1 83.0 595.3 81.9 589.3 C75.7 554.2 89.7 516.9 121.5 483.4 L130.5 474.0 128.9 460.0 C128.0 451.8 127.3 433.1 127.4 413.9 C127.4 391.3 127.0 381.9 126.1 382.4 C125.4 382.9 122.2 385.0 119.1 387.3 C107.1 395.9 98.4 397.3 92.1 391.7 C87.4 387.4 83.6 372.9 87.2 372.9 C87.9 372.9 88.5 373.7 88.5 374.7 C88.5 375.7 89.7 377.6 91.2 379.0 C97.5 384.8 109.2 380.2 122.7 366.5 C130.4 358.6 130.4 358.6 133.4 340.8 C148.4 252.8 196.1 179.7 267.1 136.1 C282.8 126.5 303.7 116.1 304.9 117.3 C305.3 117.7 305.3 118.2 305.1 118.4 C304.8 118.6 299.9 122.1 294.2 126.0 C232.9 168.7 187.6 227.6 164.9 294.1 C161.2 304.8 155.0 329.4 155.0 333.3 C155.0 334.2 164.2 326.1 175.6 315.4 C288.4 208.3 372.6 149.9 470.8 110.4 C565.8 72.2 635.2 70.8 712.4 105.4 C723.2 110.2 729.6 114.6 722.8 112.6 C721.7 112.3 715.1 110.9 708.4 109.5 C649.6 97.8 592.6 100.5 534.8 117.5 C423.0 150.6 323.2 212.2 182.4 335.1 L150.3 363.2 149.3 376.3 C147.4 402.1 148.6 449.8 151.2 454.1 C152.0 455.3 154.4 453.9 160.7 448.9 C194.7 421.6 274.0 377.7 328.6 355.9 C471.1 299.0 603.3 288.5 740.4 323.2 C820.9 343.6 891.2 379.8 932.0 421.7 C946.0 436.1 958.8 455.9 956.0 458.7 C955.7 459.0 951.5 455.9 946.7 451.8 C894.3 406.7 784.8 361.9 691.1 347.2 C622.8 336.4 554.9 337.4 479.4 350.2 C380.2 367.0 248.3 419.3 171.0 472.4 C154.0 484.0 155.2 482.6 156.4 490.8 C159.6 511.4 178.1 576.1 182.0 580.1 C182.5 580.7 186.6 578.5 191.0 575.4 C216.7 557.5 251.7 549.6 305.2 549.6 C384.3 549.6 440.7 565.4 553.2 619.0 C661.4 670.5 714.4 690.7 767.5 700.8 C820.9 711.0 877.6 708.4 914.5 694.1 C925.1 690.1 926.4 690.3 920.7 695.1 C867.4 740.7 783.7 748.7 686.8 717.4 C662.3 709.4 609.6 689.0 587.8 678.9 C582.6 676.5 578.1 674.5 577.9 674.5 C577.5 674.5 536.6 655.7 516.3 646.2 C446.0 613.3 390.5 594.8 341.5 587.8 C280.1 579.0 227.0 587.6 201.7 610.3 L196.2 615.3 201.1 624.8 C254.4 728.2 348.8 833.7 436.3 887.9 C520.9 940.2 598.2 956.3 675.1 937.5 C694.9 932.7 693.0 934.9 670.2 943.4 C624.9 960.2 593.6 964.9 550.1 961.3 Z";
 function ball(z){var k=z<45?16:0;return'<svg width="'+z+'" height="'+z+'" viewBox="0 0 1024 1024" style="vertical-align:middle" aria-hidden="true"><ellipse cx="512" cy="512" rx="448" ry="458" fill="currentColor" opacity=".2"/><path d="'+LGS+'" fill="currentColor" stroke="currentColor" stroke-width="'+k+'" stroke-linejoin="round"/></svg>'}
-function setCfg(k,v){if(k==="mode")cfg.pm=null;cfg[k]=k==="size"?+v:(k==="chk"?v==="1":v);saveCfg();applyCfg();render()}
-function resetCfg(){cfg={ac:"#024c79",pal:"fcbq",mode:"auto",logo:"ball",title:"",size:0,lang:cfg.lang,chk:false};applyCfg();saveCfg();render()}
+function setCfg(k,v){if(k==="mode")cfg.pm=null;cfg[k]=(k==="size"||k==="auto"||k==="wake")?+v:(k==="chk"?v==="1":v);saveCfg();applyCfg();render()}
+function resetCfg(){cfg={ac:"#024c79",pal:"fcbq",mode:"auto",logo:"ball",title:"",size:0,lang:cfg.lang,chk:false,auto:10,wake:1};applyCfg();saveCfg();render()}
 function openSet(){setv=true;render()}
 function closeSet(){setv=false;render()}
 function cbtn(l,k,v,on){return"<button class='"+(on?"p":"")+"' onclick='setCfg(\""+k+"\",\""+v+"\")'>"+l+"</button>"}
@@ -187,6 +187,8 @@ function settings(){
    +"<div class='row'>"+[["ac","Principal",Pc.ac],["ax","Acento",Pc.ax],["hl","Puntos",Pc.hl]].map(function(x){return"<label class='mu' style='display:flex;flex-direction:column;align-items:center;gap:4px'><input type='color' value='"+x[2]+"' onchange='setCu(\""+x[0]+"\",this.value)' style='width:52px;height:44px;border:0;background:none;padding:0'><span>"+x[1]+"</span></label>"}).join("")+"</div></div>";
   h+="<div class='card'><b>Nombre de la cabecera</b><input type='text' maxlength='24' value='"+esc(cfg.title)+"' placeholder='Partidos' onchange='setCfg(\"title\",this.value)'></div>";
   h+="<div class='card'><b>Tamaño del texto</b><div class='row'>"+cbtn("Normal","size",0,cfg.size===0)+cbtn("Grande","size",1,cfg.size===1)+cbtn("Muy grande","size",2,cfg.size===2)+"</div></div>";
+  h+="<div class='card'><b>Actualización automática</b><div class='mu'>Tiempo de espera entre capturas (segundos), contado desde que acaba cada captura.</div><div class='row'>"+[10,15,20,30,60].map(function(n){return cbtn(n+" s","auto",n,(cfg.auto||10)===n)}).join("")+"</div></div>";
+  h+="<div class='card'><b>Pantalla encendida</b><div class='mu'>Evita que el móvil apague la pantalla mientras sigues un partido o está activo «Auto».</div><div class='row'>"+cbtn("Sí","wake",1,cfg.wake!==0)+cbtn("No","wake",0,cfg.wake===0)+"</div></div>";
   h+="<div class='card'><b>Avisos de comprobación</b><div class='mu'>Avisos sobre jugadas que faltan o puntos que no cuadran con la web.</div><div class='row'>"+cbtn("Ocultar","chk","0",!cfg.chk)+cbtn("Mostrar","chk","1",cfg.chk)+"</div></div>";
   h+="<div class='card'><b>Vista previa</b><div class='bs' style='margin-top:8px'><b class='big' style='color:var(--ac)'>74</b><span class='dash'>–</span><b class='big'>5</b><div class='tn'>Equipo A</div><div class='td'></div><div class='tn'>Equipo B</div></div><div class='lp' style='margin-top:10px;cursor:default'><div class='lh'><span>Última jugada</span><span>P1 · 08:41</span></div><div class='lb'><span class='tn2'>Equipo A</span><span><b>#7 JUGADOR UNO</b></span><span><span class='sa'>Falta personal</span></span></div></div><div class='lp sc' style='margin-top:8px;cursor:default'><div class='lh'><span>Última jugada</span><span>P1 · 08:30</span></div><div class='lb r'><span class='tn2'>Equipo B</span><span><b>#10 JUGADOR DOS</b></span><span><span class='sa'>Tir de 3 anotat</span><span class='sp'>+3</span></span></div></div></div>";
   h+="<details class='card'><summary>Importar resumen de IA y copia de seguridad</summary><div style='margin-top:10px'><b>Importar resumen de una IA</b><div class='mu'>Pega el resumen completo (con tablas). Se guarda como «resumen importado».</div><textarea id='rs' placeholder='Pega aquí el resumen'></textarea><div class='row'><button onclick='impSum()'>Importar resumen</button></div></div>";
@@ -243,7 +245,7 @@ var D={
 "Normal":["Normal","Normal"],"Grande":["Large","Gran"],"Muy grande":["Extra large","Molt gran"],"Vista previa":["Preview","Previsualització"],"Equipo A":["Team A","Equip A"],"Equipo B":["Team B","Equip B"],"Restaurar valores originales":["Restore defaults","Restaura els valors originals"],
 "Aviso":["Warning","Avís"],
 "Desde la web":["From the website","Des del web"],"Abrir la web":["Open the website","Obre el web"],"★ Favoritos":["★ Favourites","★ Preferits"],"Favoritos":["Favourites","Preferits"],
-"Última jugada":["Last play","Última jugada"],"Paleta de colores":["Colour palette","Paleta de colors"],"Elige una combinación o crea la tuya.":["Pick a combination or create your own.","Tria una combinació o crea la teva."],"Clásica naranja":["Classic orange","Clàssica taronja"],"Noche":["Night","Nit"],"Verde cancha":["Court green","Verd pista"],"Alto contraste":["High contrast","Alt contrast"],"Personalizada":["Custom","Personalitzada"],"Principal":["Main","Principal"],"Acento":["Accent","Accent"],"Puntos":["Points","Punts"],"Pulsa «Actualizar» para ver aquí la última jugada y el histórico.":["Tap “Update” to see the last play and the play history here.","Prem «Actualitza» per veure aquí l’última jugada i l’històric."],"Actualizar desde la web":["Update from the website","Actualitza des del web"],"Actualizar":["Update","Actualitza"],"Novedades":["Latest","Novetats"],"Falta":["Foul","Falta"],"Canasta de 2":["2-pt basket","Cistella de 2"],"Triple":["3-pointer","Triple"],"Tiro libre":["Free throw","Tir lliure"],"Tiro fallado":["Missed shot","Tir fallat"],"Actualización automática activada: cada 10 s tras terminar cada captura, sin mostrar la web.":["Auto-update on: every 10 s after each capture finishes, without showing the website.","Actualització automàtica activada: cada 10 s en acabar cada captura, sense mostrar el web."],"Actualización automática desactivada.":["Auto-update off.","Actualització automàtica desactivada."],"Actualización automática detenida tras tres fallos seguidos. Si tu móvil no deja capturar con la web oculta, usa «Actualizar».":["Auto-update stopped after three failures in a row. If your phone can't capture with the website hidden, use Update.","Actualització automàtica aturada després de tres errors seguits. Si el teu mòbil no deixa capturar amb el web amagat, fes servir Actualitza."],"Partido finalizado: actualización automática detenida.":["Game finished: auto-update stopped.","Partit finalitzat: actualització automàtica aturada."],"Ver web":["View website","Veure el web"],
+"Última jugada":["Last play","Última jugada"],"Paleta de colores":["Colour palette","Paleta de colors"],"Elige una combinación o crea la tuya.":["Pick a combination or create your own.","Tria una combinació o crea la teva."],"Clásica naranja":["Classic orange","Clàssica taronja"],"Noche":["Night","Nit"],"Verde cancha":["Court green","Verd pista"],"Alto contraste":["High contrast","Alt contrast"],"Personalizada":["Custom","Personalitzada"],"Principal":["Main","Principal"],"Acento":["Accent","Accent"],"Puntos":["Points","Punts"],"Pulsa «Actualizar» para ver aquí la última jugada y el histórico.":["Tap “Update” to see the last play and the play history here.","Prem «Actualitza» per veure aquí l’última jugada i l’històric."],"Actualizar desde la web":["Update from the website","Actualitza des del web"],"Actualizar":["Update","Actualitza"],"Novedades":["Latest","Novetats"],"Diferencia de puntos":["Point difference","Diferència de punts"],"Según las jugadas guardadas con puntos atribuidos.":["Based on saved plays with attributed points.","Segons les jugades guardades amb punts atribuïts."],"Actualización automática":["Auto-update","Actualització automàtica"],"Tiempo de espera entre capturas (segundos), contado desde que acaba cada captura.":["Wait between captures (seconds), counted from the end of each capture.","Espera entre captures (segons), comptada des que acaba cada captura."],"Pantalla encendida":["Keep screen on","Pantalla encesa"],"Evita que el móvil apague la pantalla mientras sigues un partido o está activo «Auto».":["Stops the phone from turning the screen off while you follow a game or Auto is on.","Evita que el mòbil apagui la pantalla mentre segueixes un partit o «Auto» està actiu."],"Sí":["Yes","Sí"],"No":["No","No"],"Falta":["Foul","Falta"],"Canasta de 2":["2-pt basket","Cistella de 2"],"Triple":["3-pointer","Triple"],"Tiro libre":["Free throw","Tir lliure"],"Tiro fallado":["Missed shot","Tir fallat"],"Actualización automática activada: cada 10 s tras terminar cada captura, sin mostrar la web.":["Auto-update on: every 10 s after each capture finishes, without showing the website.","Actualització automàtica activada: cada 10 s en acabar cada captura, sense mostrar el web."],"Actualización automática desactivada.":["Auto-update off.","Actualització automàtica desactivada."],"Actualización automática detenida tras tres fallos seguidos. Si tu móvil no deja capturar con la web oculta, usa «Actualizar».":["Auto-update stopped after three failures in a row. If your phone can't capture with the website hidden, use Update.","Actualització automàtica aturada després de tres errors seguits. Si el teu mòbil no deixa capturar amb el web amagat, fes servir Actualitza."],"Partido finalizado: actualización automática detenida.":["Game finished: auto-update stopped.","Partit finalitzat: actualització automàtica aturada."],"Ver web":["View website","Veure el web"],
 "Copiar texto capturado":["Copy captured text","Copia el text capturat"],"Guardar en favoritos":["Save to favourites","Desa als preferits"],"Guardar":["Save","Desa"],"Cancelar":["Cancel","Cancel·la"],"Sin favoritos":["No favourites","Cap preferit"],
 "Abrir la web de Bàsquet Català":["Open the Bàsquet Català website","Obre el web de Bàsquet Català"],
 "No hay texto que importar.":["There is no text to import.","No hi ha text per importar."],"No hay texto que guardar.":["There is no text to save.","No hi ha text per desar."],"No se pudo guardar en este navegador.":["Could not save in this browser.","No s'ha pogut desar en aquest navegador."],
@@ -283,6 +285,11 @@ var P=[
 [/(.+?): los puntos individuales suman (\d+) y el total del equipo es (\d+) \(diferencia (-?\d+)\)\. No se han corregido\./g,"$1: individual points add up to $2 and the team total is $3 (difference $4). Not corrected.","$1: els punts individuals sumen $2 i el total de l'equip és $3 (diferència $4). No s'han corregit."],
 [/(.+?): (\d+) jugadores sin total de puntos\./g,"$1: $2 players without a points total.","$1: $2 jugadors sense total de punts."],[/(.+?): (\d+) jugadores sin faltas verificadas\./g,"$1: $2 players without verified fouls.","$1: $2 jugadors sense faltes verificades."],
 [/Canastas sin jugador en la web \(puntos de equipo sin atribuir\): /g,"Baskets without a player on the website (unattributed team points): ","Cistelles sense jugador al web (punts d'equip sense atribuir): "],
+[/Actualización automática activada: cada (\d+) s tras terminar cada captura, sin mostrar la web\./g,"Auto-update on: every $1 s after each capture finishes, without showing the website.","Actualització automàtica activada: cada $1 s en acabar cada captura, sense mostrar el web."],
+[/Sin cambios desde hace más de 2 minutos: recargo la web\./g,"No changes for over 2 minutes: reloading the website.","Sense canvis des de fa més de 2 minuts: recarrego el web."],
+[/Gana (<b>.*?<\/b>) por (\d+) puntos?/g,"$1 wins by $2","Guanya $1 per $2"],
+[/Va ganando (<b>.*?<\/b>) por (\d+) puntos?/g,"$1 leads by $2","$1 va guanyant per $2"],
+[/Empate a (\d+)/g,"Tied at $1","Empat a $1"],
 [/La web corrigió (\d+) jugadas? y se han aplicado\./g,"The website corrected $1 plays and they were applied.","El web ha corregit $1 jugades i s'han aplicat."],
 [/La captura rápida no cuadra con los parciales de la web: repito la captura completa\./g,"The quick capture does not match the website's period scores: repeating the full capture.","La captura ràpida no quadra amb els parcials del web: repeteixo la captura completa."],
 [/Actualizado: (\d+) jugadas? nuevas? \(canastas y faltas\)\./g,"Updated: $1 new plays (baskets and fouls).","Actualitzat: $1 jugades noves (cistelles i faltes)."],
@@ -822,19 +829,25 @@ function nper(g,ps){return g.nper||(Math.max.apply(null,ps.concat([0]))>4?8:4)}
 var BID=0,ABB=[],beatMem={},beatT={},beatG='';var LAB=null;function lb(p){return LAB&&LAB[p-1]||"P"+p}
 function pcells(get,N,cp){var c=N<=5?N:4,h="<div class='pg' style='grid-template-columns:repeat("+c+",1fr)'>";for(var p=1;p<=N;p++){var v=get(p);h+="<div class='pc"+(p===cp?" cur":"")+"'><span>"+lb(p)+"</span><b>"+(v===undefined?"<i>—</i>":v)+"</b></div>"}return h+"</div>"}
 function pgrid(T,N,gets,cp){
-  var ov=0;for(var q=1;q<=N;q++)if(/^PR/i.test(lb(q)))ov=1;
-  var C=N+(ov?0:1),h="<div class='pt' style='--n:"+C+"'><span></span>";
-  for(var p=1;p<=C;p++)h+="<span class='ph'>"+(p<=N?lb(p):"PR")+"</span>";
+  /* Solo hay columna de prórroga (PR) si el partido la tiene: ya viene en las etiquetas (N). */
+  var C=N,h="<div class='pt' style='--n:"+C+"'><span></span>";
+  for(var p=1;p<=C;p++)h+="<span class='ph'>"+lb(p)+"</span>";
   [0,1].forEach(function(i){var sg=(ABB[i]&&String(ABB[i]).length<=5)?ABB[i]:ini(T[i]);
     h+="<span class='pa "+(i?"vc":"hc")+"'>"+esc(sg)+"</span>";
-    for(var p=1;p<=C;p++){var v=p<=N?gets[i](p):undefined;h+="<span class='pv"+(p===cp?" cur":"")+((v===undefined||v===null)?" em2":"")+"'>"+((v===undefined||v===null)?"—":v)+"</span>"}});
+    for(var p=1;p<=C;p++){var v=gets[i](p);h+="<span class='pv"+(p===cp?" cur":"")+((v===undefined||v===null)?" em2":"")+"'>"+((v===undefined||v===null)?"—":v)+"</span>"}});
   return h+"</div>"}
+var DIFFLIVE=false;
+function diffLine(T,tot){
+  var a=+tot[0]||0,b=+tot[1]||0,d=Math.abs(a-b),w=a>b?0:1;
+  if(!a&&!b)return"";
+  var t=d===0?"Empate a "+a:(DIFFLIVE?"Va ganando <b>"+esc(T[w])+"</b> por ":"Gana <b>"+esc(T[w])+"</b> por ")+d+(d===1?" punto":" puntos");
+  return"<div class='mu' style='text-align:center;margin-top:8px;font-size:1.02em'>"+t+"</div>"}
 function board(T,tot,N,gets,cp,sub,comp){T=fixT(T);CT=T;
   function bk(i){return BID?" data-k='"+BID+"_"+i+"'":""}
   var h="<div class='card'>"+(comp?"<div class='cmp'>"+esc(comp)+"</div>":"")+"<div class='bs'>"+crest(T[0],56,0)+"<div></div>"+crest(T[1],56,1)+"<b class='big hc'"+bk(0)+">"+cell(tot[0])+"</b><span class='dash'>–</span><b class='big vc'"+bk(1)+">"+cell(tot[1])+"</b>";
   h+="<div class='tn ed' onclick='editTeam(0)' title='Cambiar nombre'>"+esc(T[0])+"</div><div class='td'>"+esc(sub||"")+"</div><div class='tn ed' onclick='editTeam(1)' title='Cambiar nombre'>"+esc(T[1])+"</div></div>";
   if(T[1]==="Visitante"||T[0]==="Local")h+="<div class='mu np' style='text-align:center;margin-top:6px'>No se ha leído el nombre de algún equipo. Toca el nombre para escribirlo.</div>";
-  return h+((CR[nz(T[0])]&&CR[nz(T[1])])?"":"<div class='mu np' style='text-align:center;margin-top:6px'>Toca el círculo de cada equipo para añadir su escudo.</div>")+pgrid(T,N,gets,cp);
+  return h+((CR[nz(T[0])]&&CR[nz(T[1])])?"":"<div class='mu np' style='text-align:center;margin-top:6px'>Toca el círculo de cada equipo para añadir su escudo.</div>")+pgrid(T,N,gets,cp)+diffLine(T,tot);
 }
 function clockLine(g,mx,fin){
   if(fin)return"<div class='clk'>⏱ <b>Finalizado</b></div>";
@@ -935,6 +948,27 @@ function gapsOf(g,r){var o={};if(!g.hdr||!r||!r.pp)return o;
     var a=(r.pp[0][p]||0)+((r.ppU&&r.ppU[0][p])||0),b=(r.pp[1][p]||0)+((r.ppU&&r.ppU[1][p])||0);
     var d0=(m[0]||0)-a,d1=(m[1]||0)-b;if(d0>0||d1>0)o[p]=[Math.max(0,d0),Math.max(0,d1)]});
   return o}
+function diffChart(g,T){
+  var S=seqSorted(g).slice().reverse().filter(function(e){return!e.aux&&seqPts(e.a)>0&&seqTeam(g,e)<2});
+  if(S.length<2)return"";
+  var d=0,pts=[0],per=[],mx0=0,mx1=0,lastP=null;
+  S.forEach(function(e,i){var t=seqTeam(g,e),v=seqPts(e.a);d+=t===0?v:-v;pts.push(d);if(d>mx0)mx0=d;if(-d>mx1)mx1=-d;
+    if(e.p!==lastP){per.push({i:i,p:e.p});lastP=e.p}});
+  var W=320,H=120,pd=6,k=S.length,M=Math.max(3,mx0,mx1),mid=H/2;
+  function X(i){return pd+i*(W-2*pd)/k}
+  function Y(v){return mid-v*(mid-16)/M}
+  var line=pts.map(function(v,i){return X(i).toFixed(1)+","+Y(v).toFixed(1)}).join(" ");
+  var area=X(0).toFixed(1)+","+mid+" "+line+" "+X(k).toFixed(1)+","+mid;
+  var sg=[0,1].map(function(i){return(ABB[i]&&String(ABB[i]).length<=5)?ABB[i]:ini(T[i])});
+  var svg="<svg viewBox='0 0 "+W+" "+H+"' style='width:100%;height:auto;display:block' role='img' aria-label='Diferencia de puntos'>"
+   +"<defs><clipPath id='dcu'><rect x='0' y='0' width='"+W+"' height='"+mid+"'/></clipPath><clipPath id='dcd'><rect x='0' y='"+mid+"' width='"+W+"' height='"+mid+"'/></clipPath></defs>"
+   +"<polygon points='"+area+"' fill='var(--ac)' opacity='.3' clip-path='url(#dcu)'/><polygon points='"+area+"' fill='var(--ax)' opacity='.3' clip-path='url(#dcd)'/>"
+   +per.slice(1).map(function(q){var x=X(q.i).toFixed(1);return"<line x1='"+x+"' y1='14' x2='"+x+"' y2='"+(H-4)+"' stroke='currentColor' opacity='.25' stroke-dasharray='3 3'/>"}).join("")
+   +per.map(function(q){return"<text x='"+(X(q.i)+2).toFixed(1)+"' y='"+(H-4)+"' font-size='8' fill='currentColor' opacity='.6'>"+esc(lb(q.p))+"</text>"}).join("")
+   +"<line x1='"+pd+"' y1='"+mid+"' x2='"+(W-pd)+"' y2='"+mid+"' stroke='currentColor' opacity='.45'/>"
+   +"<polyline points='"+line+"' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linejoin='round'/>"
+   +"<text x='"+pd+"' y='10' font-size='9' font-weight='700' fill='var(--ac)'>▲ "+esc(sg[0])+"</text><text x='"+pd+"' y='"+(H-14)+"' font-size='9' font-weight='700' fill='var(--ax)'>▼ "+esc(sg[1])+"</text></svg>";
+  return"<div class='card'><b>Diferencia de puntos</b>"+svg+"<div class='mu' style='text-align:center'>Máxima ventaja: "+esc(T[0])+" +"+mx0+" · "+esc(T[1])+" +"+mx1+"</div><div class='mu' style='text-align:center'>Según las jugadas guardadas con puntos atribuidos.</div></div>"}
 function lastPlay(g,T){
   if(g.kind==="resumen")return"";
   var S=seqAll(g),G=gapsOf(g,CURR),gp=Object.keys(G).map(Number);
@@ -969,15 +1003,16 @@ setInterval(function(){
 
 function game(g){LAB=g.labels||null;BID=g.id;ABB=g.abbr||[];
   var r=CURR=calc(g),T=fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"]);
-  var N=nper(g,r.per),mx=r.per.length?r.per[r.per.length-1]:0,cp=(mx&&!g.markers[mx])?mx:0,fin=!!(g.fin||(N&&mx>=N&&g.markers[mx]));if(fin)cp=0;
+  var N=nper(g,r.per),mx=r.per.length?r.per[r.per.length-1]:0,cp=(mx&&!g.markers[mx])?mx:0,fin=!!(g.fin||(N&&mx>=N&&g.markers[mx]));if(fin)cp=0;DIFFLIVE=!fin;
   var gets=[0,1].map(function(i){return function(p){return periodScore(g,r,i,p)}});
   var h="<div class='pr'>"+ball(28)+" Partidos FCBQ</div>";
   if(rep)h+=topbar();
-  else h+="<div class='row np' style='justify-content:space-between'><button onclick='goHome()'>← Partidos</button><button onclick='openFav()'>★ Favoritos</button></div><div class='row np'><button onclick='verWebGame()'>Web</button><button class='p' onclick='actualizar()'>Actualizar</button><button"+(autoOn&&autoGid===g.id?" class='p'":"")+" onclick='autoToggle()'>Auto 10 s"+(autoOn&&autoGid===g.id?": sí":"")+"</button></div>"+(g.url?"":"<div class='mu np'>Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».</div>");
+  else h+="<div class='row np' style='justify-content:space-between'><button onclick='goHome()'>← Partidos</button><button onclick='openFav()'>★ Favoritos</button></div><div class='row np'><button onclick='verWebGame()'>Web</button><button class='p' onclick='actualizar()'>Actualizar</button><button"+(autoOn&&autoGid===g.id?" class='p'":"")+" onclick='autoToggle()'>Auto "+(cfg.auto||10)+" s"+(autoOn&&autoGid===g.id?": sí":"")+"</button></div>"+(g.url?"":"<div class='mu np'>Este partido aún no tiene enlace. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».</div>");
   h+=board(T,r.shown,N,gets,cp,g.date,g.comp)+clockLine(g,mx,fin);
   h+="<div class='mu'>Última actualización: "+fmt(g.updated)+(g.claimed!=null?" · jugadas leídas "+g.parsed+" de "+g.claimed:"")+agoHtml(g)+"</div></div>";
   if(!rep)h+=lastPlay(g,T);
   h+=cmpBlock(g,r,T);
+  if(!r.noPlays)h+=diffChart(g,T);
   var rv=(!r.noPlays&&vPg===g.id&&vP>0&&r.per.indexOf(vP)>=0)?calc(g,vP,r):null;
   if(!rep&&!r.noPlays&&r.per.length>1)h+=perSel(g,r,rv);
   [0,1].forEach(function(i){h+="<h2>"+crest(T[i],24,undefined,1)+esc(T[i])+(rv?" · "+lb(vP)+" · "+rv.tot[i]+" pts":"")+"</h2>"+(rv?tbl(rv.pl[i],rv.hasMin,rv.noMk,rv.una[i]):tbl(r.pl[i],r.hasMin,r.noMk,r.una[i]))});
@@ -1185,7 +1220,7 @@ function gameImp(g){LAB=null;ABB=[];
   var T=g.teams,ps=Object.keys(g.per).map(Number),N=nper(g,ps);
   var gets=[0,1].map(function(i){return function(p){return g.per[p]?g.per[p][i]:undefined}});
   var h="<div class='pr'>"+ball(28)+" Partidos FCBQ</div>"+topbar()+"<div class='wa'>Resumen importado: no tiene jugadas y no se puede verificar con la cronología.</div>";
-  h+=board(T,g.tot,N,gets,g.live||0,g.date)+won(gets,N,g.live||0);
+  DIFFLIVE=false;h+=board(T,g.tot,N,gets,g.live||0,g.date)+won(gets,N,g.live||0);
   h+="<div class='mu'>Importado "+fmt(g.updated)+"</div>";
   g.warn.forEach(function(w){h+="<div class='wa'>⚠ "+esc(w)+"</div>"});h+="</div>";
   [0,1].forEach(function(i){h+="<h2>"+crest(T[i],24,undefined,1)+esc(T[i])+"</h2>"+(g.pl[i].length?timp(g.pl[i]):"<p class='mu'>Sin jugadores.</p>")});
@@ -1571,8 +1606,7 @@ function wCapture(){
   if(!Wshown&&!Wquiet)wShow();
   var id=++Wcap,want=Wwant;Wwant="";
   var g0=games.find(function(x){return x.id===cur}),noCr=!!(g0&&g0.teams&&g0.teams.length===2&&CR[nz(g0.teams[0])]&&CR[nz(g0.teams[1])]);
-  var anc=[];
-  try{if(g0&&g0.kind!=="resumen"&&g0.capOk&&(g0.incN||0)<6&&!want&&!g0.seqNoClk&&g0.seq&&g0.seq.length>=6&&!isFin(g0))anc=seqSorted(g0).slice(0,5).map(function(e){return{n:e.n,a:e.a,c:cl2(e.c)}})}catch(e){anc=[]}
+  var anc=[]; /* captura siempre completa: sin captura rápida */
   CAPANC=anc[0]||null;
   wExec("window.__fcbqAnc="+JSON.stringify(anc)+";window.__fcbqNoCr="+(noCr?1:0)+";window.__fcbqTab="+JSON.stringify(savedTab())+";window.__fcbqTabR="+JSON.stringify(savedTab("r"))+";if(window.__fcbq){window.__fcbq.want="+JSON.stringify(want)+";window.__fcbq.cap();'ok'}else{'none'}",function(r){
     if(id!==Wcap)return;
@@ -1615,7 +1649,7 @@ function wRead2(id){
     capInfo="ancho de página "+(p[1]||"?")+", texto por "+(p[2]||"?")+", cabecera "+(p[3]||"?")+", "+Math.round(n/1000)+" mil caracteres";
     function next(tries){
       if(id!==Wcap)return;
-      if(i>=n){var v=got.join("");wExec("window.__fcbq.cr||''",function(rc){var L=null;try{L=JSON.parse((rc&&rc[0])||"null")}catch(e){}Wbusy=false;Wcap=0;wHide();var g1=games.find(function(x){return x.id===cur}),u0=g1&&g1.updated;var okc=true;if(incv)okc=incGot(v,url);else wGot(v,url);var g2=games.find(function(x){return x.id===cur});autoNext(okc&&!!(g2&&g2.updated!==u0));setTimeout(function(){crestsFrom(L)},400)},6000);return}
+      if(i>=n){var v=got.join("");wExec("window.__fcbq.cr||''",function(rc){var L=null;try{L=JSON.parse((rc&&rc[0])||"null")}catch(e){}Wbusy=false;Wcap=0;wHide();var g1=games.find(function(x){return x.id===cur}),u0=g1&&g1.updated;var okc=true;if(incv)okc=incGot(v,url);else wGot(v,url);autoSeen(v);var g2=games.find(function(x){return x.id===cur});autoNext(okc&&!!(g2&&g2.updated!==u0));setTimeout(function(){crestsFrom(L)},400)},6000);return}
       wExec("window.__fcbq.txt.substr("+i+","+CH+")",function(r2){
         if(id!==Wcap)return;
         if(!r2||typeof r2[0]!=="string"){
@@ -1727,17 +1761,19 @@ function actualizar(want,quiet){
 }
 
 /* Actualización automática: repite «Actualizar» 10 s después de acabar cada captura */
-var AUTO_MS=10000,autoOn=false,autoGid=null,autoTm=null,autoWd=null,autoErr=0;
+var autoOn=false,autoGid=null,autoTm=null,autoWd=null,autoErr=0,autoHash="",autoChg=0,STALE_MS=120000;
+function autoMs(){return(cfg.auto>=5?cfg.auto:10)*1000}
+function autoSeen(v){if(!autoOn)return;var h=0,t=String(v||"");for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;h=h+"|"+t.length;if(h!==autoHash){autoHash=h;autoChg=Date.now()}}
 function isFin(g){try{var r=calc(g),N=nper(g,r.per),mx=r.per.length?r.per[r.per.length-1]:0;return!!(g.fin||(N&&mx>=N&&g.markers[mx]))}catch(e){return!!(g&&g.fin)}}
 function autoClear(){if(autoTm){clearTimeout(autoTm);autoTm=null}if(autoWd){clearTimeout(autoWd);autoWd=null}}
-function autoStop(m){autoOn=false;autoGid=null;autoErr=0;autoClear();if(m)msg=m;render()}
+function autoStop(m){autoOn=false;autoGid=null;autoErr=0;autoClear();wakeSync();if(m)msg=m;render()}
 function autoToggle(){
   if(autoOn){autoStop("Actualización automática desactivada.");return}
   var g=games.find(function(x){return x.id===cur});if(!g)return;
   if(!iab()){noIab();return}
   if(!g.url){msg="Este partido no tiene enlace guardado. Pulsa «Web», abre el partido y su pestaña «Jugada a jugada», y pulsa «Capturar».";render();return}
-  autoOn=true;autoGid=cur;autoErr=0;
-  msg="Actualización automática activada: cada 10 s tras terminar cada captura, sin mostrar la web.";render();
+  autoOn=true;autoGid=cur;autoErr=0;autoHash="";autoChg=Date.now();wakeSync();
+  msg="Actualización automática activada: cada "+(autoMs()/1000)+" s tras terminar cada captura, sin mostrar la web.";render();
   autoTick();
 }
 function autoNext(ok){
@@ -1747,17 +1783,35 @@ function autoNext(ok){
   if(!g||cur!==autoGid){autoStop();return}
   if(ok)autoErr=0;else if(++autoErr>=3){autoStop("Actualización automática detenida tras tres fallos seguidos. Si tu móvil no deja capturar con la web oculta, usa «Actualizar».");return}
   if(isFin(g)){autoStop("Partido finalizado: actualización automática detenida.");return}
-  autoTm=setTimeout(autoTick,AUTO_MS);
+  if(autoChg&&Date.now()-autoChg>STALE_MS&&g.url&&W){
+    /* Más de 2 minutos sin ningún cambio en lo capturado: se recarga la web */
+    autoChg=Date.now();Wbusy=true;msg="Sin cambios desde hace más de 2 minutos: recargo la web.";render();
+    var fin=false,go=function(){if(fin)return;fin=true;Wbusy=false;if(autoTm)clearTimeout(autoTm);autoTm=setTimeout(autoTick,autoMs())};
+    autoTm=setTimeout(go,30000);wNav(g.url,function(){setTimeout(go,1500)});return}
+  autoTm=setTimeout(autoTick,autoMs());
 }
 function autoTick(){
   autoTm=null;
   if(!autoOn)return;
   if(cur!==autoGid){autoStop();return}
-  if(document.hidden||Wbusy){autoTm=setTimeout(autoTick,2000);return}
+  if(Wshown)autoChg=Date.now();
+  if(document.hidden||Wbusy||Wshown){autoTm=setTimeout(autoTick,2000);return}
   actualizar("",true);
   if(autoWd)clearTimeout(autoWd);
   autoWd=setTimeout(function(){autoWd=null;if(autoOn&&!autoTm)autoNext(false)},170000);
 }
+
+/* Pantalla encendida: mientras hay «Auto» activo o un partido abierto */
+var WL=null;
+function wakeSync(){
+  try{
+    var want=cfg.wake!==0&&!document.hidden&&(autoOn||(cur&&!setv&&!favv));
+    if(want&&!WL&&navigator.wakeLock){WL="pend";navigator.wakeLock.request("screen").then(function(l){if(WL==="pend"){WL=l;l.addEventListener("release",function(){if(WL===l)WL=null})}else l.release()},function(){WL=null})}
+    else if(!want&&WL&&WL!=="pend"){var l=WL;WL=null;l.release()}
+    else if(!want&&WL==="pend")WL=null;
+  }catch(e){WL=null}
+}
+setInterval(wakeSync,3000);document.addEventListener("visibilitychange",wakeSync);
 
 /* Tarjetas de la interfaz */
 function webHome(){
