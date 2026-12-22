@@ -52,7 +52,7 @@ summary{font-weight:700;cursor:pointer}.pr{display:none}
 .pal{display:flex;align-items:center;gap:10px;border:2px solid var(--bd);border-radius:14px;padding:8px 10px;margin:8px 0;cursor:pointer}.pal.on{border-color:var(--ac)}.pal b{flex:1}.pw{display:flex}.pw i{display:block;width:22px;height:22px;border-radius:50%;border:2px solid var(--card);margin-left:-6px}.pw i:first-child{margin-left:0}
 .pf{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.pf button{min-width:52px}
 tr.ck{cursor:pointer}tr.ck:active{background:var(--soft)}.pcd>td{padding:0!important;border:0!important}.pcard{background:var(--soft);border-left:4px solid var(--ax);border-radius:10px;padding:8px 10px;margin:4px 0 8px;text-align:left}.pcard table{margin:0 0 8px}.pcard tr.tt2 td{font-weight:800}.pl{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--bd);font-size:.85rem}
-.sg{margin-left:6px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.sg .sx{background:var(--ax);color:var(--axt);border-radius:6px;padding:0 5px}
+.sg{display:inline-block;margin-left:6px;background:var(--hc);color:var(--card);font-weight:800;border-radius:6px;padding:0 7px;font-variant-numeric:tabular-nums;white-space:nowrap}.sg.v{background:var(--vc)}.sg.n{background:var(--mu)}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{--bg:#fff;--card:#fff;--soft:#fff;--tx:#000;--mu:#444;--bd:#999;--wa:#7a3b00;--hc:#0b6e63;--vc:#024c79;color-scheme:light}body{background:#fff}button,textarea,details,.np{display:none!important}.card{break-inside:avoid;background:#fff}main{padding:0}.pr{display:flex;align-items:center;gap:8px;background:var(--nv);color:var(--nvx);padding:8px 12px;border-radius:8px;font-weight:700;font-size:1.1rem;margin-bottom:8px}th{background:#e9eff4}}
 .ed{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}\n</style>
 <script>(function(){try{var c=JSON.parse(localStorage.getItem("fcbq_partidos_v1_cfg")||"null")||{},r=document.documentElement,m=c.mode||"auto";
@@ -245,7 +245,7 @@ var D={
 "Normal":["Normal","Normal"],"Grande":["Large","Gran"],"Muy grande":["Extra large","Molt gran"],"Vista previa":["Preview","Previsualització"],"Equipo A":["Team A","Equip A"],"Equipo B":["Team B","Equip B"],"Restaurar valores originales":["Restore defaults","Restaura els valors originals"],
 "Aviso":["Warning","Avís"],
 "Desde la web":["From the website","Des del web"],"Abrir la web":["Open the website","Obre el web"],"★ Favoritos":["★ Favourites","★ Preferits"],"Favoritos":["Favourites","Preferits"],
-"Última jugada":["Last play","Última jugada"],"Paleta de colores":["Colour palette","Paleta de colors"],"Elige una combinación o crea la tuya.":["Pick a combination or create your own.","Tria una combinació o crea la teva."],"Clásica naranja":["Classic orange","Clàssica taronja"],"Noche":["Night","Nit"],"Verde cancha":["Court green","Verd pista"],"Alto contraste":["High contrast","Alt contrast"],"Personalizada":["Custom","Personalitzada"],"Principal":["Main","Principal"],"Acento":["Accent","Accent"],"Puntos":["Points","Punts"],"Pulsa «Actualizar» para ver aquí la última jugada y el histórico.":["Tap “Update” to see the last play and the play history here.","Prem «Actualitza» per veure aquí l’última jugada i l’històric."],"Actualizar desde la web":["Update from the website","Actualitza des del web"],"Actualizar":["Update","Actualitza"],"Novedades":["Latest","Novetats"],"Diferencia de puntos":["Point difference","Diferència de punts"],"Según las jugadas guardadas con puntos atribuidos.":["Based on saved plays with attributed points.","Segons les jugades guardades amb punts atribuïts."],"Actualización automática":["Auto-update","Actualització automàtica"],"Tiempo de espera entre capturas (segundos), contado desde que acaba cada captura.":["Wait between captures (seconds), counted from the end of each capture.","Espera entre captures (segons), comptada des que acaba cada captura."],"Pantalla encendida":["Keep screen on","Pantalla encesa"],"Evita que el móvil apague la pantalla mientras sigues un partido o está activo «Auto».":["Stops the phone from turning the screen off while you follow a game or Auto is on.","Evita que el mòbil apagui la pantalla mentre segueixes un partit o «Auto» està actiu."],"Sí":["Yes","Sí"],"No":["No","No"],"Falta":["Foul","Falta"],"Canasta de 2":["2-pt basket","Cistella de 2"],"Triple":["3-pointer","Triple"],"Tiro libre":["Free throw","Tir lliure"],"Tiro fallado":["Missed shot","Tir fallat"],"Actualización automática activada: cada 10 s tras terminar cada captura, sin mostrar la web.":["Auto-update on: every 10 s after each capture finishes, without showing the website.","Actualització automàtica activada: cada 10 s en acabar cada captura, sense mostrar el web."],"Actualización automática desactivada.":["Auto-update off.","Actualització automàtica desactivada."],"Actualización automática detenida tras tres fallos seguidos. Si tu móvil no deja capturar con la web oculta, usa «Actualizar».":["Auto-update stopped after three failures in a row. If your phone can't capture with the website hidden, use Update.","Actualització automàtica aturada després de tres errors seguits. Si el teu mòbil no deixa capturar amb el web amagat, fes servir Actualitza."],"Partido finalizado: actualización automática detenida.":["Game finished: auto-update stopped.","Partit finalitzat: actualització automàtica aturada."],"Ver web":["View website","Veure el web"],
+"Última jugada":["Last play","Última jugada"],"Finalizado":["Final","Finalitzat"],"Partido finalizado.":["Game over.","Partit finalitzat."],"Paleta de colores":["Colour palette","Paleta de colors"],"Elige una combinación o crea la tuya.":["Pick a combination or create your own.","Tria una combinació o crea la teva."],"Clásica naranja":["Classic orange","Clàssica taronja"],"Noche":["Night","Nit"],"Verde cancha":["Court green","Verd pista"],"Alto contraste":["High contrast","Alt contrast"],"Personalizada":["Custom","Personalitzada"],"Principal":["Main","Principal"],"Acento":["Accent","Accent"],"Puntos":["Points","Punts"],"Pulsa «Actualizar» para ver aquí la última jugada y el histórico.":["Tap “Update” to see the last play and the play history here.","Prem «Actualitza» per veure aquí l’última jugada i l’històric."],"Actualizar desde la web":["Update from the website","Actualitza des del web"],"Actualizar":["Update","Actualitza"],"Novedades":["Latest","Novetats"],"Diferencia de puntos":["Point difference","Diferència de punts"],"Según las jugadas guardadas con puntos atribuidos.":["Based on saved plays with attributed points.","Segons les jugades guardades amb punts atribuïts."],"Actualización automática":["Auto-update","Actualització automàtica"],"Tiempo de espera entre capturas (segundos), contado desde que acaba cada captura.":["Wait between captures (seconds), counted from the end of each capture.","Espera entre captures (segons), comptada des que acaba cada captura."],"Pantalla encendida":["Keep screen on","Pantalla encesa"],"Evita que el móvil apague la pantalla mientras sigues un partido o está activo «Auto».":["Stops the phone from turning the screen off while you follow a game or Auto is on.","Evita que el mòbil apagui la pantalla mentre segueixes un partit o «Auto» està actiu."],"Sí":["Yes","Sí"],"No":["No","No"],"Falta":["Foul","Falta"],"Canasta de 2":["2-pt basket","Cistella de 2"],"Triple":["3-pointer","Triple"],"Tiro libre":["Free throw","Tir lliure"],"Tiro fallado":["Missed shot","Tir fallat"],"Actualización automática activada: cada 10 s tras terminar cada captura, sin mostrar la web.":["Auto-update on: every 10 s after each capture finishes, without showing the website.","Actualització automàtica activada: cada 10 s en acabar cada captura, sense mostrar el web."],"Actualización automática desactivada.":["Auto-update off.","Actualització automàtica desactivada."],"Actualización automática detenida tras tres fallos seguidos. Si tu móvil no deja capturar con la web oculta, usa «Actualizar».":["Auto-update stopped after three failures in a row. If your phone can't capture with the website hidden, use Update.","Actualització automàtica aturada després de tres errors seguits. Si el teu mòbil no deixa capturar amb el web amagat, fes servir Actualitza."],"Partido finalizado: actualización automática detenida.":["Game finished: auto-update stopped.","Partit finalitzat: actualització automàtica aturada."],"Ver web":["View website","Veure el web"],
 "Copiar texto capturado":["Copy captured text","Copia el text capturat"],"Guardar en favoritos":["Save to favourites","Desa als preferits"],"Guardar":["Save","Desa"],"Cancelar":["Cancel","Cancel·la"],"Sin favoritos":["No favourites","Cap preferit"],
 "Abrir la web de Bàsquet Català":["Open the Bàsquet Català website","Obre el web de Bàsquet Català"],
 "No hay texto que importar.":["There is no text to import.","No hi ha text per importar."],"No hay texto que guardar.":["There is no text to save.","No hi ha text per desar."],"No se pudo guardar en este navegador.":["Could not save in this browser.","No s'ha pogut desar en aquest navegador."],
@@ -416,7 +416,7 @@ function parse(text,hint){
   for(var i=st;i<end;i++){
     var m=kx(t[i]).match(FIN);if(m){per=mapp(m);continue}
     if(/^.+ · .+$/.test(t[i])&&!/^(temps mort|t[eè]cnica d.entrenador)\s·/i.test(t[i])&&!CLK.test(t[i])&&t[i+1]&&/^(p|pr)(\d+|nan) · \d+:\d+$/i.test(t[i+1])){o.parsed++;continue}
-    var sm=t[i].match(/^(\d+)-(\d+)$/);if(sm)SC.push([+sm[1],+sm[2]]);
+    var sm=t[i].match(/^(\d+)-(\d+)$/);if(sm&&!FIN.test(kx(t[i-1]||"")))SC.push([+sm[1],+sm[2]]);
     if(!isAct(t[i])){if(!noise(t[i])&&!seen[kx(t[i])]&&!(NOR&&t[i+1]&&isAct(t[i+1]))){seen[kx(t[i])]=1;o.unk.push(t[i])}continue}
     o.parsed++;
     var act=t[i],ka=kx(act),name=t[i-1],base=act.replace(/ \(.*\)$/,""),kind=PTS[kx(base)],pm=null,mp=act.match(/\((\d+)\s*pts/i);
@@ -873,7 +873,7 @@ function board(T,tot,N,gets,cp,sub,comp){T=fixT(T);CT=T;var ck=CKH,fd=FD;CKH="";
   return h+((CR[nz(T[0])]&&CR[nz(T[1])])?"":"<div class='mu np' style='text-align:center;margin-top:6px'>Toca el círculo de cada equipo para añadir su escudo.</div>")+pgrid(T,N,gets,cp)+diffLine(T,tot);
 }
 function clockLine(g,mx,fin){
-  CKH="";if(fin)return"";
+  CKH="";if(fin){var t=calc(g).shown;if(g.fin||t[0]!==t[1]){CKH="<b>Finalizado</b>";return""}}
   var p=0;for(var k in (g.clk||{}))if(+k>p)p=+k;
   if(!p)p=mx;if(!p)return"";
   if(g.markers&&g.markers[p]){CKH="⏱ <b>"+lb(p)+" fin</b>";return""}
@@ -955,7 +955,26 @@ function setVP(p){var g=games.find(function(x){return x.id===cur});if(!g)return;
 function perSel(g,r,rv){var h="<div class='pf np'><button"+(rv?"":" class='p'")+" onclick='setVP(0)'>Total</button>";
   r.per.forEach(function(p){h+="<button"+(rv&&vP===p?" class='p'":"")+" onclick='setVP("+p+")'>"+lb(p)+"</button>"});
   return h+"</div>"}
-function seqScore(e){if(!e.s)return"";return"<span class='sg'><span"+(e.t===0?" class='sx'":"")+">"+e.s[0]+"</span> – <span"+(e.t===1?" class='sx'":"")+">"+e.s[1]+"</span></span>"}
+var RUN=null;
+/* Marcador tras cada canasta, sumando las jugadas en orden. La base de cada periodo son los parciales
+   de la web; si las jugadas de un periodo no suman lo que dice la web, no se calcula en ese periodo. */
+function runScores(g,r){
+  var out=new Map(),by={},base=[0,0];
+  seqSorted(g).reverse().forEach(function(e){if(!e.aux&&seqPts(e.a))(by[e.p]=by[e.p]||[]).push(e)});
+  var last=Math.max.apply(null,[0].concat(Object.keys(by).map(Number),Object.keys(g.hdr||{}).map(Number)));
+  for(var p=1;p<=last;p++){
+    var sum=[0,0],tmp=[],ok=true,h=g.hdr&&g.hdr[p];if(h&&!h[0]&&!h[1])h=null;
+    (by[p]||[]).forEach(function(e){var t=seqTeam(g,e);if(t>1){ok=false;return}sum[t]+=seqPts(e.a);tmp.push([e,[base[0]+sum[0],base[1]+sum[1]],t])});
+    if(h&&(sum[0]!==h[0]||sum[1]!==h[1]))ok=false;
+    if(ok)tmp.forEach(function(x){out.set(x[0],{s:x[1],t:x[2]})});
+    for(var i=0;i<2;i++)base[i]+=h?h[i]:sum[i]+((r&&r.ppU&&r.ppU[i][p])||0);
+    /* Sin parciales de la web, un periodo dudoso deja sin base fiable a los siguientes */
+    if(!ok&&!h)break}
+  return out}
+function seqScore(e){
+  var c=RUN&&RUN.get(e),s=e.s||(c&&c.s);if(!s)return"";
+  var t=e.s&&(e.t===0||e.t===1)?e.t:(c?c.t:null);
+  return"<span class='sg"+(t===1?" v":(t===0?"":" n"))+"'>"+s[0]+"-"+s[1]+"</span>"}
 function seqAct(e){if(e.aux)return"<span class='sa'><i class='ai'>"+(e.k==="to"?"⏸":"⚑")+"</i> <span>"+esc(e.a)+"</span></span>";var pt=seqPts(e.a);return"<span class='sa'>"+esc(e.a)+"</span>"+(pt?"<span class='sp'>+"+pt+"</span>":"")+seqScore(e)}
 function auxTeam(g,a){var tn=g.teams||[];if(!a.team)return 2;var k=nz(a.team);return k===nz(tn[0]||"")?0:(k===nz(tn[1]||"")?1:2)}
 /* Jugadas con tiempos muertos y técnicas de entrenador, como en la web (solo para mostrar; no se usan en las anclas de captura rápida) */
@@ -994,7 +1013,7 @@ function diffChart(g,T){
   return"<div class='card'><b>Diferencia de puntos</b>"+svg+"<div class='mu' style='text-align:center'>Máxima ventaja: "+esc(T[0])+" +"+mx0+" · "+esc(T[1])+" +"+mx1+"</div><div class='mu' style='text-align:center'>Según las jugadas guardadas con puntos atribuidos.</div></div>"}
 function lastPlay(g,T){
   if(g.kind==="resumen")return"";
-  var S=seqAll(g),G=gapsOf(g,CURR),gp=Object.keys(G).map(Number);
+  RUN=runScores(g,CURR);var S=seqAll(g),G=gapsOf(g,CURR),gp=Object.keys(G).map(Number);
   if(!S.length&&!gp.length)return Object.keys(g.ev||{}).length?"<div class='mu np' style='text-align:center'>Pulsa «Actualizar» para ver aquí la última jugada y el histórico.</div>":"";
   var open=hOpen===g.id,h;
   if(S.length){
@@ -1056,7 +1075,7 @@ function newFromText(v,url){
   v=fixMobile(v);var o=parse(v);
   if(!o.parsed){var R0=parseResum(v);if(R0){newFromResum(R0,url);return}}
   if(!o.parsed){msg=url?"No he encontrado jugadas en la página capturada. Abre la pestaña «Jugada a jugada» (o «Resum» si el partido ya terminó) y vuelve a pulsar «Capturar». Si sigue fallando, en Herramientas pulsa «Copiar texto capturado» y pégalo en el chat.":((/\|/.test(v)&&/PUNTOS|PARCIALES/i.test(v))?"Parece un resumen de IA: impórtalo en la sección «Importar resumen de IA».":"No he encontrado jugadas en el texto. Copia la página completa, con la pestaña «Jugada a jugada» abierta.");render();return}
-  var g={id:Date.now(),teams:[],abbr:[],roster:{},markers:{},ev:{},updated:null};merge(g,o,false);if(url)g.url=url;games.push(g);save();cur=g.id;if(url&&o.claimed)msg="Partido guardado. Leídas "+o.parsed+" de "+o.claimed+" jugadas"+(o.parsed<o.claimed&&capInfo?" ("+capInfo+")":"")+".";render();
+  var g={id:Date.now(),teams:[],abbr:[],roster:{},markers:{},ev:{},updated:null};merge(g,o,false);compFin(g,o);if(url)g.url=url;games.push(g);save();cur=g.id;if(url&&o.claimed)msg="Partido guardado. Leídas "+o.parsed+" de "+o.claimed+" jugadas"+(o.parsed<o.claimed&&capInfo?" ("+capInfo+")":"")+".";render();
 }
 function render(){BID=0;ABB=[];ONC={};var g=games.find(function(x){return x.id===cur});
   var htm=setv?settings():(favv?favsView():(g?(g.kind==="resumen"?gameImp(g):game(g)):(scr==="new"?newScr():(scr==="list"?listScr():menu()))));htm+=(msg?"<div class='wa'>"+esc(msg)+"</div>":"");document.getElementById("app").innerHTML=tr(htm);msg="";beatCheck();navH()}
@@ -1293,11 +1312,33 @@ function pasteText(v,rep,url){
   if(rep)g.news=null;else if(antes>0){var nl=evNews(g,bf);if(nl.length)g.news={at:Date.now(),l:nl.slice(-8)}}
   /* Si aun así algún parcial no cuadra con la web, nada de captura rápida: se vuelve a leer todo cada vez. */
   if(!rep&&g.kind!=="resumen"&&pdDiff(g)>0)g.capOk=0;
-  if(url)g.url=url;save();var d=nEv(g)-antes;
+  if(url)g.url=url;var acabado=compFin(g,o)||(url?checkStill(g,Date.now()):false);save();var d=nEv(g)-antes;
   var info=(url&&o.claimed)?" Leídas "+o.parsed+" de "+o.claimed+" jugadas"+(o.parsed<o.claimed&&capInfo?" ("+capInfo+")":"")+".":"";
   var corM=cor>0?"La web corrigió "+cor+(cor===1?" jugada":" jugadas")+" y se han aplicado.":"";
-  msg=(rep?"Jugadas sustituidas.":(d>0?"Actualizado: "+d+(d===1?" jugada nueva":" jugadas nuevas")+" (canastas y faltas)."+(corM?" "+corM:""):(corM||"Sin cambios: no hay jugadas nuevas respecto a lo guardado.")))+info;render();
+  msg=(rep?"Jugadas sustituidas.":(d>0?"Actualizado: "+d+(d===1?" jugada nueva":" jugadas nuevas")+" (canastas y faltas)."+(corM?" "+corM:""):(corM||"Sin cambios: no hay jugadas nuevas respecto a lo guardado.")))+info+(acabado?" Partido finalizado.":"");render();
 }
+/* Fin de partido cuando la web mantiene «Jugada a jugada»: último periodo, al menos 3 capturas sin
+   cambios y ha pasado el tiempo que quedaba en el reloj más un margen. Si luego llegan jugadas, se reabre. */
+var STILL_MARGIN=180000,STILL_N=3;
+function checkStill(g,now){
+  var r=calc(g),N=nper(g,r.per),p=r.per.length?r.per[r.per.length-1]:0;
+  for(var k in (g.clk||{}))if(+k>p)p=+k;
+  if(!N||p<N){g.still=null;return false}
+  var c=g.clk&&g.clk[p],rem=0;
+  if(c&&!(g.markers&&g.markers[p]))rem=g.cd===false?Math.max(0,plenOf(g,p)-c[1]):c[0];
+  var tot=r.shown||r.tot,sig=[nEv(g),(g.seq||[]).length,(g.sub||[]).length,p,rem,tot[0],tot[1]].join("|");
+  if(!g.still||g.still.sig!==sig)g.still={sig:sig,since:now,n:1};else g.still.n++;
+  if(N===4&&tot[0]===tot[1])return false; /* empate: queda prórroga */
+  if(g.still.n>=STILL_N&&now-g.still.since>=rem*1000+STILL_MARGIN){g.fin=true;return true}
+  return false}
+/* La web solo muestra la categoría y el grupo cuando el partido ha acabado. Como resguardo, solo vale
+   en el último periodo o prórroga y sin empate. */
+function compFin(g,o){
+  if(!o.comp)return false;
+  var r=calc(g),N=nper(g,r.per),p=r.per.length?r.per[r.per.length-1]:0,tot=r.shown||r.tot;
+  for(var k in (g.clk||{}))if(+k>p)p=+k;
+  if(!N||p<N||(N===4&&tot[0]===tot[1]))return false;
+  g.fin=true;return true}
 /* ===== Navegador integrado: abrir web, capturar y actualizar ===== */
 var FKEY=KEY+"_fav",UKEY=KEY+"_lasturl",HOME_URL="https://www.basquetcatala.cat/",favs=[],fsave=null,favv=false;
 var W=null,Wshown=false,Wready=false,Wq=[],Wpoll=null,Wbusy=false,Wurl="";
