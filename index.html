@@ -32,13 +32,18 @@ textarea{width:100%;min-height:120px;box-sizing:border-box;background:var(--card
 .big.beat{animation:beat .9s ease-in-out}
 @media (prefers-reduced-motion:reduce){.big.beat{animation:none}}
 .ai{font-style:normal}
-.jg{width:86%;box-sizing:border-box;margin:0 0 6px;padding:6px 10px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-left:4px solid var(--hc);line-height:1.45;font-size:.88rem;text-align:left;min-width:0}
-.jg.v{margin-left:14%;border-left:1px solid var(--bd);border-right:4px solid var(--vc);text-align:right}
-.jg.n{margin-left:7%;border-left:1px solid var(--bd);text-align:center}
-.jg.sc{background:var(--hl)}.jg .jt{font-size:.74rem;opacity:.75;font-variant-numeric:tabular-nums}
-.jg .jn,.jg .jd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.jg .jn{font-weight:700}
-.jg .jd{display:flex;align-items:center;gap:7px}.jg.v .jd{flex-direction:row-reverse}.jg.n .jd{justify-content:center}
-.jg .jd svg{flex:none}.jg .sp{margin:0 8px 0 0}.jg .jm{font-variant-numeric:tabular-nums}
+.jg{width:100%;box-sizing:border-box;margin:0;padding:6px 8px;display:flex;align-items:center;gap:6px;background:var(--card);color:var(--tx);border-bottom:1px solid var(--bd);border-left:5px solid #0b6e36;line-height:1.45;font-size:.88rem;text-align:left}
+.jg.v{flex-direction:row-reverse;border-left:0;border-right:5px solid #0a4fb3;text-align:right}
+.jg.n{border-left:0;text-align:center}
+.jg.sc{background:#e6f6ec;color:#1b2733}.jg.v.sc{background:#e8f0fd}.jg.n.sc{background:var(--hl);color:var(--tx)}
+.jg .ji{flex:1;min-width:0}.jg .jt{font-size:.74rem;opacity:.75;font-variant-numeric:tabular-nums}
+.jg .jn,.jg .jd span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.jg .jn{font-weight:800;font-size:.97rem}
+.jg .jd{display:flex;align-items:center;gap:6px}.jg.v .jd{flex-direction:row-reverse}.jg.n .jd{justify-content:center}
+.jg .jd svg{flex:none}
+.jg .js{flex:none;min-width:76px;text-align:center}.jg .sp{margin:0;background:#ffc334;color:#024c79;font-weight:800}
+.jg .jm{display:block;margin-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.jg .jm span{font-size:.88rem;color:#5c6670}.jg .jm b{font-size:1.35rem;font-weight:800;color:#0b6e36}.jg.v .jm b{color:#0a4fb3}
+.jg .js .mu{display:block;font-size:.68rem;color:#5c6670;line-height:1.2}
 .lp .jg{margin-top:6px;margin-bottom:0}
 .hr.gp .sa{font-style:italic}
 .clk{text-align:center;margin-top:10px;font-size:.95rem}.ckc{font-size:.95rem;white-space:nowrap}.fd{display:inline-flex;gap:4px;align-items:center;justify-content:center}.fd i{width:10px;height:10px;border-radius:50%;display:inline-block}.fg{background:var(--mu);opacity:.3}.fo{background:#f08a24}.fr{background:#d92d20}.fx{font-size:.75rem;color:var(--mu)}.pc i{color:var(--mu);font-style:normal;font-weight:400}
@@ -1024,10 +1029,10 @@ function playKind(e){
 function playCard(g,e,T,t){
   var pk=playKind(e),pt=e.aux?0:seqPts(e.a),mk="";
   if(pt){var c=RUN&&RUN.get(e),sc=e.s||(c&&c.s),w=e.s&&(e.t===0||e.t===1)?e.t:(c?c.t:null);
-    if(sc)mk="<span class='jm'>"+(w===0?"<b>"+sc[0]+"</b>":"<span>"+sc[0]+"</span>")+" – "+(w===1?"<b>"+sc[1]+"</b>":"<span>"+sc[1]+"</span>")+"</span>"}
+    if(sc)mk="<span class='jm'>"+(w===0?"<b>"+sc[0]+"</b>":"<span>"+sc[0]+"</span>")+" <span>–</span> "+(w===1?"<b>"+sc[1]+"</b>":"<span>"+sc[1]+"</span>")+"</span>"}
   var who;if(e.aux)who=t<2?esc(T[t]):"";else{var ro=g.roster&&g.roster[e.n],dz=(ro&&ro.dorsal)||e.d;who=(dz?esc(dz)+" · ":"")+esc(nomTxt(e.n))}
-  return"<div class='jg"+(t===1?" v":(t===0?"":" n"))+(pt?" sc":"")+"'><div class='jt'>"+lb(e.p)+(e.c!=null?": "+cl2(e.c):"")+"</div>"+(who?"<div class='jn'>"+who+"</div>":"")
-    +"<div class='jd'>"+pk[0]+"<span><span>"+esc(pk[1])+"</span>"+(pk[2]?" <span style='font-size:.76rem;opacity:.8'>"+esc(pk[2])+"</span>":"")+"</span></div>"+(pt?"<div><span class='sp'>+"+pt+"</span>"+mk+"</div>":"")+"</div>"}
+  return"<div class='jg"+(t===1?" v":(t===0?"":" n"))+(pt?" sc":"")+"'><div class='ji'><div class='jt'>"+lb(e.p)+(e.c!=null?": "+cl2(e.c):"")+"</div>"+(who?"<div class='jn'>"+who+"</div>":"")
+    +"<div class='jd'>"+pk[0]+"<span><span>"+esc(pk[1])+"</span>"+(pk[2]?" <span style='font-size:.76rem;opacity:.8'>"+esc(pk[2])+"</span>":"")+"</span></div></div>"+(pt?"<div class='js'><span class='sp'>+"+pt+"</span>"+mk+"</div>":"")+"</div>"}
 function auxTeam(g,a){var tn=g.teams||[];if(!a.team)return 2;var k=nz(a.team);return k===nz(tn[0]||"")?0:(k===nz(tn[1]||"")?1:2)}
 /* Jugadas con tiempos muertos y técnicas de entrenador, como en la web (solo para mostrar; no se usan en las anclas de captura rápida) */
 function seqAll(g){
@@ -1084,7 +1089,7 @@ function lastPlay(g,T){
       h+="<div class='hp'>"+(done?icFlag().replace("width='30' height='30'","width='20' height='20' style='vertical-align:-5px'")+" ":"")+lb(p)+(done&&okT?" · "+tot[0]+" – "+tot[1]:"")+"</div>";
       (by[p]||[]).forEach(function(x){h+=playCard(g,x,T,x.aux?x.t:seqTeam(g,x))});
       var gg=G[p];
-      if(gg)[0,1].forEach(function(i){if(gg[i]>0)h+="<div class='jg sc"+(i===1?" v":"")+"'><div class='jt'>"+lb(p)+"</div><div class='jn'>"+esc(T[i])+"</div><div class='jd'>"+icBox("#8a929c","<text x='19' y='28' text-anchor='middle' font-size='24' font-weight='700' fill='#fff'>?</text>")+"<span>Sin detalle</span></div><div><span class='sp'>+"+gg[i]+"</span><span class='mu'>puntos sin atribuir</span></div></div>"})});
+      if(gg)[0,1].forEach(function(i){if(gg[i]>0)h+="<div class='jg sc"+(i===1?" v":"")+"'><div class='ji'><div class='jt'>"+lb(p)+"</div><div class='jn'>"+esc(T[i])+"</div><div class='jd'>"+icBox("#8a929c","<text x='19' y='28' text-anchor='middle' font-size='24' font-weight='700' fill='#fff'>?</text>")+"<span>Sin detalle</span></div></div><div class='js'><span class='sp'>+"+gg[i]+"</span><span class='mu'>puntos sin atribuir</span></div></div>"})});
     var nPl=S.filter(function(x){return!x.aux}).length;
     h+="<div class='mu' style='padding:8px 14px'>"+nPl+" jugadas guardadas"+(g.seqNoClk?" · "+g.seqNoClk+" sin minuto en la última captura (no se muestran)":"")+"</div></div>"}
   return h+"</div>"}
