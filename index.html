@@ -970,9 +970,27 @@ function setVP(p){var g=games.find(function(x){return x.id===cur});if(!g)return;
 function perSel(g,r,rv){var h="<div class='pf np'><button"+(rv?"":" class='p'")+" onclick='setVP(0)'>Total</button>";
   r.per.forEach(function(p){h+="<button"+(rv&&vP===p?" class='p'":"")+" onclick='setVP("+p+")'>"+lb(p)+"</button>"});
   return h+"</div>"}
+/* Respaldo solo para partidos guardados sin el marcador de la web */
+var RUN=null;
+function runScores(g,r){
+  var out=new Map(),by={},base=[0,0],dud=false;
+  seqSorted(g).reverse().forEach(function(e){if(!e.aux&&seqPts(e.a))(by[e.p]=by[e.p]||[]).push(e)});
+  var last=Math.max.apply(null,[0].concat(Object.keys(by).map(Number),Object.keys(g.hdr||{}).map(Number)));
+  for(var p=1;p<=last;p++){
+    var sum=[0,0],cur=base.slice(),tmp=[],ok=true,h=g.hdr&&g.hdr[p];if(h&&!h[0]&&!h[1])h=null;
+    (by[p]||[]).forEach(function(e){var t=seqTeam(g,e);if(t>1){ok=false;return}var n=seqPts(e.a);sum[t]+=n;cur[t]+=n;
+      if(e.s)cur=[+e.s[0],+e.s[1]];
+      tmp.push([e,cur.slice(),t])});
+    if(h&&(sum[0]!==h[0]||sum[1]!==h[1]))ok=false;
+    /* Si el periodo no cuadra se muestra igualmente el marcador, marcado como aproximado */
+    tmp.forEach(function(x){out.set(x[0],{s:x[1],t:x[2],ap:dud||!ok})});
+    for(var i=0;i<2;i++)base[i]=h?base[i]+h[i]:cur[i]+((r&&r.ppU&&r.ppU[i][p])||0);
+    /* Sin parciales de la web, un periodo dudoso deja sin base fiable a los siguientes */
+    if(h)dud=false;else if(!ok)dud=true}
+  return out}
 function seqScore(e){
-  if(!e.s)return"";var g=games.find(function(x){return x.id===cur}),t=g?seqTeam(g,e):2;
-  return"<span class='sg"+(t===1?" v":(t===0?"":" n"))+"'>"+e.s[0]+"-"+e.s[1]+"</span>"}
+  var c=RUN&&RUN.get(e),sv=e.s||(c&&c.s);if(!sv)return"";var g=games.find(function(x){return x.id===cur}),t=g?seqTeam(g,e):2;
+  return"<span class='sg"+(t===1?" v":(t===0?"":" n"))+"'>"+(!e.s&&c.ap?"≈ ":"")+sv[0]+"-"+sv[1]+"</span>"}
 function seqAct(e){if(e.aux)return"<span class='sa'><i class='ai'>"+(e.k==="to"?"⏸":"⚑")+"</i> <span>"+esc(e.a)+"</span></span>";var pt=seqPts(e.a);return"<span class='sa'>"+esc(e.a)+"</span>"+(pt?"<span class='sp'>+"+pt+"</span>":"")+seqScore(e)}
 /* Diseño de las jugadas: icono por tipo, local a la izquierda y visitante a la derecha */
 function nomTxt(n){if(!n||n!==n.toUpperCase())return n||"";
@@ -1012,8 +1030,8 @@ function playKind(e){
   return[icBox("#8a929c",icC(20,20,5)),e.a]}
 function playCard(g,e,T,t){
   var pk=playKind(e),pt=e.aux?0:seqPts(e.a),mk="";
-  if(pt){var sc=e.s,w=t;
-    if(sc)mk="<span class='jm'>"+(w===0?"<b>"+sc[0]+"</b>":"<span>"+sc[0]+"</span>")+" <span>–</span> "+(w===1?"<b>"+sc[1]+"</b>":"<span>"+sc[1]+"</span>")+"</span>"}
+  if(pt){var c=RUN&&RUN.get(e),sc=e.s||(c&&c.s),w=e.s?t:(c?c.t:t);
+    if(sc)mk="<span class='jm'>"+(!e.s&&c&&c.ap?"<span>≈</span> ":"")+(w===0?"<b>"+sc[0]+"</b>":"<span>"+sc[0]+"</span>")+" <span>–</span> "+(w===1?"<b>"+sc[1]+"</b>":"<span>"+sc[1]+"</span>")+"</span>"}
   var who;if(e.aux)who=t<2?esc(T[t]):"";else{var ro=g.roster&&g.roster[e.n],dz=(ro&&ro.dorsal)||e.d;who=(dz?esc(dz)+" · ":"")+esc(nomTxt(e.n))}
   return"<div class='jg"+(t===1?" v":(t===0?"":" n"))+(pt?" sc":"")+"'><div class='ji'><div class='jt'>"+lb(e.p)+(e.c!=null?": "+cl2(e.c):"")+"</div>"+(who?"<div class='jn'>"+who+"</div>":"")
     +"<div class='jd'>"+pk[0]+"<span><span>"+esc(pk[1])+"</span>"+(pk[2]?" <span style='font-size:.76rem;opacity:.8'>"+esc(pk[2])+"</span>":"")+"</span></div></div>"+(pt?"<div class='js'><span class='sp'>+"+pt+"</span>"+mk+"</div>":"")+"</div>"}
@@ -1054,7 +1072,7 @@ function diffChart(g,T){
   return"<div class='card'><b>Diferencia de puntos</b>"+svg+"<div class='mu' style='text-align:center'>Máxima ventaja: "+esc(T[0])+" +"+mx0+" · "+esc(T[1])+" +"+mx1+"</div><div class='mu' style='text-align:center'>Según las jugadas guardadas con puntos atribuidos.</div></div>"}
 function lastPlay(g,T){
   if(g.kind==="resumen")return"";
-  var S=seqAll(g),G=gapsOf(g,CURR),gp=Object.keys(G).map(Number);
+  RUN=runScores(g,CURR);var S=seqAll(g),G=gapsOf(g,CURR),gp=Object.keys(G).map(Number);
   if(!S.length&&!gp.length)return Object.keys(g.ev||{}).length?"<div class='mu np' style='text-align:center'>Pulsa «Actualizar» para ver aquí la última jugada y el histórico.</div>":"";
   var open=hOpen===g.id,h;
   if(S.length){
