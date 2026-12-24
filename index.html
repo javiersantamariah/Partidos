@@ -336,6 +336,16 @@ var GEN=/^[^(]+? (anotat|fallat) \(\d+ pts, \d+\/\d+ t([123])\)/;
 var BADN=/^(\d+|(p|pr)(\d+|nan)|\d+:\d+|\d+\s*[·\-–—]\s*\d+|(p|pr)(\d+|nan)\s*·\s*\d+:\d+)$/i;
 var GENF=/\(\d+\s*fc\)\s*$/;
 function isAct(l){var k=kx(l);return(ACT.test(k)||GEN.test(k)||GENF.test(k))&&l!==l.toUpperCase()}
+function evAdd(ev,p,name,act,tm,dr){
+  var ka=kx(act),base=act.replace(/ \(.*\)$/,""),kind=PTS[kx(base)],gm=ka.match(GEN),fc=null,mp=act.match(/\((\d+)\s*pts/i);
+  if(!kind&&gm&&gm[1]==="anotat")kind={"1":"tl","2":"t2","3":"t3"}[gm[2]];
+  if(!kind){if(/^(tir .*|mat) fallat/.test(ka)||(gm&&gm[1]==="fallat"))kind="m";
+    else if((/^falta\b/.test(ka)&&!/rebuda/.test(ka))||GENF.test(ka)){kind="f";var m2=act.match(/\((\d+)\s*fc\)/i);if(m2)fc=+m2[1];else if(/per|atac/.test(ka))return null}else return null}
+  var sig=p+"|"+name+"|"+(kind==="f"?act:base),x=ev[sig];
+  if(!x)x=ev[sig]={per:p,name:name,kind:kind,n:0,fc:fc,ftype:/t[eè]cnica/.test(ka)?"technical":null,pm:null,tm:tm,d:dr};else if(!x.d&&dr)x.d=dr;
+  if(kind==="m"&&x.mk==null)x.mk=gm?+gm[2]:(/^tir lliure/.test(ka)?1:(/^tir de 3/.test(ka)?3:2));
+  if(mp&&(x.pm===null||+mp[1]>x.pm))x.pm=+mp[1];
+  x.n++;return{sig:sig,kind:kind}}
 function parse(text,hint){
   var t=text.split(/\r?\n/).map(function(s){return s.replace(/[\u00a0\u2007\u202f\u200b\ufeff]/g," ").replace(/[’‘´`]/g,"'").replace(/[•∙⋅]/g,"·").replace(/\s+/g," ").trim()}).filter(Boolean);
   var o={teams:[],roster:{},markers:{},ev:{},aux:[],claimed:null,parsed:0,date:null,abbr:[],unk:[]};
@@ -399,8 +409,8 @@ function parse(text,hint){
   function pOf(m){return /^pr$/i.test(m[1])?RG+ +m[2]:+m[2]}
   for(var i=st;i<end;i++){var m=t[i].match(CLK),tk=null;
     if(m)tk={i:i,e:i,p:pOf(m),c:+m[3]*60+ +m[4],k:1};
-    else if((m=t[i].match(PLB))){var m2=(t[i+1]||"").match(TIME);if(m2)tk={i:i,e:i+1,p:pOf(m),c:+m2[1]*60+ +m2[2],k:2}}
-    if(tk){TK[tk.i]=tk;TE[tk.e]=tk;CL.push(tk);if(tk.k===2)i++}}
+    else if((m=t[i].match(PLB))){var m2=(t[i+1]||"").match(TIME);tk=m2?{i:i,e:i+1,p:pOf(m),c:+m2[1]*60+ +m2[2],k:2}:{i:i,e:i,p:pOf(m),c:null,k:2}}
+    if(tk){TK[tk.i]=tk;TE[tk.e]=tk;CL.push(tk);if(tk.e>tk.i)i++}}
   function isD(x){return/^\d+$/.test(x||"")}
   function isN(x){return/^\+\d+$/.test(x||"")}
   function isI(x){return/^[A-ZÀ-Ý.]{1,3}$/.test(x||"")}
@@ -419,7 +429,7 @@ function parse(text,hint){
       var w=tk&&isD(t[tk.i-2])&&isD(t[tk.i-1])?[+t[tk.i-2],+t[tk.i-1]]:null;
       return tk?{p:tk.p,c:tk.c,s:sd,d:dr,w:w}:null}
   var lastCk=null,inc=0,dec=0,lastC={};
-  CL.forEach(function(tk){var k=tk.p,sc=tk.c;
+  CL.forEach(function(tk){var k=tk.p,sc=tk.c;if(sc===null)return;
     if(lastC[k]!==undefined){if(sc>lastC[k])inc++;else if(sc<lastC[k])dec++}lastC[k]=sc;
     if(!o.clk[k])o.clk[k]=[sc,sc];else{if(sc<o.clk[k][0])o.clk[k][0]=sc;if(sc>o.clk[k][1])o.clk[k][1]=sc}});
   if(inc+dec>0)o.cd=inc>=dec;
@@ -453,24 +463,14 @@ function parse(text,hint){
         if(!ck&&lastCk&&lastCk.at>=i-8)ck={p:lastCk.p,c:lastCk.c,s:lastCk.s,d:null};
         if(ck){o.sub.push({p:ck.p,n:name,k:/^entra/.test(ka)?"e":"s",c:ck.c,s:ck.s,d:ck.d});lastCk={p:ck.p,c:ck.c,s:ck.s,at:i}}else o.subNoClk++}
       continue}
-    if(mp)pm=+mp[1];
-    var fc=null,gm=ka.match(GEN);
-    if(!kind&&gm&&gm[1]==="anotat")kind={"1":"tl","2":"t2","3":"t3"}[gm[2]];
-    if(!kind){if(/^(tir .*|mat) fallat/.test(ka)||(gm&&gm[1]==="fallat"))kind="m";else if((/^falta\b/.test(ka)&&!/rebuda/.test(ka))||GENF.test(ka)){kind="f";var m2=act.match(/\((\d+)\s*fc\)/i);if(m2)fc=+m2[1];else if(/per|atac/.test(ka))continue}else continue}
-    if(!name||BADN.test(name)||isAct(name))continue;
     var p=per;
     if(p===null)for(var j=i+1;j<end;j++){var q=t[j].match(/^P(\d+)$/i);if(q){p=+q[1];break}}
-    if(p===null)continue;
-    var sig=p+"|"+name+"|"+(kind==="f"?act:base);
+    if(!name||BADN.test(name)||isAct(name)||p===null)continue;
     var ly=NOR?sideOf(i):null,dr=null;
     if(NOR&&ly===0){var a1=t[i-2],a2=t[i-3];if(/^\d+$/.test(a1||""))dr=a1;else if(/^\+\d+$/.test(a1||"")&&/^\d+$/.test(a2||""))dr=a2}
     else if(NOR&&ly===1){for(var j2=i+1;j2<=i+4&&j2<end;j2++){if(/^\d+$/.test(t[j2])){dr=t[j2];break}}}
-    if(!o.ev[sig])o.ev[sig]={per:p,name:name,kind:kind,n:0,fc:fc,ftype:(/t[eè]cnica/.test(ka)?"technical":null),pm:null,tm:ly,d:dr};
-    else if(!o.ev[sig].d&&dr)o.ev[sig].d=dr;
-    if(kind==="m"&&o.ev[sig].mk==null)o.ev[sig].mk=gm?+gm[2]:(/^tir lliure/.test(ka)?1:(/^tir de 3/.test(ka)?3:(/^(tir de 2|mat)/.test(ka)?2:0)));
-    if(NOR&&(kind==="t2"||kind==="t3"||kind==="tl"))EV.push({sig:sig,pts:{t2:2,t3:3,tl:1}[kind],side:o.ev[sig].tm});
-    if(pm!==null&&(o.ev[sig].pm===null||pm>o.ev[sig].pm))o.ev[sig].pm=pm;
-    o.ev[sig].n++;
+    var x=evAdd(o.ev,p,name,act,ly,dr);
+    if(x&&NOR&&(x.kind==="t2"||x.kind==="t3"||x.kind==="tl"))EV.push({sig:x.sig,pts:{t2:2,t3:3,tl:1}[x.kind],side:o.ev[x.sig].tm});
   }
   var gq={};o.seq.forEach(function(e){var k=e.p+"|"+e.c;e.q=gq[k]||0;gq[k]=e.q+1});
   if(NOR&&EV.length&&SC.length===EV.length){
@@ -480,8 +480,6 @@ function parse(text,hint){
     if(dg>ag){for(var sg in o.ev)if(o.ev[sg].tm===0||o.ev[sg].tm===1)o.ev[sg].tm=1-o.ev[sg].tm;o.seq.forEach(function(s){if(s.t===0||s.t===1)s.t=1-s.t})}
     EV.forEach(function(e,k){if(tmm[k]!==null)o.ev[e.sig].tm=tmm[k]});
   }
-  var sq=o.seq.filter(function(e){return seqPts(e.a)>0});
-  if(sq.length&&SC.length===sq.length)sq.forEach(function(e,k){var cu=SC[k],pv=SC[k+1]||hint||[0,0],pt=seqPts(e.a),da=cu[0]-pv[0],db=cu[1]-pv[1];e.s=cu;if(da===pt)e.t=0;else if(db===pt)e.t=1});
   /* Tarjetas de marcador del diseño de escritorio (a, b, Pn, mm:ss). La diferencia entre tarjetas consecutivas da los
      puntos reales de cada equipo por periodo, aunque la web publique una canasta sin jugador. Lo que las jugadas
      leídas no explican queda como «puntos sin atribuir». Solo se usa si la cadena de tarjetas es coherente y
@@ -624,12 +622,12 @@ function periodScore(g,r,i,p){
   if(r.per.indexOf(p)<0)return undefined;
   var hh=g.hdr&&g.hdr[p];
   if(r.noPlays)return hh?hh[i]:undefined;
-  var pv=(r.pp[i][p]||0)+((r.ppU&&r.ppU[i][p])||0);
-  /* Con Resum (partido acabado) manda el parcial oficial; en directo, si las jugadas leídas no llegan al parcial de la web, se muestra el de la web. */
-  if(hh&&(g.hdrSource==="resum"||(hh[i]||0)>pv))return hh[i];
-  return pv;
+  if(hh)return hh[i];
+  return (r.pp[i][p]||0)+((r.ppU&&r.ppU[i][p])||0);
 }
 function merge(g,o,replace){
+  if(!CAPINC&&o.claimed!=null&&o.parsed===o.claimed&&o.claimed>=(g.claimed||0))replace=true;
+  if(replace)g.single=!o.seqNoClk;
   var gbad=g.teams&&g.teams.length===2&&(g.tmiss||/^[-–—·\s]*$/.test(g.teams[0])||/^[-–—·\s]*$/.test(g.teams[1]));
   if(o.teams.length===2&&(!g.teams||g.teams.length<2||(gbad&&!(g.ed&&(g.ed[0]||g.ed[1]))))){g.teams=o.teams;g.tmiss=!!o.tmiss}
   if(o.date)g.date=o.date;
@@ -655,6 +653,7 @@ function merge(g,o,replace){
   var sqc={};(o.seq||[]).forEach(function(e){var b=e.p+"|"+e.c+"|"+e.n+"|"+e.a,c=sqc[b]=(sqc[b]||0)+1,x=sqm[b+"#"+c];
     if(!x){g.seq.push(e);sqm[b+"#"+c]=e}else{if(!CAPINC)x.q=e.q;if(e.s){x.s=e.s;if(e.t===0||e.t===1)x.t=e.t}}});
   g.seqNoClk=o.seqNoClk||0;
+  if(g.single&&!g.seqNoClk){var ev={};g.seq.forEach(function(e){var ro=g.roster[e.n];evAdd(ev,e.p,e.n,e.a,ro?ro.team:e.t,e.d||null)});g.ev=ev}
   if(replace||!g.sub)g.sub=[];
   var sg2={};g.sub.forEach(function(e){sg2[e.p+"|"+e.n+"|"+e.k+"|"+e.c]=1});
   (o.sub||[]).forEach(function(e){var q=e.p+"|"+e.n+"|"+e.k+"|"+e.c;if(!sg2[q]){sg2[q]=1;g.sub.push(e)}});
@@ -963,7 +962,7 @@ function plCard(n,cols){
   r.per.forEach(function(p){var rp=calc(g,p,r);rows+=row(lb(p),rp.pl[tm]&&rp.pl[tm][n])});
   rows+=row("Total",r.pl[tm][n],1);
   var S=seqSorted(g).filter(function(e){return e.n===n}),pl="";
-  S.slice(0,60).forEach(function(e){pl+="<div class='pl'><span class='sti'>"+lb(e.p)+" · "+cl2(e.c)+"</span> "+seqAct(e)+"</div>"});
+  S.slice(0,60).forEach(function(e){pl+="<div class='pl'><span class='sti'>"+lb(e.p)+(e.c!=null?" · "+cl2(e.c):"")+"</span> "+seqAct(e)+"</div>"});
   if(S.length>60)pl+="<div class='mu'>… y "+(S.length-60)+" jugadas más antiguas</div>";
   return"<tr class='pcd'><td colspan='"+cols+"'><div class='pcard'><div class='sw'><table><thead><tr><th>Periodo</th>"+(hm?"<th>Min</th>":"")+"<th>T2</th><th>T3</th><th>TL</th><th>Pts</th><th>F</th></tr></thead><tbody>"+rows+"</tbody></table></div>"+(pl?"<b>Jugadas</b>"+pl:"<div class='mu'>Sin jugadas con minuto guardadas todavía. Pulsa «Actualizar».</div>")+"</div></td></tr>"}
 var vP=0,vPg=0;
@@ -971,29 +970,9 @@ function setVP(p){var g=games.find(function(x){return x.id===cur});if(!g)return;
 function perSel(g,r,rv){var h="<div class='pf np'><button"+(rv?"":" class='p'")+" onclick='setVP(0)'>Total</button>";
   r.per.forEach(function(p){h+="<button"+(rv&&vP===p?" class='p'":"")+" onclick='setVP("+p+")'>"+lb(p)+"</button>"});
   return h+"</div>"}
-var RUN=null;
-/* Marcador tras cada canasta, sumando las jugadas en orden. La base de cada periodo son los parciales
-   de la web; si las jugadas de un periodo no suman lo que dice la web, no se calcula en ese periodo. */
-function runScores(g,r){
-  var out=new Map(),by={},base=[0,0],dud=false;
-  seqSorted(g).reverse().forEach(function(e){if(!e.aux&&seqPts(e.a))(by[e.p]=by[e.p]||[]).push(e)});
-  var last=Math.max.apply(null,[0].concat(Object.keys(by).map(Number),Object.keys(g.hdr||{}).map(Number)));
-  for(var p=1;p<=last;p++){
-    var sum=[0,0],cur=base.slice(),tmp=[],ok=true,h=g.hdr&&g.hdr[p];if(h&&!h[0]&&!h[1])h=null;
-    (by[p]||[]).forEach(function(e){var t=seqTeam(g,e);if(t>1){ok=false;return}var n=seqPts(e.a);sum[t]+=n;cur[t]+=n;
-      if(e.s)cur=[+e.s[0],+e.s[1]];
-      tmp.push([e,cur.slice(),t])});
-    if(h&&(sum[0]!==h[0]||sum[1]!==h[1]))ok=false;
-    /* Si el periodo no cuadra se muestra igualmente el marcador, marcado como aproximado */
-    tmp.forEach(function(x){out.set(x[0],{s:x[1],t:x[2],ap:dud||!ok})});
-    for(var i=0;i<2;i++)base[i]=h?base[i]+h[i]:cur[i]+((r&&r.ppU&&r.ppU[i][p])||0);
-    /* Sin parciales de la web, un periodo dudoso deja sin base fiable a los siguientes */
-    if(h)dud=false;else if(!ok)dud=true}
-  return out}
 function seqScore(e){
-  var c=RUN&&RUN.get(e),s=e.s||(c&&c.s);if(!s)return"";
-  var t=e.s&&(e.t===0||e.t===1)?e.t:(c?c.t:null);
-  return"<span class='sg"+(t===1?" v":(t===0?"":" n"))+"'>"+s[0]+"-"+s[1]+"</span>"}
+  if(!e.s)return"";var g=games.find(function(x){return x.id===cur}),t=g?seqTeam(g,e):2;
+  return"<span class='sg"+(t===1?" v":(t===0?"":" n"))+"'>"+e.s[0]+"-"+e.s[1]+"</span>"}
 function seqAct(e){if(e.aux)return"<span class='sa'><i class='ai'>"+(e.k==="to"?"⏸":"⚑")+"</i> <span>"+esc(e.a)+"</span></span>";var pt=seqPts(e.a);return"<span class='sa'>"+esc(e.a)+"</span>"+(pt?"<span class='sp'>+"+pt+"</span>":"")+seqScore(e)}
 /* Diseño de las jugadas: icono por tipo, local a la izquierda y visitante a la derecha */
 function nomTxt(n){if(!n||n!==n.toUpperCase())return n||"";
@@ -1033,8 +1012,8 @@ function playKind(e){
   return[icBox("#8a929c",icC(20,20,5)),e.a]}
 function playCard(g,e,T,t){
   var pk=playKind(e),pt=e.aux?0:seqPts(e.a),mk="";
-  if(pt){var c=RUN&&RUN.get(e),sc=e.s||(c&&c.s),w=e.s&&(e.t===0||e.t===1)?e.t:(c?c.t:null);
-    if(sc)mk="<span class='jm'>"+(!e.s&&c&&c.ap?"<span>≈</span> ":"")+(w===0?"<b>"+sc[0]+"</b>":"<span>"+sc[0]+"</span>")+" <span>–</span> "+(w===1?"<b>"+sc[1]+"</b>":"<span>"+sc[1]+"</span>")+"</span>"}
+  if(pt){var sc=e.s,w=t;
+    if(sc)mk="<span class='jm'>"+(w===0?"<b>"+sc[0]+"</b>":"<span>"+sc[0]+"</span>")+" <span>–</span> "+(w===1?"<b>"+sc[1]+"</b>":"<span>"+sc[1]+"</span>")+"</span>"}
   var who;if(e.aux)who=t<2?esc(T[t]):"";else{var ro=g.roster&&g.roster[e.n],dz=(ro&&ro.dorsal)||e.d;who=(dz?esc(dz)+" · ":"")+esc(nomTxt(e.n))}
   return"<div class='jg"+(t===1?" v":(t===0?"":" n"))+(pt?" sc":"")+"'><div class='ji'><div class='jt'>"+lb(e.p)+(e.c!=null?": "+cl2(e.c):"")+"</div>"+(who?"<div class='jn'>"+who+"</div>":"")
     +"<div class='jd'>"+pk[0]+"<span><span>"+esc(pk[1])+"</span>"+(pk[2]?" <span style='font-size:.76rem;opacity:.8'>"+esc(pk[2])+"</span>":"")+"</span></div></div>"+(pt?"<div class='js'><span class='sp'>+"+pt+"</span>"+mk+"</div>":"")+"</div>"}
@@ -1075,7 +1054,7 @@ function diffChart(g,T){
   return"<div class='card'><b>Diferencia de puntos</b>"+svg+"<div class='mu' style='text-align:center'>Máxima ventaja: "+esc(T[0])+" +"+mx0+" · "+esc(T[1])+" +"+mx1+"</div><div class='mu' style='text-align:center'>Según las jugadas guardadas con puntos atribuidos.</div></div>"}
 function lastPlay(g,T){
   if(g.kind==="resumen")return"";
-  RUN=runScores(g,CURR);var S=seqAll(g),G=gapsOf(g,CURR),gp=Object.keys(G).map(Number);
+  var S=seqAll(g),G=gapsOf(g,CURR),gp=Object.keys(G).map(Number);
   if(!S.length&&!gp.length)return Object.keys(g.ev||{}).length?"<div class='mu np' style='text-align:center'>Pulsa «Actualizar» para ver aquí la última jugada y el histórico.</div>":"";
   var open=hOpen===g.id,h;
   if(S.length){
@@ -1996,7 +1975,7 @@ function fixMobile(v){
   function isAct(x){return /[a-zà-ÿ]/.test(x)&&!reT.test(x)&&!isMarker(x)}
   function back(i){var j=i-1;while(j>=0&&reNoise.test(S[j]))j--;return j}
   function fwd(i){var j=i;while(j<m&&reNoise.test(S[j]))j++;return j}
-  function clock(t){var p=String(t).split(" · ");return [p[0],p[1]||"0:00"]}
+  function clock(t){var p=String(t).split(" · ");return [p[0],p[1]||""]}
   var out=[],roster=[{},{}],bad=0;
   for(var i=0;i<m;i++){
     var x=S[i];
