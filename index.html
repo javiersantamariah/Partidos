@@ -220,7 +220,7 @@ function settings(){
   h+="<div class='card'><b>Avisos de comprobación</b><div class='mu'>Avisos sobre jugadas que faltan o puntos que no cuadran con la web.</div><div class='row'>"+cbtn("Ocultar","chk","0",!cfg.chk)+cbtn("Mostrar","chk","1",cfg.chk)+"</div></div>";
   h+="<div class='card'><b>Vista previa</b><div class='bs' style='margin-top:8px'><b class='big' style='color:var(--ac)'>74</b><span class='dash'>–</span><b class='big'>5</b><div class='tn'>Equipo A</div><div class='td'></div><div class='tn'>Equipo B</div></div><div class='lp' style='margin-top:10px;cursor:default'><div class='lh'><span>Última jugada</span><span>P1 · 08:41</span></div><div class='lb'><span class='tn2'>Equipo A</span><span><b>#7 JUGADOR UNO</b></span><span><span class='sa'>Falta personal</span></span></div></div><div class='lp sc' style='margin-top:8px;cursor:default'><div class='lh'><span>Última jugada</span><span>P1 · 08:30</span></div><div class='lb r'><span class='tn2'>Equipo B</span><span><b>#10 JUGADOR DOS</b></span><span><span class='sa'>Tir de 3 anotat</span><span class='sp'>+3</span></span></div></div></div>";
   h+="<details class='card'><summary>Importar resumen de IA y copia de seguridad</summary><div style='margin-top:10px'><b>Importar resumen de una IA</b><div class='mu'>Pega el resumen completo (con tablas). Se guarda como «resumen importado».</div><textarea id='rs' placeholder='Pega aquí el resumen'></textarea><div class='row'><button onclick='impSum()'>Importar resumen</button></div></div>";
-  h+="<div style='margin-top:10px'><b>Copia de seguridad</b><div class='mu'>Guarda este texto en Notas o envíatelo. Para recuperar, pégalo y pulsa Restaurar.</div><textarea id='bk' placeholder='Aquí aparece la copia, o pega una para restaurar'></textarea><div class='row'><button class='p' onclick='expAll()'>Copiar copia de seguridad</button><button onclick='impAll()'>Restaurar desde texto</button></div><div class='mu' id='bkm'></div></div></details>";
+  h+="<div style='margin-top:10px'><b>Copia de seguridad</b><div class='mu'>Guarda el archivo en la carpeta que quieras. Para recuperar los partidos, elige ese archivo.</div><textarea id='bk' placeholder='Aquí aparece la copia, o pega una para restaurar'></textarea><div class='row'><button class='p' onclick='expFile()'>Guardar copia en archivo</button></div><div class='row'><label>Restaurar desde archivo<input type='file' onchange='impFile(this)'></label></div><div class='row'><button onclick='expAll()'>Copiar copia de seguridad</button><button onclick='impAll()'>Restaurar desde texto</button></div><div class='mu' id='bkm'></div></div></details>";
   h+="<p class='mu' style='text-align:center'>Los partidos se guardan en este navegador o app, en este dispositivo. Se pierden si borras los datos. "+esc(lastBk())+"</p>";
   h+="<div class='card'><b>Versión de la app</b><div class='mu'>"+(APP_VER.indexOf("__")===0?"Sin número (versión de desarrollo)":esc(APP_VER))+"</div></div>";
   h+="<div class='row'><button onclick='resetCfg()'>Restaurar valores originales</button></div>";
@@ -255,7 +255,7 @@ var D={
 "Pega el resumen completo (con tablas). Se guarda como «resumen importado».":["Paste the full summary (with tables). It is saved as an \"imported summary\".","Enganxa el resum complet (amb taules). Es desa com a «resum importat»."],
 "Importar resumen":["Import summary","Importa el resum"],"Copia de seguridad":["Backup","Còpia de seguretat"],
 "Guarda este texto en Notas o envíatelo. Para recuperar, pégalo y pulsa Restaurar.":["Save this text in Notes or send it to yourself. To recover, paste it and press Restore.","Desa aquest text a Notes o envia-te'l. Per recuperar-lo, enganxa'l i prem Restaura."],
-"Copiar copia de seguridad":["Copy backup","Copia la còpia de seguretat"],"Restaurar desde texto":["Restore from text","Restaura des del text"],
+"Guardar copia en archivo":["Save backup to file","Desa la còpia en un fitxer"],"Restaurar desde archivo":["Restore from file","Restaura des d'un fitxer"],"Guarda el archivo en la carpeta que quieras. Para recuperar los partidos, elige ese archivo.":["Save the file in any folder. To recover your games, pick that file.","Desa el fitxer a la carpeta que vulguis. Per recuperar els partits, tria aquest fitxer."],"Copiar copia de seguridad":["Copy backup","Copia la còpia de seguretat"],"Restaurar desde texto":["Restore from text","Restaura des del text"],
 "Todavía no has hecho ninguna copia de seguridad.":["You haven't made a backup yet.","Encara no has fet cap còpia de seguretat."],
 "Descargar PDF":["Download PDF","Descarrega el PDF"],"Informe":["Report","Informe"],"← Volver":["← Back","← Torna"],"Copiar informe":["Copy report","Copia l'informe"],
 "«Descargar PDF» abre el menú de compartir para guardarlo o enviarlo. También puedes copiar el informe como texto o hacer una captura de esta vista.":["\"Download PDF\" opens the share menu to save or send it. You can also copy the report as text or take a screenshot of this view.","«Descarrega el PDF» obre el menú de compartir per desar-lo o enviar-lo. També pots copiar l'informe com a text o fer una captura d'aquesta vista."],
@@ -1505,6 +1505,20 @@ function del(){if(!confirm("¿Eliminar este partido guardado?"))return;games=gam
 function bkm(t){var e=document.getElementById("bkm");if(e)e.textContent=t}
 function expAll(){var el=document.getElementById("bk"),s=JSON.stringify({v:1,games:games,cfg:cfg,crests:CR,favs:favs});el.value=s;el.select();try{localStorage.setItem(KEY+"_bk",String(Date.now()))}catch(e){}
   try{navigator.clipboard.writeText(s).then(function(){bkm("Copiado ("+games.length+" partidos). Pégalo en un sitio seguro.")},function(){bkm("Selecciona el texto y cópialo a mano.")})}catch(e){bkm("Selecciona el texto y cópialo a mano.")}}
+function expFile(){
+  var s=JSON.stringify({v:1,games:games,cfg:cfg,crests:CR,favs:favs}),n=games.length,
+      name="Partidos-FCBQ-copia-"+new Date().toISOString().slice(0,10)+".json",
+      blob=new Blob([s],{type:"application/json"}),
+      SD=window.cordova&&window.cordova.plugins&&window.cordova.plugins.saveDialog;
+  function hecho(){try{localStorage.setItem(KEY+"_bk",String(Date.now()))}catch(e){}bkm("Copia guardada ("+n+" partidos).")}
+  if(SD){SD.saveFile(blob,name).then(hecho,function(e){var m=String(e&&e.message?e.message:e);bkm(/cancel/i.test(m)?"Guardado cancelado.":"No se pudo guardar: "+m)});return}
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();hecho()}
+function impFile(inp){
+  var f=inp.files&&inp.files[0];if(!f)return;
+  var rd=new FileReader();
+  rd.onload=function(){document.getElementById("bk").value=rd.result;impAll()};
+  rd.onerror=function(){bkm("No se pudo leer el archivo.")};
+  rd.readAsText(f);inp.value=""}
 function impAll(){var v=document.getElementById("bk").value,d;
   try{d=JSON.parse(v);if(!d||!Array.isArray(d.games))throw 0}catch(e){bkm("El texto no es una copia válida.");return}
   if(d.cfg){for(var k in d.cfg)cfg[k]=d.cfg[k];saveCfg();applyCfg()}
