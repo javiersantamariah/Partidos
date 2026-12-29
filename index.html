@@ -219,14 +219,17 @@ function settings(){
   h+="<div class='card'><b>Pantalla encendida</b><div class='mu'>Evita que el móvil apague la pantalla mientras sigues un partido o está activo «Auto».</div><div class='row'>"+cbtn("Sí","wake",1,cfg.wake!==0)+cbtn("No","wake",0,cfg.wake===0)+"</div></div>";
   h+="<div class='card'><b>Avisos de comprobación</b><div class='mu'>Avisos sobre jugadas que faltan o puntos que no cuadran con la web.</div><div class='row'>"+cbtn("Ocultar","chk","0",!cfg.chk)+cbtn("Mostrar","chk","1",cfg.chk)+"</div></div>";
   h+="<div class='card'><b>Vista previa</b><div class='bs' style='margin-top:8px'><b class='big' style='color:var(--ac)'>74</b><span class='dash'>–</span><b class='big'>5</b><div class='tn'>Equipo A</div><div class='td'></div><div class='tn'>Equipo B</div></div><div class='lp' style='margin-top:10px;cursor:default'><div class='lh'><span>Última jugada</span><span>P1 · 08:41</span></div><div class='lb'><span class='tn2'>Equipo A</span><span><b>#7 JUGADOR UNO</b></span><span><span class='sa'>Falta personal</span></span></div></div><div class='lp sc' style='margin-top:8px;cursor:default'><div class='lh'><span>Última jugada</span><span>P1 · 08:30</span></div><div class='lb r'><span class='tn2'>Equipo B</span><span><b>#10 JUGADOR DOS</b></span><span><span class='sa'>Tir de 3 anotat</span><span class='sp'>+3</span></span></div></div></div>";
-  h+="<details class='card'><summary>Importar resumen de IA y copia de seguridad</summary><div style='margin-top:10px'><b>Importar resumen de una IA</b><div class='mu'>Pega el resumen completo (con tablas). Se guarda como «resumen importado».</div><textarea id='rs' placeholder='Pega aquí el resumen'></textarea><div class='row'><button onclick='impSum()'>Importar resumen</button></div></div>";
-  h+="<div style='margin-top:10px'><b>Copia de seguridad</b><div class='mu'>Guarda el archivo en la carpeta que quieras. Para recuperar los partidos, elige ese archivo.</div><textarea id='bk' placeholder='Aquí aparece la copia, o pega una para restaurar'></textarea><div class='row'><button class='p' onclick='expFile()'>Guardar copia en archivo</button></div><div class='row'><label>Restaurar desde archivo<input type='file' onchange='impFile(this)'></label></div><div class='row'><button onclick='expAll()'>Copiar copia de seguridad</button><button onclick='impAll()'>Restaurar desde texto</button></div><div class='mu' id='bkm'></div></div></details>";
+  h+="<div class='card'><b>Copia de seguridad</b><div class='mu'>"+esc(lastBk())+"</div><div class='row'><button class='p' onclick='expFile()'>Crear copia de seguridad</button></div><div class='row'><button onclick='document.getElementById(\"bkf\").click()'>Cargar copia de seguridad</button></div><input type='file' id='bkf' style='display:none' onchange='impFile(this)'><div class='mu' id='bkm'></div></div>";
+
   h+="<p class='mu' style='text-align:center'>Los partidos se guardan en este navegador o app, en este dispositivo. Se pierden si borras los datos. "+esc(lastBk())+"</p>";
   h+="<div class='card'><b>Versión de la app</b><div class='mu'>"+(APP_VER.indexOf("__")===0?"Sin número (versión de desarrollo)":esc(APP_VER))+"</div></div>";
   h+="<div class='row'><button onclick='resetCfg()'>Restaurar valores originales</button></div>";
   return h;
 }
 var D={
+"Crear copia de seguridad":["Create backup","Crea una còpia de seguretat"],"Cargar copia de seguridad":["Load backup","Carrega una còpia de seguretat"],
+"¿Cargar esta copia?":["Load this backup?","Vols carregar aquesta còpia?"],"Cargar":["Load","Carrega"],"Ahora no":["Not now","Ara no"],
+"¿Actualizar la copia de seguridad?":["Update the backup?","Vols actualitzar la còpia de seguretat?"],"Actualizar copia":["Update backup","Actualitza la còpia"],
 "Partido nuevo":["New game", "Partit nou"],
 "Mis partidos":["My games", "Els meus partits"],
 "← Menú":["← Menu", "← Menú"],
@@ -545,7 +548,7 @@ function parseResum(text){
     if(!seen){if(DT.test(s))seen=true;t.push(s);return}
     if(DT.test(s)){t.push(s);return}
     if(/^(P|PR)\d+(\s(P|PR)\d+)+$/i.test(s)||/^\d+(\s\d+)+$/.test(s)){s.split(" ").forEach(function(x){t.push(x)});return}
-    if((m=s.match(/^(.*\D)\s(\d+(?:\s\d+)+)$/))||(m=s.match(/^(.*[^\d\s].*?)\s(\d{1,3})$/))){t.push(m[1]);m[2].split(" ").forEach(function(x){t.push(x)});return}
+    if((m=s.match(/^(.*\D)\s(\d+(?:\s\d+)+)$/))||(!/\S \S.* \d$/.test(s)&&(m=s.match(/^(.*[^\d\s].*?)\s(\d{1,3})$/)))){t.push(m[1]);m[2].split(" ").forEach(function(x){t.push(x)});return}
     t.push(s)});
   var di=t.findIndex(function(s){return DT.test(s)});if(di<0)return null;
   var inl=resumInline(t,di,DT,PL);if(inl)return inl;
@@ -856,7 +859,7 @@ function fmt(ts){return ts?new Date(ts).toLocaleString(LOC[cfg.lang]||"es-ES",{d
 function tlTxt(x,nm){return nm?x.tm:x.tm+"/"+(x.tm+x.tx)}
 function pmMap(g,r,per){var m={};[0,1].forEach(function(i){quints(g,r,i).forEach(function(x){if(per&&x.p!==per)return;x.on.forEach(function(n){m[n]=(m[n]||0)+x.pf-x.pc})})});return m}
 function pmTxt(v){return v===undefined?"—":(v>0?"+":"")+v}
-function pmCell(v){return"<td><b style='color:"+(v>0?"#2e7d32":(v<0?"#c62828":"var(--mu)"))+"'>"+pmTxt(v)+"</b></td>"}
+function pmCell(v){return"<td>"+pmTxt(v)+"</td>"}
 function tbl(P,hm,nm,un,pm){pm=pm||{};
   var ns=Object.keys(P).sort(function(a,b){var x=P[a],y=P[b];return(y.t2+y.t3+y.tl)-(x.t2+x.t3+x.tl)||a.localeCompare(b)});
   if(!ns.length&&!un)return'<p class="mu">Sin jugadas de puntos ni faltas.</p>';
@@ -895,7 +898,7 @@ function quints(g,r,tm){
         close(t);if(has)delete on[e.n];else on[e.n]=1;open(t);return}
       var pt=e.pt||seqPts(e.a);
       if(pt&&tt<2){sc[tt]+=pt;if(tt===tm){seg.pf+=pt;seg.pp[e.n]=(seg.pp[e.n]||0)+pt}else seg.pc+=pt}
-      if(e.s)sc=[+e.s[0],+e.s[1]];
+      if(e.s&&+e.s[0]+ +e.s[1]>=sc[0]+sc[1])sc=[+e.s[0],+e.s[1]];
       if(tt===tm&&isFoul(e.a))seg.f++});
     close(Math.max(end,lt));
     var h=g.hdr&&g.hdr[p];if(h&&(h[0]||h[1])){var b=[0,0];for(var q=1;q<=p;q++){b[0]+=g.hdr[q]?g.hdr[q][0]:0;b[1]+=g.hdr[q]?g.hdr[q][1]:0}if(p<last)sc=b}
@@ -1060,7 +1063,7 @@ function menu(){
   var h=hdr(),l=lastG();
   h+="<div class='mn'><button class='p' onclick='goNew()'><span>＋</span> Partido nuevo</button><button onclick='goList()'><span>☰</span> Mis partidos</button><button onclick='openSet()'><span>⚙</span> Ajustes</button></div>";
   if(l)h+="<div class='card it'><div><div class='mu'>Continuar último partido</div><b>"+esc(gname(l))+"</b></div><button onclick='openGame("+l.id+")'>Abrir</button></div>";
-  h+="<p class='mu' style='text-align:center'>Los partidos se guardan en este navegador o app, en este dispositivo. Se pierden si borras los datos. "+esc(lastBk())+"</p>";
+  h+="<p class='mu' style='text-align:center'>Los partidos se guardan en este navegador o app, en este dispositivo. Se pierden si borras los datos. </p>";
   return h}
 function newScr(){
   var h="<div class='row np'><button onclick='toMenu()'>← Menú</button></div><div class='tt' style='font-size:1.5rem'>Partido nuevo</div>";
@@ -1136,7 +1139,7 @@ function runScores(g,r){
   for(var p=1;p<=last;p++){
     var sum=[0,0],cur=base.slice(),tmp=[],ok=true,h=g.hdr&&g.hdr[p];if(h&&!h[0]&&!h[1])h=null;
     (by[p]||[]).forEach(function(e){var t=seqTeam(g,e);if(t>1){ok=false;return}var n=seqPts(e.a);sum[t]+=n;cur[t]+=n;
-      if(e.s)cur=[+e.s[0],+e.s[1]];
+      if(e.s){var a=+e.s[0],b=+e.s[1],part=g.nper===8||last>4||a<base[0]||b<base[1];cur=part?[base[0]+a,base[1]+b]:[a,b]}
       tmp.push([e,cur.slice(),t])});
     if(h&&(sum[0]!==h[0]||sum[1]!==h[1]))ok=false;
     /* Si el periodo no cuadra se muestra igualmente el marcador, marcado como aproximado */
@@ -1146,7 +1149,7 @@ function runScores(g,r){
     if(h)dud=false;else if(!ok)dud=true}
   return out}
 function seqScore(e){
-  var c=RUN&&RUN.get(e),sv=e.s||(c&&c.s);if(!sv)return"";var g=games.find(function(x){return x.id===cur}),t=g?seqTeam(g,e):2;
+  var c=RUN&&RUN.get(e),sv=(c&&c.s)||e.s;if(!sv)return"";var g=games.find(function(x){return x.id===cur}),t=g?seqTeam(g,e):2;
   return"<span class='sg"+(t===1?" v":(t===0?"":" n"))+"'>"+(!e.s&&c.ap?"≈ ":"")+sv[0]+"-"+sv[1]+"</span>"}
 function seqAct(e){if(e.aux)return"<span class='sa'><i class='ai'>"+(e.k==="to"?"⏸":"⚑")+"</i> <span>"+esc(e.a)+"</span></span>";var pt=seqPts(e.a);return"<span class='sa'>"+esc(e.a)+"</span>"+(pt?"<span class='sp'>+"+pt+"</span>":"")+seqScore(e)}
 /* Diseño de las jugadas: icono por tipo, local a la izquierda y visitante a la derecha */
@@ -1187,7 +1190,7 @@ function playKind(e){
   return[icBox("#8a929c",icC(20,20,5)),e.a]}
 function playCard(g,e,T,t){
   var pk=playKind(e),pt=e.aux?0:(e.pt||seqPts(e.a)),mk="";
-  if(pt){var c=RUN&&RUN.get(e),sc=e.s||(c&&c.s),w=e.s?t:(c?c.t:t);
+  if(pt){var c=RUN&&RUN.get(e),sc=(c&&c.s)||e.s,w=e.s?t:(c?c.t:t);
     if(sc)mk="<span class='jm'>"+(!e.s&&c&&c.ap?"<span>≈</span> ":"")+(w===0?"<b>"+sc[0]+"</b>":"<span>"+sc[0]+"</span>")+" <span>–</span> "+(w===1?"<b>"+sc[1]+"</b>":"<span>"+sc[1]+"</span>")+"</span>"}
   var who;if(e.aux)who=t<2?esc(T[t]):"";else{var ro=g.roster&&g.roster[e.n],dz=(ro&&ro.dorsal)||e.d;who=(dz?esc(dz)+" · ":"")+esc(nomTxt(e.n))}
   return"<div class='jg"+(t===1?" v":(t===0?"":" n"))+(pt?" sc":"")+"'><div class='ji'><div class='jt'>"+lb(e.p)+(e.c!=null?": "+cl2(e.c):"")+"</div>"+(who?"<div class='jn'>"+who+"</div>":"")+(e.x?"<div style='color:#c62828;font-weight:700'>⚠ No interpretada</div>":"")
@@ -1293,8 +1296,8 @@ function game(g){LAB=g.labels||null;BID=g.id;ABB=g.abbr||[];
 function saveNew(){getText("nt",function(v){newFromText(v)})}
 function newFromText(v,url){
   v=fixMobile(v);var o=parse(v);
-  if(!o.parsed){var R0=parseResum(v);if(R0){newFromResum(R0,url);return}}
-  if(!o.parsed){msg=url?"No he encontrado jugadas en la página capturada. Abre la pestaña «Jugada a jugada» (o «Resum» si el partido ya terminó) y vuelve a pulsar «Capturar». Si sigue fallando, en Herramientas pulsa «Copiar texto capturado» y pégalo en el chat.":((/\|/.test(v)&&/PUNTOS|PARCIALES/i.test(v))?"Parece un resumen de IA: impórtalo en la sección «Importar resumen de IA».":"No he encontrado jugadas en el texto. Copia la página completa, con la pestaña «Jugada a jugada» abierta.");render();return}
+  if(!o.parsed||isResum(v)){var R0=parseResum(v);if(R0){newFromResum(R0,url);return}}
+  if(!o.parsed){msg=url?"No he encontrado jugadas en la página capturada. Abre la pestaña «Jugada a jugada» (o «Resum» si el partido ya terminó) y vuelve a pulsar «Capturar». Si sigue fallando, en Herramientas pulsa «Copiar texto capturado» y pégalo en el chat.":((/\|/.test(v)&&0)?"Parece un resumen de IA: impórtalo en la sección «Importar resumen de IA».":"No he encontrado jugadas en el texto. Copia la página completa, con la pestaña «Jugada a jugada» abierta.");render();return}
   var g={id:Date.now(),teams:[],abbr:[],roster:{},markers:{},ev:{},updated:null};merge(g,o,false);compFin(g,o);if(url)g.url=url;games.push(g);save();cur=g.id;if(url&&o.claimed)msg="Partido guardado. Leídas "+o.parsed+" de "+o.claimed+" jugadas"+(o.parsed<o.claimed&&capInfo?" ("+capInfo+")":"")+".";render();
 }
 function render(){BID=0;ABB=[];ONC={};var g=games.find(function(x){return x.id===cur});
@@ -1510,23 +1513,38 @@ function expFile(){
       name="Partidos-FCBQ-copia-"+new Date().toISOString().slice(0,10)+".json",
       blob=new Blob([s],{type:"application/json"}),
       SD=window.cordova&&window.cordova.plugins&&window.cordova.plugins.saveDialog;
-  function hecho(){try{localStorage.setItem(KEY+"_bk",String(Date.now()))}catch(e){}bkm("Copia guardada ("+n+" partidos).")}
+  function hecho(){try{localStorage.setItem(KEY+"_bk",String(Date.now()))}catch(e){}render();bkm("Copia guardada ("+n+" partidos).")}
   if(SD){SD.saveFile(blob,name).then(hecho,function(e){var m=String(e&&e.message?e.message:e);bkm(/cancel/i.test(m)?"Guardado cancelado.":"No se pudo guardar: "+m)});return}
   var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();hecho()}
 function impFile(inp){
   var f=inp.files&&inp.files[0];if(!f)return;
   var rd=new FileReader();
-  rd.onload=function(){document.getElementById("bk").value=rd.result;impAll()};
+  rd.onload=function(){impAll(rd.result)};
   rd.onerror=function(){bkm("No se pudo leer el archivo.")};
   rd.readAsText(f);inp.value=""}
-function impAll(){var v=document.getElementById("bk").value,d;
-  try{d=JSON.parse(v);if(!d||!Array.isArray(d.games))throw 0}catch(e){bkm("El texto no es una copia válida.");return}
+function impAll(v){var d;
+  try{d=JSON.parse(v);if(!d||!Array.isArray(d.games))throw 0}catch(e){bkm("El archivo no es una copia válida.");return}
+  bkAsk("¿Cargar esta copia?","Contiene "+d.games.length+" partidos. Se añadirán a los que ya tienes; no se borra ninguno.","Cargar","Cancelar",function(){impDo(d)})}
+function impDo(d){
   if(d.cfg){for(var k in d.cfg)cfg[k]=d.cfg[k];saveCfg();applyCfg()}
   if(d.crests){for(var q in d.crests)CR[q]=d.crests[q];saveCR()}
   if(Array.isArray(d.favs)){d.favs.forEach(function(f){if(f&&f.u&&!favs.some(function(x){return x.u===f.u}))favs.push({n:String(f.n||f.u),u:String(f.u)})});saveFavs()}
   var n=0;d.games.forEach(function(g){var i=games.findIndex(function(x){return x.id===g.id});
     if(i<0){games.push(g);n++}else if((g.updated||0)>(games[i].updated||0)){games[i]=g;n++}});
   save();render();bkm("Restaurados o actualizados: "+n+" partidos.")}
+function bkAsk(t,x,a,b,ok,no){
+  if(document.getElementById("bkd"))return;
+  var d=document.createElement("div");d.id="bkd";d.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(10,25,40,.55);display:flex;align-items:center;justify-content:center;padding:24px";
+  d.innerHTML="<div class='card' style='width:100%;max-width:380px'><b>"+esc(t)+"</b><div class='mu'>"+esc(x)+"</div><div class='row'><button class='p'>"+a+"</button></div><div class='row'><button>"+b+"</button></div></div>";
+  var bt=d.querySelectorAll("button");bt[0].onclick=function(){d.remove();ok()};bt[1].onclick=function(){d.remove();if(no)no()};
+  document.body.appendChild(d)}
+/* Sugerencia cada 15 días al abrir la app */
+function bkRemind(){try{
+  var bk=+localStorage.getItem(KEY+"_bk")||0,no=+localStorage.getItem(KEY+"_bkno")||0;
+  if(!games.length||Date.now()-Math.max(bk,no)<15*864e5)return;
+  bkAsk(bk?"¿Actualizar la copia de seguridad?":"¿Crear una copia de seguridad?",bk?"La última es de hace "+Math.floor((Date.now()-bk)/864e5)+" días.":"Todavía no has hecho ninguna.",bk?"Actualizar copia":"Crear copia","Ahora no",expFile,function(){localStorage.setItem(KEY+"_bkno",String(Date.now()))})
+}catch(e){}}
+setTimeout(bkRemind,4500);
 function nz(x){return x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
 function tmx(x,T){x=nz(x);if(x.length<2)return-1;for(var i=0;i<2;i++){var t=nz(T[i]);if(t.indexOf(x)>=0||x.indexOf(t)>=0)return i}return-1}
 function nm(x){return/^\d+$/.test(x)?+x:null}
@@ -1614,15 +1632,17 @@ function paste(rep){
   var g=games.find(function(x){return x.id===cur});if(!g)return;
   getText("tx",function(v){pasteText(v,rep)});
 }
+function isResum(v){return/Distribuci\S+ [iy] efic/i.test(v)&&!/(^|\n)\s*PR?\d\s*·\s*\d{1,2}:\d{2}/.test(v)}
 function pasteText(v,rep,url){
   var g=games.find(function(x){return x.id===cur});if(!g)return;
   v=fixMobile(v);var o=parse(v);
-  if(!o.parsed){var R0=parseResum(v);if(R0){applyResum(g,R0,url);return}}
+  if(!o.parsed||isResum(v)){var R0=parseResum(v);if(R0){applyResum(g,R0,url);return}}
   if(!o.parsed){msg=url?"No he encontrado jugadas en la página capturada. Abre la pestaña «Jugada a jugada» y vuelve a pulsar «Actualizar». Si sigue fallando, en Herramientas pulsa «Copiar texto capturado» y pégalo en el chat.":"No he encontrado jugadas en el texto. Copia la página completa del partido, con la pestaña «Jugada a jugada».";render();return}
   var ed=g.ed||[],gm=g.tmiss||/^[-–—·\s]*$/.test((g.teams&&g.teams[1])||"");
   var diff0=!ed[0]&&g.teams&&nz(o.teams[0])!==nz(g.teams[0]),diff1=!ed[1]&&!gm&&!o.tmiss&&g.teams&&nz(o.teams[1])!==nz(g.teams[1]);
   if(g.teams&&g.teams.length===2&&o.teams.length===2&&(diff0||diff1)){
     msg="El texto copiado es de otro partido ("+o.teams[0]+" - "+o.teams[1]+"). No se ha añadido nada a este.";render();return}
+  if(url&&o.claimed!=null&&o.claimed-o.parsed>2){msg="Lectura incompleta ("+o.parsed+" de "+o.claimed+" jugadas): no se ha guardado.";render();return}
   var antes=nEv(g),bf=evCounts(g),cor=0;
   /* Lectura completa (jugadas leídas = jugadas que indica la web) y sin menos jugadas que la última vez:
      lo que muestra la web manda. Se sustituye en vez de acumular para recoger las correcciones del anotador.
