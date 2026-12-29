@@ -21,6 +21,20 @@ jobs:
           java-version: 21
       - name: Instalar dependencias
         run: npm install
+      - name: Mantener activa la web oculta
+        run: |
+          python3 - <<'PY'
+          p='node_modules/cordova-plugin-inappbrowser/src/android/InAppBrowser.java'
+          s=open(p).read()
+          F='WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE'
+          def alpha(a,m): return 'WindowManager.LayoutParams q = dialog.getWindow().getAttributes(); q.alpha = %s; dialog.getWindow().setAttributes(q); dialog.getWindow().%s(%s); '%(a,m,F)
+          off=alpha('0f','addFlags')+'dialog.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);'
+          n=s.count('dialog.hide();'); assert n==2, n
+          s=s.replace('dialog.hide();','{ '+off+' }')
+          i=s.index('action.equals("show")'); j=s.index('dialog.show();',i)
+          s=s[:j]+'{ '+alpha('1f','clearFlags')+'} '+s[j:]
+          open(p,'w').write(s)
+          PY
       - name: Preparar web y proyecto Android
         run: |
           mkdir -p www assets
