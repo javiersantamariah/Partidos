@@ -182,6 +182,7 @@ main .np:empty{display:none}
 .nu .nutabs{margin:0 0 6px}.nu .nutabs button{padding:10px 2px}
 .nug{display:block;margin:16px 12px 0;background:var(--card);border:2px solid var(--nv);box-shadow:5px 5px 0 var(--nv)}.nug .nud{display:flex;justify-content:space-between;padding:6px 14px}.nug .nurow{padding:6px 14px;font-size:1.4rem}.nug .nurow b{font-size:2.1rem}
 .nu .nutop2 button:first-child{background:#06283d;color:#fff}.nu .nutop2 button[onclick^='actualizar']{background:var(--ax);color:var(--axt)}
+.nug .nud{font-size:.9rem;padding:4px 12px}.nug .nurow{padding:4px 12px;font-size:1.05rem;line-height:1.2}.nug .nurow b{font-size:1.5rem}
 </style>
 </head>
 <body>
@@ -1420,7 +1421,7 @@ function nuBar(g){var r=calc(g),T=fixT(g.teams&&g.teams.length===2?g.teams:["Loc
   return"<div class='nub'><span>"+ab[0]+"</span><span><b>"+cell(r.shown[0])+" – "+cell(r.shown[1])+"</b><small>"+(g.fin?"Final":(s?lb(s.p)+" · "+cl2(s.c):""))+"</small></span><span>"+ab[1]+"</span></div>"}
 function nuSub(g,t){var h=t==="g"?grafScr(g):quintScr(g),d="";
   if(t==="g"){CURR=calc(g);if(!CURR.noPlays)d=diffChart(g,fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"]))}
-  return nuBar(g)+nuTabs(g,t)+d+h}
+  return nuBar(g)+nuTabs(g,t)+h}
 function nuList(){var h="<div class='nuhd' style='font-size:2.6rem;padding:16px 20px'><div onclick='toMenu()' style='font-size:1.1rem;font-style:normal'>‹ Menú</div>Mis partidos</div>";
   games.slice().sort(function(a,b){return(b.updated||0)-(a.updated||0)}).forEach(function(g){var imp=g.kind==="resumen",T=imp?g.teams:fixT(g.teams&&g.teams.length===2?g.teams:["Local","Visitante"]),t=imp?g.tot:calc(g).shown;
     h+="<div class='nug tap' role='button' tabindex='0' onclick='openGame("+g.id+")'><div class='nud'><span>"+esc(g.date||fmt(g.updated))+"</span><span>Abrir ›</span></div>"+[0,1].map(function(i){return"<div class='nurow"+(+t[i]>+t[1-i]?" w":"")+"'><span>"+esc(T[i])+"</span><b>"+cell(t[i])+"</b></div>"}).join("")+"</div>"});
